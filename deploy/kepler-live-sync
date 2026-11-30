@@ -1,0 +1,27 @@
+#!/bin/bash
+# Выкладка kepler.by из ветки live репозитория desilvoby-tech/kepler (папка live/ = точная копия /var/www/kepler-static).
+# Cron: */5 * * * * root /usr/local/bin/kepler-live-sync >>/var/log/kepler-live-sync.log 2>&1
+# Правила (см. CLAUDE.md): выкладываем ПОВЕРХ, без rsync --delete; assets/kplc-mobile.* обязаны быть на месте.
+exec 9>/tmp/kepler-live.lock; flock -n 9 || exit 0
+SRC=/opt/kepler-live-src; OUT=/var/www/kepler-static; BK=/root/kepler-live-backups
+[ -d $SRC/.git ] || git clone -q --depth 1 -b live https://github.com/desilvoby-tech/kepler $SRC || exit 1
+cd $SRC && git fetch -q --depth 1 origin live && git reset -q --hard origin/live || exit 1
+REV=$(git rev-parse HEAD)
+[ "$REV" = "$(cat /var/lib/kepler-live.rev 2>/dev/null)" ] && [ "${1:-}" != "--force" ] && exit 0
+L=$SRC/live
+[ -s $L/index.html ] || { echo "$(date -Is) нет live/index.html — не выкладываю $REV"; exit 1; }
+for f in assets/kplc-mobile.css assets/kplc-mobile.js; do
+  [ -s $L/$f ] || { echo "$(date -Is) нет $f — не выкладываю $REV"; exit 1; }
+done
+grep -q 'kplc-mobile.css' $L/index.html || { echo "$(date -Is) index.html без kplc-mobile.css — не выкладываю $REV"; exit 1; }
+# защита от выкладки пустой/обрезанной копии: страниц должно быть не меньше 90% от текущих
+NOW=$(find $OUT -name '*.html' | wc -l); NEW=$(find $L -name '*.html' | wc -l)
+[ "$NEW" -ge $((NOW*9/10)) ] || { echo "$(date -Is) в live/ $NEW страниц, на сайте $NOW — не выкладываю $REV"; exit 1; }
+mkdir -p $BK; D=$BK/$(date +%Y%m%d-%H%M%S)
+# перезаписываемые файлы сохраняются в $D, лишнее на сервере не удаляется
+rsync -a --checksum --backup --backup-dir=$D --exclude='.git' $L/ $OUT/ || exit 1
+chown -R www-data:www-data $OUT
+find /var/cache/nginx -type f -path '*kepler*' -delete 2>/dev/null
+ls -1dt $BK/* 2>/dev/null | tail -n +31 | xargs -r rm -rf   # храним 30 последних бэкапов
+echo $REV > /var/lib/kepler-live.rev
+echo "$(date -Is) deployed $REV ($NEW страниц, бэкап $D)"
