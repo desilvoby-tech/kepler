@@ -77,7 +77,7 @@ def process(h):
         h = re.sub(r"<meta name='robots' content='[^']*' />", '', h)
         h = h.replace('<meta charset="UTF-8">', '<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">', 1)
     b = urlpath(BASE) if TEST else ''
-    tail = CHAT_TAGS.format(b=b) + f'<script src="{b}/assets/kepler-forms.js" defer></script>'
+    tail = CHAT_TAGS.format(b=b) + f'<script src="{b}/assets/kepler-forms.js?v=2" defer></script>'
     assert h.count('</body>') == 1, 'нет </body>'
     h = h.replace('</body>', tail + '\n</body>')
     return rel_host(h)
