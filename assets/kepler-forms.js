@@ -54,7 +54,7 @@
   }
 }catch(e){}})();
 
-/* Формы Elementor на статической копии kepler.by.
+/* Формы Elementor на статической копии kepler.by. v3 (06.12.2026): телефон — только белорусские номера.
    Вид и поля — как в WordPress; отправка — в тот же канал, что и онлайн-чат:
    заявка уходит боту, бот пересылает операторам в Telegram. */
 (function () {
@@ -79,26 +79,65 @@
     f.appendChild(m);
   }
 
+  // Телефон — только белорусские номера (06.12.2026, Nout-5): +375 / 375 / 80, коды 25, 29, 33, 44 и городские (15x, 16x, 17, 21x, 22x, 23x).
+  // Номер приводится к виду +375XXXXXXXXX. То же правило — на сервере (kpl-chat, ответ 400 code=phone).
+  var TG = 'https://t.me/+375293213333', VB = 'viber://chat?number=%2B375293213333';
+  function byPhone(v) {
+    var d = String(v || '').replace(/\D/g, ''), r = '';
+    if (/^375\d{9}$/.test(d)) r = d.slice(3);
+    else if (/^80\d{9}$/.test(d)) r = d.slice(2);
+    return /^(25|29|33|44|1[5-7]|2[1-3])\d{7}$/.test(r) ? '+375' + r : null;
+  }
+  window.kplByPhone = byPhone;
+
+  function phoneErr(el, on) {
+    var box = (el.closest && el.closest('.elementor-field-group')) || el.parentNode;
+    var m = box.querySelector('.kpl-phone-err');
+    if (!on) { if (m) m.remove(); el.removeAttribute('aria-invalid'); return; }
+    el.setAttribute('aria-invalid', 'true');
+    var fm = el.form && el.form.querySelector('.elementor-message'); if (fm) fm.remove();
+    if (m) return;
+    var a = 'target="_blank" rel="noopener" style="color:inherit;text-decoration:underline"';
+    m = document.createElement('div');
+    m.className = 'kpl-phone-err';
+    m.setAttribute('role', 'alert');
+    m.setAttribute('style', 'color:#d32f2f;font-size:14px;line-height:1.35;margin-top:6px;width:100%;flex-basis:100%;text-align:left');
+    m.innerHTML = 'Мы не сможем позвонить на этот номер. Напишите нам в <a href="' + TG + '" ' + a + '>Telegram</a> или <a href="' + VB + '" ' + a + '>Viber</a>';
+    box.appendChild(m);
+  }
+
+  function isFormTel(el) { return el && el.type === 'tel' && el.closest && el.closest('form.elementor-form'); }
+  // при выходе из поля: ошибка, если номер введён и он не белорусский (пустое поле — только при отправке)
+  document.addEventListener('focusout', function (e) {
+    var el = e.target; if (!isFormTel(el)) return;
+    var d = el.value.replace(/\D/g, '');
+    phoneErr(el, d.length > 3 && !byPhone(el.value));
+  }, true);
+  // ошибка пропадает, как только номер исправлен
+  document.addEventListener('input', function (e) {
+    var el = e.target; if (isFormTel(el) && byPhone(el.value)) phoneErr(el, false);
+  }, true);
+
   document.addEventListener('submit', function (e) {
     var f = e.target;
     if (!f || !f.matches || !f.matches('form.elementor-form')) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     if (f.reportValidity && !f.reportValidity()) return;
-    var lines = [], phoneOk = true;
+    var badTel = null;
+    f.querySelectorAll('input[type=tel]').forEach(function (t) {
+      var ok = !!byPhone(t.value); phoneErr(t, !ok); if (!ok && !badTel) badTel = t;
+    });
+    if (badTel) { try { badTel.focus(); } catch (er) {} return; }
+    var lines = [];
     f.querySelectorAll('input, select, textarea').forEach(function (el) {
       if (el.type === 'hidden' || el.type === 'submit' || el.type === 'button' || !el.name) return;
       if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
       var v = (el.value || '').trim(); if (!v) return;
       if (el.tagName === 'SELECT' && el.selectedIndex === 0 && v === label(f, el)) return;
-      if (el.type === 'tel' && v.replace(/\D/g, '').length < 12) phoneOk = false;
+      if (el.type === 'tel') v = byPhone(v) || v;
       lines.push(label(f, el) + ': ' + v);
     });
-    var tel = f.querySelector('input[type=tel]');
-    if (!phoneOk && tel) {
-      tel.setCustomValidity('Введите номер полностью'); tel.reportValidity(); tel.setCustomValidity('');
-      return;
-    }
     var btn = f.querySelector('[type=submit]');
     f.classList.add('elementor-form-waiting'); if (btn) btn.disabled = true;
     var sid = (Math.random().toString(36) + Math.random().toString(36) + Date.now().toString(36)).replace(/[^a-z0-9]/g, '').slice(0, 24);
@@ -111,9 +150,15 @@
     check.then(function (ct) {
       var hd = { 'Content-Type': 'application/json' }; if (ct) hd['X-Turnstile-Token'] = ct;
       return fetch(API, { method: 'POST', headers: hd, body: JSON.stringify({ sid: sid, text: text }) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status);
+        .then(function (r) {
+          if (r.status === 400) return r.json().catch(function () { return {}; }).then(function (j) {
+            if (j && j.code === 'phone') { var t = f.querySelector('input[type=tel]'); if (t) phoneErr(t, true); throw new Error('phone'); }
+            throw new Error(400);
+          });
+          if (!r.ok) throw new Error(r.status);
           message(f, true, 'Спасибо! Заявка принята — скоро перезвоним.'); f.reset(); goal('form_sent'); })
-        .catch(function () {
+        .catch(function (er) {
+          if (er && er.message === 'phone') return;
           message(f, false, 'Не удалось отправить. Позвоните нам: +375 (29) 321-33-33'); });
     }, function (er) {
       message(f, false, (er && er.message === 'captcha_cancel') ? 'Проверка отменена — заявка не отправлена.' : 'Не удалось пройти проверку «не робот». Позвоните нам: +375 (29) 321-33-33');
