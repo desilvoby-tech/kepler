@@ -56,7 +56,7 @@
     '.kplx-burger{position:absolute!important;right:6px;top:50%;transform:translateY(-50%);z-index:5;display:inline-flex!important;align-items:center;justify-content:center;width:40px!important;height:40px!important;padding:0!important;margin:0!important;border:1px solid #cfd6e0!important;border-radius:8px!important;background:#fff!important;color:' + DARK + '!important;cursor:pointer;box-shadow:none!important}' +
     '.kplx-burger.fix{position:fixed!important;top:10px;right:10px;transform:none;z-index:9998}' +
     '.kplx-burger.on{background:' + DARK + '!important;color:#fff!important;border-color:' + DARK + '!important}' +
-    '.kplx-menu{display:none;background:#fff;border-bottom:1px solid #e3e7ee;box-shadow:0 8px 16px rgba(0,0,0,.08);font:15px/1.35 Montserrat,system-ui,sans-serif;max-height:75vh;overflow:auto}.kplx-menu.open{display:block}' +
+    '.kplx-menu{display:none;position:fixed;left:0;right:0;z-index:9997;background:#fff;border-top:1px solid #e3e7ee;border-bottom:1px solid #e3e7ee;box-shadow:0 10px 20px rgba(0,0,0,.12);font:15px/1.35 Montserrat,system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}.kplx-menu.open{display:block}' +
     '.kplx-menu ul{list-style:none!important;margin:0!important;padding:0!important;max-width:1240px;margin:0 auto!important}' +
     '.kplx-menu li{display:block!important;margin:0!important;border-top:1px solid #eef1f5;position:relative}' +
     '.kplx-menu a{display:block!important;font-size:15px!important;line-height:1.3!important;padding:12px 56px 12px 16px!important;color:' + DARK + '!important;text-decoration:none!important;font-weight:600;background:none!important}' +
@@ -117,13 +117,20 @@
     });
     menu.appendChild(ul);
     navs.forEach(function (w) { w.classList.add('kplx-navhide'); });
-    bar.parentNode.insertBefore(menu, bar);
+    document.body.appendChild(menu);
     var b = el('button', { 'class': 'kplx-burger', type: 'button', 'aria-label': 'Меню', 'aria-expanded': 'false' },
       '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>');
     var tel = [].filter.call(h.querySelectorAll('a[href^="tel:"]'), function (a) { return a.offsetParent; })[0];
     var host = tel && tel.closest('.elementor-container');
     if (host) { host.classList.add('kplx-host'); host.appendChild(b); } else { b.classList.add('fix'); document.body.appendChild(b); }
-    b.onclick = function () { var on = menu.classList.toggle('open'); b.classList.toggle('on', on); b.setAttribute('aria-expanded', on); };
+    /* шапка kandix «липкая» — меню открывается прямо под её видимой строкой, где бы ни была прокрутка */
+    function pos() { var r = (b.closest('.elementor-section') || h).getBoundingClientRect(), t = Math.max(0, Math.round(b.classList.contains('fix') ? b.getBoundingClientRect().bottom + 8 : r.bottom)); menu.style.top = t + 'px'; menu.style.maxHeight = (innerHeight - t) + 'px'; }
+    function set(on) { menu.classList.toggle('open', on); b.classList.toggle('on', on); b.setAttribute('aria-expanded', on); if (on) pos(); }
+    b.onclick = function (e) { e.stopPropagation(); set(!menu.classList.contains('open')); };
+    document.addEventListener('click', function (e) { if (menu.classList.contains('open') && !menu.contains(e.target) && e.target !== b) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    window.addEventListener('resize', function () { if (menu.classList.contains('open')) pos(); });
+    window.addEventListener('scroll', function () { if (menu.classList.contains('open')) pos(); }, { passive: true });
   }
   /* на телефоне подсказка в поле должна помещаться целиком: шрифт 14px, при нехватке места — меньше (не меньше 12px) */
   function fitPh() {
