@@ -99,8 +99,15 @@
   function place() {
     var h = document.querySelector('header[data-elementor-type="header"]') || document.querySelector('header');
     if (h && h.parentNode) h.parentNode.insertBefore(bar, h.nextSibling); else document.body.insertBefore(bar, document.body.firstChild);
-    if (KX) { logoHome(h); burger(h); }
+    if (KX) { logoHome(h); burger(h); fixGap(h); window.addEventListener('resize', function () { fixGap(h); }); }
     fitPh();
+  }
+  /* kandix.com: шапка заходит на первый блок страницы (отступ снизу −20px, у блока +20px). Полоса статуса встаёт между ними —
+     без поправки она уезжала под шапку, а под ней оставалась белая полоса */
+  function fixGap(h) {
+    if (!h || bar.parentNode !== h.parentNode) return;
+    var last = h.lastElementChild, m = last ? -parseFloat(getComputedStyle(last).marginBottom) || 0 : 0;
+    bar.style.marginTop = m > 0 ? m + 'px' : ''; bar.style.marginBottom = m > 0 ? -m + 'px' : '';
   }
   /* kandix: логотип KANDIX в шапке — ссылка на главную (в копии сайта он был просто текстом) */
   function logoHome(h) {
