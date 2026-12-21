@@ -88,7 +88,7 @@
     burger.addEventListener('click', function () { toggle(); });
     /* кнопка ☰ — справа в строке шапки с меню (в поле справа от «Заказать услугу»), не сдвигая кнопки темы */
     var w = h && (h.querySelector('.elementor-element-3751997') || [].slice.call(h.querySelectorAll('.elementor-widget-button')).pop());
-    var row = w && (w.closest('.elementor-top-section, .elementor-section:not(.elementor-inner-section), .e-con.e-parent') || w.closest('.elementor-section'));
+    var row = null; for (var x = w; x && x !== h; x = x.parentElement) { var rc = x.getBoundingClientRect(); if (rc.width > window.innerWidth * 0.8 && rc.height < 110) { row = x; break; } } /* строка шапки во всю ширину */
     if (row) { if (getComputedStyle(row).position === 'static') row.style.position = 'relative'; burger.classList.add('kplx-burger-abs'); row.appendChild(burger); }
     else { burger.classList.add('kplx-burger-fix'); document.body.appendChild(burger); }
     /* телефон: ☰ темы открывает и полосу */
