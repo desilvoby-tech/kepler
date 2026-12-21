@@ -41,7 +41,8 @@
     '.kplx-burger{display:inline-flex!important;align-items:center;justify-content:center;width:40px!important;height:40px!important;padding:0!important;margin:0 0 0 10px!important;border:1px solid ' + DARK + '!important;border-radius:8px!important;background:#fff!important;color:' + DARK + '!important;cursor:pointer;vertical-align:middle}' +
     '.kplx-burger.on{background:' + DARK + '!important;color:#fff!important}' +
     '.kplx-burger-fix{position:fixed;top:10px;right:10px;z-index:9998}' +
-    '.kplx-burger-abs{position:absolute!important;right:12px;top:50%;transform:translateY(-50%);z-index:5;margin:0!important}' +
+    '.kplx-burger-abs{position:absolute!important;right:16px;top:50%;transform:translateY(-50%);z-index:5;margin:0!important;width:auto!important;height:30px!important;padding:0 10px!important;gap:6px;background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;font:600 13px Montserrat,system-ui,sans-serif!important}' +
+    '.kplx-burger-abs.on{background:#fff!important;color:' + DARK + '!important}' +
     '@media(max-width:1024px){.kplx-burger-abs{display:none!important}}' +
     '.kplx-go{display:none!important}' +
     '.kplx-pop{border-radius:10px;margin:0 0 10px}.kplx-pop .kplx-in{padding:8px}' +
@@ -87,8 +88,10 @@
     burger = el('button', { 'class': 'kplx-burger', type: 'button', 'aria-label': 'Меню: статус ремонта и онлайн-запись', 'aria-expanded': 'false', title: 'Статус ремонта и онлайн-запись' }, BURGER);
     burger.addEventListener('click', function () { toggle(); });
     /* кнопка ☰ — справа в строке шапки с меню (в поле справа от «Заказать услугу»), не сдвигая кнопки темы */
-    var w = h && (h.querySelector('.elementor-element-3751997') || [].slice.call(h.querySelectorAll('.elementor-widget-button')).pop());
-    var row = null; for (var x = w; x && x !== h; x = x.parentElement) { var rc = x.getBoundingClientRect(); if (rc.width > window.innerWidth * 0.8 && rc.height < 110) { row = x; break; } } /* строка шапки во всю ширину */
+    /* в тёмной верхней строке шапки (адрес, почта…), справа — там свободно */
+    var w = h && (h.querySelector('.elementor-widget-icon-list') || h.querySelector('.elementor-widget'));
+    var row = null; for (var x = w; x && x !== h; x = x.parentElement) { var rc = x.getBoundingClientRect(); if (rc.width > window.innerWidth * 0.8 && rc.height < 70) { row = x; break; } }
+    burger.innerHTML = BURGER + '<span class="kplx-bl">Статус ремонта · запись</span>';
     if (row) { if (getComputedStyle(row).position === 'static') row.style.position = 'relative'; burger.classList.add('kplx-burger-abs'); row.appendChild(burger); }
     else { burger.classList.add('kplx-burger-fix'); document.body.appendChild(burger); }
     /* телефон: ☰ темы открывает и полосу */
