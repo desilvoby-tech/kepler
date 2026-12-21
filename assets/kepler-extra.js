@@ -105,9 +105,13 @@
   /* kandix.com: шапка заходит на первый блок страницы (отступ снизу −20px, у блока +20px). Полоса статуса встаёт между ними —
      без поправки она уезжала под шапку, а под ней оставалась белая полоса */
   function fixGap(h) {
-    if (!h || bar.parentNode !== h.parentNode) return;
-    var last = h.lastElementChild, m = last ? -parseFloat(getComputedStyle(last).marginBottom) || 0 : 0;
-    bar.style.marginTop = m > 0 ? m + 'px' : ''; bar.style.marginBottom = m > 0 ? -m + 'px' : '';
+    if (!h || bar.parentNode !== h.parentNode || window.scrollY > 5) return;
+    var last = h.lastElementChild, m = last ? Math.max(0, -parseFloat(getComputedStyle(last).marginBottom) || 0) : 0;
+    bar.style.marginTop = ''; bar.style.marginBottom = m ? -m + 'px' : '';
+    /* полоса — сразу под шапкой: не под её «липкой» (fixed) строкой и без захода шапки на неё */
+    var low = 0; [].forEach.call(h.querySelectorAll('.elementor-section'), function (x) { if (getComputedStyle(x).position === 'fixed') low = Math.max(low, x.getBoundingClientRect().bottom); });
+    var shift = Math.max(m, low - bar.getBoundingClientRect().top, 0);
+    bar.style.marginTop = shift ? shift + 'px' : '';
   }
   /* kandix: логотип KANDIX в шапке — ссылка на главную (в копии сайта он был просто текстом) */
   function logoHome(h) {
