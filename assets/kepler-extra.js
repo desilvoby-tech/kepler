@@ -37,16 +37,6 @@
     '.kplx-chips button:disabled{opacity:.35;cursor:default}' +
     '.kplx-row{display:flex;gap:8px;margin-top:16px}.kplx-row .kplx-btn{flex:1}' +
     '.kplx-msg{margin-top:10px;font-size:14px}.kplx-err{color:#d32f2f}' +
-    '.kplx-bar{display:none}.kplx-bar.open{display:block;box-shadow:0 6px 14px rgba(0,0,0,.08)}' +
-    '.kplx-burger{display:inline-flex!important;align-items:center;justify-content:center;width:40px!important;height:40px!important;padding:0!important;margin:0 0 0 10px!important;border:1px solid ' + DARK + '!important;border-radius:8px!important;background:#fff!important;color:' + DARK + '!important;cursor:pointer;vertical-align:middle}' +
-    '.kplx-burger.on{background:' + DARK + '!important;color:#fff!important}' +
-    '.kplx-burger-fix{position:fixed;top:10px;right:10px;z-index:9998}' +
-    '.kplx-burger-abs{position:absolute!important;right:16px;top:50%;transform:translateY(-50%);z-index:5;margin:0!important;width:auto!important;height:30px!important;padding:0 10px!important;gap:6px;background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;font:600 13px Montserrat,system-ui,sans-serif!important}' +
-    '.kplx-burger-abs.on{background:#fff!important;color:' + DARK + '!important}' +
-    '@media(max-width:1024px){.kplx-burger-abs{display:none!important}}' +
-    '.kplx-go{display:none!important}' +
-    '.kplx-pop{border:0;background:transparent;margin:0}.kplx-pop .kplx-in{flex-direction:column;align-items:stretch;padding:48px 16px 6px;gap:8px}' +
-    '.kplx-pop .kplx-lbl{display:block!important;text-align:left}.kplx-pop .kplx-f{flex:1 1 auto}.kplx-pop .kplx-f input{flex:1;width:auto!important;max-width:none!important;min-width:0}.kplx-pop .kplx-btn.o{width:100%}.kplx-pop .kplx-res{text-align:left}' +
     '.kplx-bar button,.kplx-m button{box-shadow:none!important;text-transform:none!important;letter-spacing:normal!important;min-height:0!important;line-height:1.2!important;margin:0!important}' +
     '.kplx-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 0 6px}' +
     '.kplx-hd h3{margin:0!important}' +
@@ -58,7 +48,7 @@
     '.kplx-bar .kplx-btn:not(.o),.kplx-m .kplx-btn{background:' + GREEN + '!important;color:#fff!important;border:0!important}' +
     '@media(max-width:600px){.kplx-in{padding:6px 8px;gap:6px}.kplx-lbl{display:none}.kplx-f{flex:1 1 100%}.kplx-f input{flex:1;width:auto;height:36px;font-size:14px;max-width:none}'+
     '.kplx-bar .kplx-btn{height:38px!important;padding:0 12px!important;font-size:14px!important}.kplx-bar .kplx-btn.o{flex:1 1 100%}'+
-    '.kplx-f input{height:38px!important;width:100%!important;min-width:0;font-size:13px!important;padding:0 9px!important}.kplx-res{font-size:13px}.kplx-f .kplx-btn{width:46px!important;padding:0!important;display:flex!important;align-items:center;justify-content:center}.kplx-gt{display:none}.kplx-go{display:block!important}'+
+    '.kplx-f input{height:38px!important;width:100%!important;min-width:0;font-size:13px!important;padding:0 9px!important}.kplx-res{font-size:13px}.kplx-f .kplx-btn{width:46px!important;padding:0!important;display:flex!important;align-items:center;justify-content:center}.kplx-gt{display:none}.kplx-go{display:block}'+
     '.kplx-ov{padding:10px 8px}.kplx-m{padding:14px 14px 16px;font-size:14px}.kplx-m h3{font-size:17px!important}.kplx-m label{margin:8px 0 3px;font-size:13px}.kplx-m .kplx-chips button{padding:5px 8px!important;font-size:13px!important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -73,39 +63,16 @@
     '<form class="kplx-f" autocomplete="off"><input type="text" inputmode="numeric" placeholder="№ договора (например 26-3100) или телефон" aria-label="Номер договора"><button class="kplx-btn" type="submit" aria-label="Узнать статус"><span class="kplx-gt">Узнать</span><svg class="kplx-go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></form>' +
     '<button class="kplx-btn o" type="button" data-kplx-book>📅 Онлайн-запись</button>' +
     '<div class="kplx-res" hidden></div></div>');
-  /* 21.12.2026 (владелец): полоса спрятана под меню «три полоски» (☰): на компьютере — своя кнопка ☰ рядом с «Заказать услугу»,
-     на телефоне — кнопка ☰ темы (меню сайта) открывает и полосу. Ссылка #status открывает полосу. */
-  var BURGER = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
-  var burger = null;
-  function toggle(on) {
-    var v = on == null ? !bar.classList.contains('open') : !!on; bar.classList.toggle('open', v);
-    if (burger) { burger.classList.toggle('on', v); burger.setAttribute('aria-expanded', v ? 'true' : 'false'); }
-    if (v) { var i = bar.querySelector('.kplx-f input'); if (i && window.innerWidth > 600) setTimeout(function () { try { i.focus(); } catch (e) {} }, 50); }
-  }
-  window.kplStatus = function () { toggle(true); try { bar.scrollIntoView({ block: 'nearest' }); } catch (e) {} };
   function place() {
     var h = document.querySelector('header[data-elementor-type="header"]') || document.querySelector('header');
     if (h && h.parentNode) h.parentNode.insertBefore(bar, h.nextSibling); else document.body.insertBefore(bar, document.body.firstChild);
-    burger = el('button', { 'class': 'kplx-burger', type: 'button', 'aria-label': 'Меню: статус ремонта и онлайн-запись', 'aria-expanded': 'false', title: 'Статус ремонта и онлайн-запись' }, BURGER);
-    burger.addEventListener('click', function () { toggle(); });
-    /* кнопка ☰ — справа в строке шапки с меню (в поле справа от «Заказать услугу»), не сдвигая кнопки темы */
-    /* в тёмной верхней строке шапки (адрес, почта…), справа — там свободно */
-    var w = h && (h.querySelector('.elementor-widget-icon-list') || h.querySelector('.elementor-widget'));
-    var row = null; for (var x = w; x && x !== h; x = x.parentElement) { var rc = x.getBoundingClientRect(); if (rc.width > window.innerWidth * 0.8 && rc.height < 70) { row = x; break; } }
-    burger.innerHTML = BURGER + '<span class="kplx-bl">Статус ремонта · запись</span>';
-    if (row) { if (getComputedStyle(row).position === 'static') row.style.position = 'relative'; burger.classList.add('kplx-burger-abs'); row.appendChild(burger); }
-    else { burger.classList.add('kplx-burger-fix'); document.body.appendChild(burger); }
-    /* телефон: ☰ темы открывает и полосу */
-    if (h) [].forEach.call(h.querySelectorAll('.elementor-menu-toggle'), function (t) { t.addEventListener('click', function () { setTimeout(function () { toggle(t.classList.contains('elementor-active') || t.getAttribute('aria-expanded') === 'true'); }, 30); }); });
-    if (location.hash === '#status') window.kplStatus();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
 
   try { if (window.matchMedia('(max-width:600px)').matches) bar.querySelector('.kplx-f input').placeholder = 'Статус ремонта: № договора или телефон'; } catch (e) {}
-  function wire(root) {
-  var res = root.querySelector('.kplx-res');
+  var res = bar.querySelector('.kplx-res');
   function show(html) { res.hidden = false; res.innerHTML = html; }
-  root.querySelector('form').addEventListener('submit', function (e) {
+  bar.querySelector('form').addEventListener('submit', function (e) {
     e.preventDefault();
     var raw = this.querySelector('input').value.trim(), dg = raw.replace(/\D/g, '');
     if (dg.length < 4) { show('<span class="kplx-err">Введите номер договора (например 26-3100) или телефон</span>'); return; }
@@ -124,19 +91,6 @@
         show('<span class="kplx-err">Не удалось узнать статус. Позвоните: <a href="tel:+375293213333">8 (029) 321-33-33</a></span>');
       }, function () { show('<span class="kplx-err">Не удалось узнать статус. Позвоните: <a href="tel:+375293213333">8 (029) 321-33-33</a></span>'); });
   });
-  }
-  wire(bar);
-  /* телефон: меню сайта (☰ — всплывающее окно темы) — сверху статус ремонта и онлайн-запись */
-  function popupAdd() {
-    [].forEach.call(document.querySelectorAll('.elementor-popup-modal'), function (pm) {
-      if (pm.querySelector('.kplx-pop') || pm.offsetParent === null && getComputedStyle(pm).display === 'none') return;
-      var box = pm.querySelector('.dialog-message, .dialog-widget-content') || pm; var d = el('div', { 'class': 'kplx-bar open kplx-pop' }, bar.innerHTML);
-      d.querySelector('.kplx-res').hidden = true; d.querySelector('.kplx-res').innerHTML = ''; d.querySelector('.kplx-f input').value = '';
-      box.insertBefore(d, box.firstChild); wire(d);
-    });
-  }
-  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('header .elementor-element-66ad842, header .elementor-widget-icon a[href*="elementor-action"]')) { setTimeout(popupAdd, 250); setTimeout(popupAdd, 700); } }, true);
-  try { if (window.jQuery) jQuery(document).on('elementor/popup/show', function () { setTimeout(popupAdd, 50); }); } catch (e) {}
 
   /* ---------- онлайн-запись ---------- */
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -220,7 +174,7 @@
       });
     };
   }
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-kplx-book], a[href="#online-zapis"]'); if (b) { e.preventDefault(); openBook(); } var s2 = e.target.closest && e.target.closest('a[href="#status"]'); if (s2) { e.preventDefault(); window.kplStatus(); } });
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-kplx-book], a[href="#online-zapis"]'); if (b) { e.preventDefault(); openBook(); } });
   if (location.hash === '#online-zapis') setTimeout(openBook, 300);
   window.kplBook = openBook;
 })();
