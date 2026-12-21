@@ -41,6 +41,9 @@
     '.kplx-burger{display:inline-flex!important;align-items:center;justify-content:center;width:40px!important;height:40px!important;padding:0!important;margin:0 0 0 10px!important;border:1px solid ' + DARK + '!important;border-radius:8px!important;background:#fff!important;color:' + DARK + '!important;cursor:pointer;vertical-align:middle}' +
     '.kplx-burger.on{background:' + DARK + '!important;color:#fff!important}' +
     '.kplx-burger-fix{position:fixed;top:10px;right:10px;z-index:9998}' +
+    '.kplx-burger-abs{position:absolute!important;right:12px;top:50%;transform:translateY(-50%);z-index:5;margin:0!important}' +
+    '@media(max-width:1024px){.kplx-burger-abs{display:none!important}}' +
+    '.kplx-go{display:none!important}' +
     '.kplx-pop{border-radius:10px;margin:0 0 10px}.kplx-pop .kplx-in{padding:8px}' +
     '.kplx-bar button,.kplx-m button{box-shadow:none!important;text-transform:none!important;letter-spacing:normal!important;min-height:0!important;line-height:1.2!important;margin:0!important}' +
     '.kplx-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 0 6px}' +
@@ -53,7 +56,7 @@
     '.kplx-bar .kplx-btn:not(.o),.kplx-m .kplx-btn{background:' + GREEN + '!important;color:#fff!important;border:0!important}' +
     '@media(max-width:600px){.kplx-in{padding:6px 8px;gap:6px}.kplx-lbl{display:none}.kplx-f{flex:1 1 100%}.kplx-f input{flex:1;width:auto;height:36px;font-size:14px;max-width:none}'+
     '.kplx-bar .kplx-btn{height:38px!important;padding:0 12px!important;font-size:14px!important}.kplx-bar .kplx-btn.o{flex:1 1 100%}'+
-    '.kplx-f input{height:38px!important;width:100%!important;min-width:0;font-size:13px!important;padding:0 9px!important}.kplx-res{font-size:13px}.kplx-f .kplx-btn{width:46px!important;padding:0!important;display:flex!important;align-items:center;justify-content:center}.kplx-gt{display:none}.kplx-go{display:block}'+
+    '.kplx-f input{height:38px!important;width:100%!important;min-width:0;font-size:13px!important;padding:0 9px!important}.kplx-res{font-size:13px}.kplx-f .kplx-btn{width:46px!important;padding:0!important;display:flex!important;align-items:center;justify-content:center}.kplx-gt{display:none}.kplx-go{display:block!important}'+
     '.kplx-ov{padding:10px 8px}.kplx-m{padding:14px 14px 16px;font-size:14px}.kplx-m h3{font-size:17px!important}.kplx-m label{margin:8px 0 3px;font-size:13px}.kplx-m .kplx-chips button{padding:5px 8px!important;font-size:13px!important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -83,8 +86,10 @@
     if (h && h.parentNode) h.parentNode.insertBefore(bar, h.nextSibling); else document.body.insertBefore(bar, document.body.firstChild);
     burger = el('button', { 'class': 'kplx-burger', type: 'button', 'aria-label': 'Меню: статус ремонта и онлайн-запись', 'aria-expanded': 'false', title: 'Статус ремонта и онлайн-запись' }, BURGER);
     burger.addEventListener('click', function () { toggle(); });
+    /* кнопка ☰ — справа в строке шапки с меню (в поле справа от «Заказать услугу»), не сдвигая кнопки темы */
     var w = h && (h.querySelector('.elementor-element-3751997') || [].slice.call(h.querySelectorAll('.elementor-widget-button')).pop());
-    if (w && w.parentNode) { w.parentNode.style.flexWrap = 'nowrap'; w.style.display = 'inline-flex'; w.style.alignItems = 'center'; w.appendChild(burger); }
+    var row = w && (w.closest('.elementor-top-section, .elementor-section:not(.elementor-inner-section), .e-con.e-parent') || w.closest('.elementor-section'));
+    if (row) { if (getComputedStyle(row).position === 'static') row.style.position = 'relative'; burger.classList.add('kplx-burger-abs'); row.appendChild(burger); }
     else { burger.classList.add('kplx-burger-fix'); document.body.appendChild(burger); }
     /* телефон: ☰ темы открывает и полосу */
     if (h) [].forEach.call(h.querySelectorAll('.elementor-menu-toggle'), function (t) { t.addEventListener('click', function () { setTimeout(function () { toggle(t.classList.contains('elementor-active') || t.getAttribute('aria-expanded') === 'true'); }, 30); }); });
