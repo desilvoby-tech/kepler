@@ -172,12 +172,18 @@
   }
   /* kandix: меню сайта (Главная, Компьютерная помощь, Ремонт техники, Статьи, Цены, Контакты…) спрятано под ☰ справа в верхней строке шапки */
   function burger(h) {
-    var navs = h ? [].slice.call(h.querySelectorAll('.elementor-widget-nav-menu')) : [];
-    var src = navs.map(function (w) { return w.querySelector('ul.elementor-nav-menu') || w.querySelector('ul'); }).filter(Boolean)[0];
-    if (!src) return;
-    if (!KX) src = keplerMenu(navs);
-    var menu = el('nav', { 'class': 'kplx-menu', 'aria-label': 'Меню сайта' }), ul = src.cloneNode(true);
-    ul.removeAttribute('id'); ul.className = ''; [].forEach.call(ul.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
+    if (!h) return;
+    var navs = [].slice.call(h.querySelectorAll('.elementor-widget-nav-menu')), ul;
+    if (KX) { /* kandix: пункты из всех меню шапки, без повторов */
+      var seen = {}; ul = document.createElement('ul');
+      navs.forEach(function (w) {
+        var src = w.querySelector('ul.elementor-nav-menu') || w.querySelector('ul'); if (!src) return;
+        [].forEach.call(src.children, function (li) { var k = (li.firstElementChild || li).textContent.trim(); if (!k || seen[k]) return; seen[k] = 1; ul.appendChild(li.cloneNode(true)); });
+      });
+      if (!ul.children.length) return;
+    } else { if (!navs.length) return; ul = keplerMenu(navs); }
+    var menu = el('nav', { 'class': 'kplx-menu', 'aria-label': 'Меню сайта' });
+    [].forEach.call(ul.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
     [].forEach.call(ul.querySelectorAll('li'), function (li) {
       var sub = li.querySelector(':scope > ul'); if (!sub) return;
       var t = el('button', { 'class': 'kplx-sub', type: 'button', 'aria-label': 'Открыть подменю' }, '▾');
