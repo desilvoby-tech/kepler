@@ -18,7 +18,10 @@
     '.kplx-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center}' +
     '.kplx-lbl{font-weight:700}' +
     '.kplx-f{display:flex;gap:8px;align-items:center;flex:0 1 auto}' +
-    '.kplx-f input{height:40px;border:1px solid #cfd6e0;border-radius:8px;padding:0 12px;font:inherit;width:300px;max-width:52vw;background:#fff;color:' + DARK + '}' +
+    '.kplx-f input{height:40px;border:1px solid #cfd6e0;border-radius:8px;padding:0 12px;font:inherit;width:360px;max-width:60vw;background:#fff;color:' + DARK + '}' +
+    '.kplx-bar .kplx-f input{border:1px solid #cfd6e0!important;border-radius:8px!important;padding:0 12px!important;background:#fff!important;color:' + DARK + '!important;box-shadow:none!important;margin:0!important;font-size:15px!important}' +
+    '.kplx-bar input::placeholder,.kplx-m input::placeholder,.kplx-m textarea::placeholder{color:#a7afbb!important;opacity:1}' +
+    '.kplx-go{display:none}' +
     '.kplx-btn{height:40px;border:0;border-radius:8px;padding:0 16px;font:600 15px Montserrat,system-ui,sans-serif;cursor:pointer;background:' + GREEN + ';color:#fff;white-space:nowrap}' +
     '.kplx-btn.o{background:#fff;color:' + DARK + ';border:1px solid ' + DARK + '}' +
     '.kplx-res{flex-basis:100%;text-align:center;font-size:15px}' +
@@ -44,7 +47,8 @@
     '.kplx-bar .kplx-btn.o{background:#fff!important;color:' + DARK + '!important;border:1px solid ' + DARK + '!important}' +
     '.kplx-bar .kplx-btn:not(.o),.kplx-m .kplx-btn{background:' + GREEN + '!important;color:#fff!important;border:0!important}' +
     '@media(max-width:600px){.kplx-in{padding:6px 8px;gap:6px}.kplx-lbl{display:none}.kplx-f{flex:1 1 100%}.kplx-f input{flex:1;width:auto;height:36px;font-size:14px;max-width:none}'+
-    '.kplx-bar .kplx-btn{height:36px!important;padding:0 12px!important;font-size:14px!important}.kplx-bar .kplx-btn.o{flex:1 1 100%}'+
+    '.kplx-bar .kplx-btn{height:38px!important;padding:0 12px!important;font-size:14px!important}.kplx-bar .kplx-btn.o{flex:1 1 100%}'+
+    '.kplx-f input{height:38px!important;width:100%!important;min-width:0}.kplx-f .kplx-btn{width:46px!important;padding:0!important;display:flex!important;align-items:center;justify-content:center}.kplx-gt{display:none}.kplx-go{display:block}'+
     '.kplx-ov{padding:10px 8px}.kplx-m{padding:14px 14px 16px;font-size:14px}.kplx-m h3{font-size:17px!important}.kplx-m label{margin:8px 0 3px;font-size:13px}.kplx-m .kplx-chips button{padding:5px 8px!important;font-size:13px!important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -56,7 +60,7 @@
   var bar = el('div', { 'class': 'kplx-bar' },
     '<div class="kplx-in">' +
     '<span class="kplx-lbl">🔎 Узнайте статус ремонта:</span>' +
-    '<form class="kplx-f" autocomplete="off"><input type="text" inputmode="numeric" placeholder="Статус ремонта: № договора, напр. 26-3100" aria-label="Номер договора"><button class="kplx-btn" type="submit">Узнать</button></form>' +
+    '<form class="kplx-f" autocomplete="off"><input type="text" inputmode="numeric" placeholder="Статус ремонта — № договора, например 26-3100" aria-label="Номер договора"><button class="kplx-btn" type="submit" aria-label="Узнать статус"><span class="kplx-gt">Узнать</span><svg class="kplx-go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></form>' +
     '<button class="kplx-btn o" type="button" data-kplx-book>📅 Онлайн-запись</button>' +
     '<div class="kplx-res" hidden></div></div>');
   function place() {
