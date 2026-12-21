@@ -18,7 +18,7 @@
     '.kplx-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center}' +
     '.kplx-lbl{font-weight:700}' +
     '.kplx-f{display:flex;gap:8px;align-items:center;flex:0 1 auto}' +
-    '.kplx-f input{height:40px;border:1px solid #cfd6e0;border-radius:8px;padding:0 12px;font:inherit;width:230px;max-width:52vw;background:#fff;color:' + DARK + '}' +
+    '.kplx-f input{height:40px;border:1px solid #cfd6e0;border-radius:8px;padding:0 12px;font:inherit;width:300px;max-width:52vw;background:#fff;color:' + DARK + '}' +
     '.kplx-btn{height:40px;border:0;border-radius:8px;padding:0 16px;font:600 15px Montserrat,system-ui,sans-serif;cursor:pointer;background:' + GREEN + ';color:#fff;white-space:nowrap}' +
     '.kplx-btn.o{background:#fff;color:' + DARK + ';border:1px solid ' + DARK + '}' +
     '.kplx-res{flex-basis:100%;text-align:center;font-size:15px}' +
@@ -34,8 +34,18 @@
     '.kplx-chips button:disabled{opacity:.35;cursor:default}' +
     '.kplx-row{display:flex;gap:8px;margin-top:16px}.kplx-row .kplx-btn{flex:1}' +
     '.kplx-msg{margin-top:10px;font-size:14px}.kplx-err{color:#d32f2f}' +
-    '.kplx-x{float:right;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:#888}' +
-    '@media(max-width:600px){.kplx-in{padding:8px 10px}.kplx-lbl{flex-basis:100%;text-align:center}.kplx-f input{width:170px}}';
+    '.kplx-bar button,.kplx-m button{box-shadow:none!important;text-transform:none!important;letter-spacing:normal!important;min-height:0!important;line-height:1.2!important;margin:0!important}' +
+    '.kplx-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 0 6px}' +
+    '.kplx-hd h3{margin:0!important}' +
+    '.kplx-m .kplx-x{flex:0 0 auto;width:32px!important;height:32px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#eef1f5!important;color:#555!important;font:400 22px/32px system-ui,sans-serif!important;text-align:center;cursor:pointer}' +
+    '.kplx-m .kplx-chips button{padding:6px 10px!important;font-size:14px!important;border-radius:8px!important;background:#fff!important;color:' + DARK + '!important;border:1px solid #cfd6e0!important;height:auto!important}' +
+    '.kplx-m .kplx-chips button.on{background:' + GREEN + '!important;border-color:' + GREEN + '!important;color:#fff!important}' +
+    '.kplx-bar .kplx-btn,.kplx-m .kplx-btn{height:40px!important;padding:0 16px!important;border-radius:8px!important;font-size:15px!important}' +
+    '.kplx-bar .kplx-btn.o{background:#fff!important;color:' + DARK + '!important;border:1px solid ' + DARK + '!important}' +
+    '.kplx-bar .kplx-btn:not(.o),.kplx-m .kplx-btn{background:' + GREEN + '!important;color:#fff!important;border:0!important}' +
+    '@media(max-width:600px){.kplx-in{padding:6px 8px;gap:6px}.kplx-lbl{display:none}.kplx-f{flex:1 1 100%}.kplx-f input{flex:1;width:auto;height:36px;font-size:14px;max-width:none}'+
+    '.kplx-bar .kplx-btn{height:36px!important;padding:0 12px!important;font-size:14px!important}.kplx-bar .kplx-btn.o{flex:1 1 100%}'+
+    '.kplx-ov{padding:10px 8px}.kplx-m{padding:14px 14px 16px;font-size:14px}.kplx-m h3{font-size:17px!important}.kplx-m label{margin:8px 0 3px;font-size:13px}.kplx-m .kplx-chips button{padding:5px 8px!important;font-size:13px!important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
@@ -46,7 +56,7 @@
   var bar = el('div', { 'class': 'kplx-bar' },
     '<div class="kplx-in">' +
     '<span class="kplx-lbl">🔎 Узнайте статус ремонта:</span>' +
-    '<form class="kplx-f" autocomplete="off"><input type="text" inputmode="numeric" placeholder="номер договора, например 26-3100" aria-label="Номер договора"><button class="kplx-btn" type="submit">Узнать</button></form>' +
+    '<form class="kplx-f" autocomplete="off"><input type="text" inputmode="numeric" placeholder="Статус ремонта: № договора, напр. 26-3100" aria-label="Номер договора"><button class="kplx-btn" type="submit">Узнать</button></form>' +
     '<button class="kplx-btn o" type="button" data-kplx-book>📅 Онлайн-запись</button>' +
     '<div class="kplx-res" hidden></div></div>');
   function place() {
@@ -92,10 +102,10 @@
     function close() { ov.remove(); }
     ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
     var ds = days();
-    m.innerHTML = '<button class="kplx-x" type="button" aria-label="Закрыть">×</button><h3>📅 Онлайн-запись в сервис</h3>' +
+    m.innerHTML = '<div class="kplx-hd"><h3>📅 Онлайн-запись</h3><button class="kplx-x" type="button" aria-label="Закрыть">×</button></div>' +
       '<label>Что ремонтируем</label><div class="kplx-chips" data-k="type">' + TYPES.map(function (t) { return '<button type="button" data-v="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' +
       '<label for="kplx-prob">Что случилось</label><textarea id="kplx-prob" rows="2" placeholder="например: не включается, разбит экран"></textarea>' +
-      '<label>Как передадите технику</label><div class="kplx-chips" data-k="mode"><button type="button" data-v="self" class="on">Привезу сам (ул. Рогачёвская, 13)</button><button type="button" data-v="courier">Нужен курьер</button></div>' +
+      '<label>Как передадите технику</label><div class="kplx-chips" data-k="mode"><button type="button" data-v="self" class="on">Привезу сам</button><button type="button" data-v="courier">Нужен курьер</button></div>' +
       '<div data-adr hidden><label for="kplx-adr">Адрес, откуда забрать</label><input id="kplx-adr" placeholder="улица, дом, квартира"></div>' +
       '<label data-when-lbl>День</label><div class="kplx-chips" data-k="day">' + ds.map(function (d, i) { return '<button type="button" data-v="' + ymd(d) + '">' + (i === 0 && ymd(d) === ymd(new Date()) ? 'Сегодня' : WD[d.getDay()]) + ' ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '</button>'; }).join('') + '</div>' +
       '<label>Время</label><div class="kplx-chips" data-k="hm"><span style="color:#888;font-size:14px">сначала выберите день</span></div>' +
@@ -140,7 +150,7 @@
           if (r.status === 400) throw new Error('phone'); if (!r.ok) throw new Error(r.status);
           goal('book_sent');
           var d = new Date(S.day + 'T12:00:00');
-          m.innerHTML = '<button class="kplx-x" type="button" aria-label="Закрыть">×</button><h3>✅ Вы записаны</h3><p>' +
+          m.innerHTML = '<div class="kplx-hd"><h3>✅ Вы записаны</h3><button class="kplx-x" type="button" aria-label="Закрыть">×</button></div><p>' +
             (S.mode === 'courier' ? 'Курьер заберёт технику ' : 'Ждём вас ') + WD[d.getDay()] + ' ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + ' в ' + S.hm +
             (S.mode === 'courier' ? ' по адресу: ' + esc(adr) + '.' : ' по адресу: г. Гомель, ул. Рогачёвская, 13.') +
             '</p><p>Мы позвоним, чтобы подтвердить. Телефон сервиса: <a href="tel:+375293213333">8 (029) 321-33-33</a>.</p><div class="kplx-row"><button class="kplx-btn" type="button">Хорошо</button></div>';
