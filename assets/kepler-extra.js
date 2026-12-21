@@ -9,6 +9,7 @@
   var CRM = 'https://crm.kepler.by/api/public/web-status?n=';
   var API = '/?rest_route=/kpl/v1/send';
   var GREEN = '#0a9e2a', DARK = '#1f2230';
+  var KX = /(^|\.)kandix\./i.test(location.hostname); // kandix.by / kandix.com — всё спрятано под ☰ в шапке
   var HOURS = { 0: ['10:00', '16:00'], 1: ['10:00', '18:30'], 2: ['10:00', '18:30'], 3: ['10:00', '18:30'], 4: ['10:00', '18:30'], 5: ['10:00', '18:30'], 6: ['10:00', '16:00'] }; // 0 — воскресенье
   var WD = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
   var TYPES = ['Мобильный телефон', 'Ноутбук', 'Компьютер', 'Планшет', 'Телевизор', 'Монитор', 'Принтер', 'Кофемашина', 'Стиральная машина', 'Другое'];
@@ -50,6 +51,11 @@
     '.kplx-bar .kplx-btn{height:38px!important;padding:0 12px!important;font-size:14px!important}.kplx-bar .kplx-btn.o{flex:1 1 100%}'+
     '.kplx-bar .kplx-f input{height:38px!important;width:100%!important;min-width:0;font-size:14px!important;padding:0 8px!important}.kplx-bar .kplx-f input::placeholder{font-size:14px!important}.kplx-res{font-size:13px}.kplx-f .kplx-btn{width:46px!important;padding:0!important;display:flex!important;align-items:center;justify-content:center}.kplx-gt{display:none!important}.kplx-go{display:block!important}'+
     '.kplx-ov{padding:10px 8px}.kplx-m{padding:14px 14px 16px;font-size:14px}.kplx-m h3{font-size:17px!important}.kplx-m label{margin:8px 0 3px;font-size:13px}.kplx-m .kplx-chips button{padding:5px 8px!important;font-size:13px!important}}';
+  if (KX) css += '.kplx-bar{display:none}.kplx-bar.open{display:block;box-shadow:0 6px 14px rgba(0,0,0,.08)}' +
+    '.kplx-host{position:relative!important;padding-right:54px!important}' +
+    '.kplx-burger{position:absolute!important;right:6px;top:50%;transform:translateY(-50%);z-index:5;display:inline-flex!important;align-items:center;justify-content:center;width:40px!important;height:40px!important;padding:0!important;margin:0!important;border:1px solid #cfd6e0!important;border-radius:8px!important;background:#fff!important;color:' + DARK + '!important;cursor:pointer;box-shadow:none!important}' +
+    '.kplx-burger.fix{position:fixed!important;top:10px;right:10px;transform:none;z-index:9998}' +
+    '.kplx-burger.on{background:' + DARK + '!important;color:#fff!important;border-color:' + DARK + '!important}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
@@ -66,10 +72,31 @@
   function place() {
     var h = document.querySelector('header[data-elementor-type="header"]') || document.querySelector('header');
     if (h && h.parentNode) h.parentNode.insertBefore(bar, h.nextSibling); else document.body.insertBefore(bar, document.body.firstChild);
+    if (KX) burger(h);
+    fitPh();
   }
+  /* kandix: кнопка ☰ справа в верхней строке шапки — открывает статус ремонта и онлайн-запись */
+  function burger(h) {
+    var b = el('button', { 'class': 'kplx-burger', type: 'button', 'aria-label': 'Меню: статус ремонта и онлайн-запись', 'aria-expanded': 'false' },
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>');
+    var tel = h && [].filter.call(h.querySelectorAll('a[href^="tel:"]'), function (a) { return a.offsetParent; })[0];
+    var host = tel && tel.closest('.elementor-container');
+    if (host) { host.classList.add('kplx-host'); host.appendChild(b); } else { b.classList.add('fix'); document.body.appendChild(b); }
+    b.onclick = function () { var on = bar.classList.toggle('open'); b.classList.toggle('on', on); b.setAttribute('aria-expanded', on); if (on) { var i = bar.querySelector('.kplx-f input'); try { i.focus({ preventScroll: true }); } catch (e) {} } };
+  }
+  /* на телефоне подсказка в поле должна помещаться целиком: шрифт 14px, при нехватке места — меньше (не меньше 12px) */
+  function fitPh() {
+    var i = bar.querySelector('.kplx-f input');
+    if (!window.matchMedia('(max-width:600px)').matches || !i.clientWidth) return;
+    var cs = getComputedStyle(i), c = document.createElement('canvas').getContext('2d'), w = i.clientWidth - 18, f = 14;
+    for (; f > 12; f -= 0.5) { c.font = f + 'px ' + cs.fontFamily; if (c.measureText(i.placeholder).width <= w) break; }
+    i.style.setProperty('font-size', f + 'px', 'important');
+  }
+  window.addEventListener('resize', function () { fitPh(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitPh(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
 
-  try { if (window.matchMedia('(max-width:600px)').matches) bar.querySelector('.kplx-f input').placeholder = 'Статус: № договора или телефон'; } catch (e) {}
+  try { if (window.matchMedia('(max-width:600px)').matches) bar.querySelector('.kplx-f input').placeholder = 'Статус ремонта: № договора / телефон'; } catch (e) {}
   var res = bar.querySelector('.kplx-res');
   function show(html) { res.hidden = false; res.innerHTML = html; }
   bar.querySelector('form').addEventListener('submit', function (e) {
