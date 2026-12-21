@@ -129,10 +129,15 @@
     if (!h) return;
     var navs = [].slice.call(h.querySelectorAll('.elementor-widget-nav-menu'));
     if (!KX) navs = navs.filter(function (w) { return w.offsetParent; });
-    var src = navs.map(function (w) { return w.querySelector('ul.elementor-nav-menu') || w.querySelector('ul'); }).filter(Boolean)[0];
-    if (!src) return;
-    var menu = el('nav', { 'class': 'kplx-menu', 'aria-label': 'Меню сайта' }), ul = src.cloneNode(true);
-    ul.removeAttribute('id'); ul.className = ''; [].forEach.call(ul.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
+    /* пункты из всех меню шапки (на kepler.by это три отдельных меню), без повторов */
+    var ul = document.createElement('ul'), seen = {};
+    navs.forEach(function (w) {
+      var src = w.querySelector('ul.elementor-nav-menu') || w.querySelector('ul'); if (!src) return;
+      [].forEach.call(src.children, function (li) { var k = (li.firstElementChild || li).textContent.trim(); if (!k || seen[k]) return; seen[k] = 1; ul.appendChild(li.cloneNode(true)); });
+    });
+    if (!ul.children.length) return;
+    var menu = el('nav', { 'class': 'kplx-menu', 'aria-label': 'Меню сайта' });
+    [].forEach.call(ul.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
     [].forEach.call(ul.querySelectorAll('li'), function (li) {
       var sub = li.querySelector(':scope > ul'); if (!sub) return;
       var t = el('button', { 'class': 'kplx-sub', type: 'button', 'aria-label': 'Открыть подменю' }, '▾');
