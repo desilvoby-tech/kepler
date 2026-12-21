@@ -77,7 +77,7 @@ def process(h):
         h = re.sub(r"<meta name='robots' content='[^']*' />", '', h)
         h = h.replace('<meta charset="UTF-8">', '<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">', 1)
     b = urlpath(BASE) if TEST else ''
-    tail = CHAT_TAGS.format(b=b) + f'<script src="{b}/assets/kepler-forms.js?v=3" defer></script>'
+    tail = CHAT_TAGS.format(b=b) + f'<script src="{b}/assets/kepler-forms.js?v=3" defer></script>' + f'<script src="{b}/assets/kepler-extra.js?v=1" defer></script>'  # 21.12.2026: статус ремонта + онлайн-запись
     assert h.count('</body>') == 1, 'нет </body>'
     h = h.replace('</body>', tail + '\n</body>')
     return rel_host(h)
@@ -127,7 +127,7 @@ def main():
                         open(fp, 'w', encoding='utf-8', errors='surrogateescape').write(s2)
     os.makedirs(os.path.join(DIST, 'assets'), exist_ok=True)
     for fn in os.listdir(os.path.join(ROOT, 'assets')):
-        if fn.startswith(('kplc-mobile', 'kepler-forms')) or fn == 'logo.png':
+        if fn.startswith(('kplc-mobile', 'kepler-forms', 'kepler-extra')) or fn == 'logo.png':
             shutil.copy(os.path.join(ROOT, 'assets', fn), os.path.join(DIST, 'assets', fn))
     pages = json.load(open(os.path.join(SRC, 'pages.json'), encoding='utf-8'))
     sm = []
