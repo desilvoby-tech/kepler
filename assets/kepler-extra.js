@@ -51,11 +51,20 @@
     '.kplx-bar .kplx-btn{height:38px!important;padding:0 12px!important;font-size:14px!important}.kplx-bar .kplx-btn.o{flex:1 1 100%}'+
     '.kplx-bar .kplx-f input{height:38px!important;width:100%!important;min-width:0;font-size:14px!important;padding:0 8px!important}.kplx-bar .kplx-f input::placeholder{font-size:14px!important}.kplx-res{font-size:13px}.kplx-f .kplx-btn{width:46px!important;padding:0!important;display:flex!important;align-items:center;justify-content:center}.kplx-gt{display:none!important}.kplx-go{display:block!important}'+
     '.kplx-ov{padding:10px 8px}.kplx-m{padding:14px 14px 16px;font-size:14px}.kplx-m h3{font-size:17px!important}.kplx-m label{margin:8px 0 3px;font-size:13px}.kplx-m .kplx-chips button{padding:5px 8px!important;font-size:13px!important}}';
-  if (KX) css += '.kplx-bar{display:none}.kplx-bar.open{display:block;box-shadow:0 6px 14px rgba(0,0,0,.08)}' +
+  if (KX) css += '.kplx-navhide{display:none!important}' +
     '.kplx-host{position:relative!important;padding-right:54px!important}' +
     '.kplx-burger{position:absolute!important;right:6px;top:50%;transform:translateY(-50%);z-index:5;display:inline-flex!important;align-items:center;justify-content:center;width:40px!important;height:40px!important;padding:0!important;margin:0!important;border:1px solid #cfd6e0!important;border-radius:8px!important;background:#fff!important;color:' + DARK + '!important;cursor:pointer;box-shadow:none!important}' +
     '.kplx-burger.fix{position:fixed!important;top:10px;right:10px;transform:none;z-index:9998}' +
-    '.kplx-burger.on{background:' + DARK + '!important;color:#fff!important;border-color:' + DARK + '!important}';
+    '.kplx-burger.on{background:' + DARK + '!important;color:#fff!important;border-color:' + DARK + '!important}' +
+    '.kplx-menu{display:none;background:#fff;border-bottom:1px solid #e3e7ee;box-shadow:0 8px 16px rgba(0,0,0,.08);font:15px/1.35 Montserrat,system-ui,sans-serif;max-height:75vh;overflow:auto}.kplx-menu.open{display:block}' +
+    '.kplx-menu ul{list-style:none!important;margin:0!important;padding:0!important;max-width:1240px;margin:0 auto!important}' +
+    '.kplx-menu li{display:block!important;margin:0!important;border-top:1px solid #eef1f5;position:relative}' +
+    '.kplx-menu a{display:block!important;padding:12px 56px 12px 16px!important;color:' + DARK + '!important;text-decoration:none!important;font-weight:600;background:none!important}' +
+    '.kplx-menu a .sub-arrow{display:none!important}' +
+    '.kplx-menu li ul{display:none!important;background:#f7f8fa;margin:0!important}.kplx-menu li.open>ul{display:block!important}' +
+    '.kplx-menu li li a{padding-left:30px!important;font-weight:500}.kplx-menu li li li a{padding-left:44px!important}' +
+    '.kplx-menu .kplx-sub{position:absolute;right:8px;top:6px;width:36px!important;height:34px!important;padding:0!important;margin:0!important;border:0!important;border-radius:8px!important;background:#eef1f5!important;color:' + DARK + '!important;font:700 15px system-ui!important;cursor:pointer;box-shadow:none!important}' +
+    '.kplx-menu li.open>.kplx-sub{transform:rotate(180deg)}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   /* 21.12.2026: телефон в любом формате (+375 / 375 / 00375 / 80 / 8 / 0 / 9 цифр, скобки, пробелы, дефисы) -> +375XXXXXXXXX или null */
@@ -93,14 +102,28 @@
     if (KX) burger(h);
     fitPh();
   }
-  /* kandix: кнопка ☰ справа в верхней строке шапки — открывает статус ремонта и онлайн-запись */
+  /* kandix: меню сайта (Главная, Компьютерная помощь, Ремонт техники, Статьи, Цены, Контакты…) спрятано под ☰ справа в верхней строке шапки */
   function burger(h) {
-    var b = el('button', { 'class': 'kplx-burger', type: 'button', 'aria-label': 'Меню: статус ремонта и онлайн-запись', 'aria-expanded': 'false' },
+    var navs = h ? [].slice.call(h.querySelectorAll('.elementor-widget-nav-menu')) : [];
+    var src = navs.map(function (w) { return w.querySelector('ul.elementor-nav-menu') || w.querySelector('ul'); }).filter(Boolean)[0];
+    if (!src) return;
+    var menu = el('nav', { 'class': 'kplx-menu', 'aria-label': 'Меню сайта' }), ul = src.cloneNode(true);
+    ul.removeAttribute('id'); ul.className = ''; [].forEach.call(ul.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
+    [].forEach.call(ul.querySelectorAll('li'), function (li) {
+      var sub = li.querySelector(':scope > ul'); if (!sub) return;
+      var t = el('button', { 'class': 'kplx-sub', type: 'button', 'aria-label': 'Открыть подменю' }, '▾');
+      t.onclick = function () { li.classList.toggle('open'); };
+      li.insertBefore(t, sub);
+    });
+    menu.appendChild(ul);
+    navs.forEach(function (w) { w.classList.add('kplx-navhide'); });
+    bar.parentNode.insertBefore(menu, bar);
+    var b = el('button', { 'class': 'kplx-burger', type: 'button', 'aria-label': 'Меню', 'aria-expanded': 'false' },
       '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>');
-    var tel = h && [].filter.call(h.querySelectorAll('a[href^="tel:"]'), function (a) { return a.offsetParent; })[0];
+    var tel = [].filter.call(h.querySelectorAll('a[href^="tel:"]'), function (a) { return a.offsetParent; })[0];
     var host = tel && tel.closest('.elementor-container');
     if (host) { host.classList.add('kplx-host'); host.appendChild(b); } else { b.classList.add('fix'); document.body.appendChild(b); }
-    b.onclick = function () { var on = bar.classList.toggle('open'); b.classList.toggle('on', on); b.setAttribute('aria-expanded', on); if (on) { var i = bar.querySelector('.kplx-f input'); try { i.focus({ preventScroll: true }); } catch (e) {} } };
+    b.onclick = function () { var on = menu.classList.toggle('open'); b.classList.toggle('on', on); b.setAttribute('aria-expanded', on); };
   }
   /* на телефоне подсказка в поле должна помещаться целиком: шрифт 14px, при нехватке места — меньше (не меньше 12px) */
   function fitPh() {
