@@ -5,6 +5,8 @@
 Вызывает tools/mirror.py: pages(read) -> [(адрес, html)], inject(path, html) — ссылки на бренды в старых разделах."""
 import html as H, json, re
 
+import model_pages as M
+
 DOMAIN = 'https://kepler.by'
 TEL, PH = '+375293213333', '+375 (29) 321-33-33'
 POPUP = '#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjE1NzkiLCJ0b2dnbGUiOmZhbHNlfQ%3D%3D'
@@ -197,7 +199,12 @@ CSS = '''<style id="kpc-css">.kpc{max-width:1200px;margin:0 auto;padding:24px 16
 
 
 def cards(gi, skip=''):
-    return '<div class="kpc-g">' + ''.join(f'<a href="{DOMAIN}{u}">{E(n)}</a>' for n, u in links(gi, skip)) + '</div>'
+    """Плитки с картинкой: у брендов телефонов — фото модели, у остальных — рисунок раздела."""
+    art = {url(p): p[4] for p in P}
+    def pic(u):
+        r = M.by.get(u.rstrip('/').rsplit('/', 1)[1]) if gi == 0 else None
+        return M.IMG(r[0]['img'], '', 160) if r else f'<svg viewBox="0 0 220 190" aria-hidden="true">{ART[art.get(u) or GROUPS[gi][2]]}</svg>'
+    return M.CSS + '<div class="kpm-g">' + ''.join(f'<a class="kpm" href="{DOMAIN}{u}">{pic(u)}<b>{E(n)}</b></a>' for n, u in links(gi, skip)) + '</div>'
 
 
 def inject(path, h):
@@ -207,11 +214,34 @@ def inject(path, h):
         h = h.replace('MacBook, Apple Watch и AirPods', 'MacBook и AirPods')
         if n != 1 or 'Apple Watch' in h:
             raise SystemExit('ОШИБКА: на странице iPhone изменился текст про Apple Watch')
+    b = path[len(M.T):].strip('/') if path.startswith(M.T) else ''
+    if b in M.by:                                        # страница бренда: выбор модели с фото, перед «Частыми поломками»
+        i = h.index('Частые поломки')
+        i = [m.start() for m in re.finditer(r'<(?:section|div) class="elementor-(?:section elementor-top-section|element [^"]*e-parent)', h[:i])][-1]
+        h = h[:i] + f'{CSS}{M.CSS}<div class="kpc"><h2>Выберите модель</h2>{M.grid(b)}</div>' + h[i:]
     for gi, g in enumerate(GROUPS):
         if g[3] and path == g[1]:
             m = re.search(r'<footer\s[^>]*data-elementor-type="footer"', h)
             t = {0: 'Ремонт телефонов по брендам', 2: 'Ремонт ноутбуков по брендам', 3: 'Что ещё ремонтируем'}[gi]
             return h[:m.start()] + f'{CSS}<div class="kpc"><h2>{t}</h2>{cards(gi)}</div>' + h[m.start():]
+    return h
+
+
+def make(tpl, a, b, u, h1, title, desc, body, chain, what):
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebPage', '@id': DOMAIN + u, 'url': DOMAIN + u, 'name': title, 'description': desc, 'inLanguage': 'ru-RU', 'isPartOf': {'@id': DOMAIN + '/#website'}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, 'item': DOMAIN + x} for i, (n, x) in enumerate(chain, 1)]},
+        {'@type': 'Service', 'name': h1, 'serviceType': 'Ремонт ' + what, 'areaServed': 'Гомель', 'provider': {'@type': 'LocalBusiness', 'name': 'Сервисный центр Кеплер', 'telephone': TEL,
+         'url': DOMAIN + '/', 'address': {'@type': 'PostalAddress', 'streetAddress': 'ул. Рогачёвская, 13', 'addressLocality': 'Гомель', 'postalCode': '246022', 'addressCountry': 'BY'}}}]}
+    h = tpl[:a] + body + tpl[b:]
+    h = re.sub(r'<title>.*?</title>', lambda m: f'<title>{E(title)}</title>', h, count=1, flags=re.S)
+    for k, v in (('name="description"', desc), ('property="og:title"', title), ('property="og:description"', desc), ('property="og:url"', DOMAIN + u)):
+        h, n = re.subn(rf'<meta {k} content="[^"]*"', lambda m: f'<meta {k} content="{E(v)}"', h, count=1)
+        assert n == 1, k
+    h = re.sub(r'<link rel="canonical"[^>]*>', f'<link rel="canonical" href="{DOMAIN}{u}" />', h, count=1)
+    h = re.sub(r'<script type="application/ld\+json" class="yoast-schema-graph">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>', h, count=1, flags=re.S)
+    h = re.sub(r'<link rel="alternate" title="[^>]*(?:oembed|/pages/)[^>]*>|<meta property="article:modified_time"[^>]*>|<meta name="twitter:(?:label|data)1"[^>]*>', '', h)
+    h = re.sub(r'<link rel=.shortlink.[^>]*>', '', h)
     return h
 
 
@@ -239,27 +269,19 @@ def pages(read):
             '<p>Цена зависит от модели и поломки. Диагностика бесплатна при заказе ремонта: мастер найдёт причину и назовёт сумму до начала работ. Ориентир можно узнать по телефону.</p>'
         body = f'''{CSS}<div class="kpc" role="main"><nav class="kpc-c" aria-label="Путь">{crumbs}</nav>
 <div class="kpc-h"><div><h1>{E(h1)}</h1><p>{E(lead)}</p><div class="kpc-b"><a class="kpc-a" href="{POPUP}">Заказать ремонт</a><a class="kpc-a o" href="tel:{TEL}">{PH}</a></div></div><svg viewBox="0 0 220 190" aria-hidden="true">{ART[art or g[2]]}</svg></div>
+{('<h2>Выберите модель</h2>' + M.CSS + M.grid(p[1])) if gi == 0 and p[1] in M.by else ''}
 <h2>Частые поломки</h2><div class="kpc-g">{''.join(f'<div><h3>{E(x)}</h3><p>{E(y)}</p></div>' for x, y in faults)}</div>
 <h2>Какие модели ремонтируем</h2><p>{E(models)}.</p><p>{E(note)}</p>
 <h2>Сколько стоит</h2>{pr}
 <h2>Как проходит ремонт</h2><p>1. Позвоните или <a href="#online-zapis">запишитесь онлайн</a>. 2. Привезите устройство на ул. Рогачёвскую, 13 (Пн–Пт 10:00–18:30, Сб–Вс 10:00–16:00) или вызовите курьера. 3. Мастер находит причину, вы согласуете цену. 4. Ремонтируем, проверяем и выдаём с гарантией до 2 лет, срок зависит от вида работ.</p>
 <h2>Вопросы и ответы</h2>{''.join(f'<details><summary>{E(q)}</summary><p>{E(x)}</p></details>' for q, x in faq)}
 <h2>{'Выберите устройство' if u == g[1] else 'Другие разделы'}</h2>{cards(gi, u)}</div>'''
-        ld = {'@context': 'https://schema.org', '@graph': [
-            {'@type': 'WebPage', '@id': DOMAIN + u, 'url': DOMAIN + u, 'name': title, 'description': desc, 'inLanguage': 'ru-RU', 'isPartOf': {'@id': DOMAIN + '/#website'}},
-            {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, 'item': DOMAIN + x} for i, (n, x) in enumerate(chain, 1)]},
-            {'@type': 'Service', 'name': h1, 'serviceType': 'Ремонт ' + what, 'areaServed': 'Гомель', 'provider': {'@type': 'LocalBusiness', 'name': 'Сервисный центр Кеплер', 'telephone': TEL,
-             'url': DOMAIN + '/', 'address': {'@type': 'PostalAddress', 'streetAddress': 'ул. Рогачёвская, 13', 'addressLocality': 'Гомель', 'postalCode': '246022', 'addressCountry': 'BY'}}}]}
-        h = tpl[:a] + body + tpl[b:]
-        h = re.sub(r'<title>.*?</title>', lambda m: f'<title>{E(title)}</title>', h, count=1, flags=re.S)
-        for k, v in (('name="description"', desc), ('property="og:title"', title), ('property="og:description"', desc), ('property="og:url"', DOMAIN + u)):
-            h, n = re.subn(rf'<meta {k} content="[^"]*"', lambda m: f'<meta {k} content="{E(v)}"', h, count=1)
-            assert n == 1, k
-        h = re.sub(r'<link rel="canonical"[^>]*>', f'<link rel="canonical" href="{DOMAIN}{u}" />', h, count=1)
-        h = re.sub(r'<script type="application/ld\+json" class="yoast-schema-graph">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>', h, count=1, flags=re.S)
-        h = re.sub(r'<link rel="alternate" title="[^>]*(?:oembed|/pages/)[^>]*>|<meta property="article:modified_time"[^>]*>|<meta name="twitter:(?:label|data)1"[^>]*>', '', h)
-        h = re.sub(r'<link rel=.shortlink.[^>]*>', '', h)
+        h = make(tpl, a, b, u, h1, title, desc, body, chain, what)
         out.append((u, h))
+    rows = prices(read, 'remont-telefonov')
+    for r in M.DB['items']:
+        h1, title, desc, body, chain = M.body(r, rows, ART['phone'], POPUP, TEL, PH, DOMAIN)
+        out.append((M.path(r), make(tpl, a, b, M.path(r), h1, title, desc, CSS + M.CSS + body, chain, r['n'])))
     return out
 
 

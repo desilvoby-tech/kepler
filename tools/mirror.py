@@ -145,6 +145,7 @@ def main():
         assert not os.path.exists(os.path.join(DIST, path.strip('/'), 'index.html')), 'страница уже есть: ' + path
         write(path, process(h))
         sm.append((path, extra_pages.DATE))
+    shutil.copytree(os.path.join(ROOT, 'assets', 'models'), os.path.join(DIST, 'assets', 'models'), dirs_exist_ok=True)  # фото для страниц моделей
     fp = os.path.join(DIST, 'assets', 'kepler-extra.js')
     s = open(fp, encoding='utf-8').read()
     assert '/*MENU*/[]' in s, 'в kepler-extra.js нет места для меню'
