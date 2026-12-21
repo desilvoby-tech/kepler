@@ -84,8 +84,11 @@
   var TG = 'https://t.me/+375293213333', VB = 'viber://chat?number=%2B375293213333';
   function byPhone(v) {
     var d = String(v || '').replace(/\D/g, ''), r = '';
-    if (/^375\d{9}$/.test(d)) r = d.slice(3);
-    else if (/^80\d{9}$/.test(d)) r = d.slice(2);
+    if (/^00/.test(d)) d = d.slice(2); // 21.12.2026: любой формат — +375 / 375 / 00375 / 80 / 8 / 0 / 9 цифр, (029), пробелы, дефисы
+    if (/^375/.test(d)) r = d.length === 13 && /^3750/.test(d) ? d.slice(4) : d.slice(3);
+    else if (d.length === 11 && /^80/.test(d)) r = d.slice(2);
+    else if (d.length === 10 && /^[80]/.test(d)) r = d.slice(1);
+    else if (d.length === 9) r = d;
     return /^(25|29|33|44|1[5-7]|2[1-3])\d{7}$/.test(r) ? '+375' + r : null;
   }
   window.kplByPhone = byPhone;

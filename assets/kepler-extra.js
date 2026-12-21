@@ -58,6 +58,24 @@
     '.kplx-burger.on{background:' + DARK + '!important;color:#fff!important;border-color:' + DARK + '!important}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
+  /* 21.12.2026: телефон в любом формате (+375 / 375 / 00375 / 80 / 8 / 0 / 9 цифр, скобки, пробелы, дефисы) -> +375XXXXXXXXX или null */
+  function phone(v) {
+    var d = String(v || '').replace(/\D/g, ''), r = '';
+    if (/^00/.test(d)) d = d.slice(2);
+    if (/^375/.test(d)) r = d.length === 13 && /^3750/.test(d) ? d.slice(4) : d.slice(3);
+    else if (d.length === 11 && /^80/.test(d)) r = d.slice(2);
+    else if (d.length === 10 && /^[80]/.test(d)) r = d.slice(1);
+    else if (d.length === 9) r = d;
+    return /^(25|29|33|44|1[5-7]|2[1-3])\d{7}$/.test(r) ? '+375' + r : null;
+  }
+  window.kplPhone = phone;
+  /* поля «Телефон» во всех формах сайта (и на kandix, где своя копия скрипта форм): номер приводится к +375XXXXXXXXX
+     при выходе из поля и по Enter — раньше, чем форма проверяет номер */
+  function fixTel(e) {
+    var t = e.target; if (!t || t.tagName !== 'INPUT' || t.type !== 'tel' || (e.type === 'keydown' && e.key !== 'Enter')) return;
+    var p = phone(t.value); if (p && p !== t.value) { t.value = p; try { t.dispatchEvent(new Event('input', { bubbles: true })); } catch (x) {} }
+  }
+  window.addEventListener('focusout', fixTel, true); window.addEventListener('keydown', fixTel, true);
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function goal(n) { try { window.ym && ym(100574248, 'reachGoal', n); } catch (e) {} }
@@ -103,7 +121,7 @@
     e.preventDefault();
     var raw = this.querySelector('input').value.trim(), dg = raw.replace(/\D/g, '');
     if (dg.length < 4) { show('<span class="kplx-err">Введите номер договора (например 26-3100) или телефон</span>'); return; }
-    var isPh = dg.length >= 9 || /^\+/.test(raw), ph = isPh ? (window.kplByPhone ? window.kplByPhone(raw) : null) || dg : '';
+    var isPh = dg.length >= 9 || /^\+/.test(raw), ph = isPh ? phone(raw) || dg : '';
     var n = isPh ? '' : dg.length >= 6 ? dg.slice(0, 2) + '-' + dg.slice(2) : String(new Date().getFullYear()).slice(2) + '-' + dg;
     show(isPh ? 'Ищем ремонты по телефону…' : 'Ищем заказ ' + esc(n) + '…'); goal('status_check');
     var url = isPh ? CRM.replace('?n=', '?phone=') + encodeURIComponent(ph) : CRM + encodeURIComponent(n);
@@ -169,7 +187,7 @@
     var msg = m.querySelector('[data-msg]');
     function err(t) { msg.className = 'kplx-msg kplx-err'; msg.innerHTML = t; }
     m.querySelector('[data-send]').onclick = function () {
-      var btn = this, tel = m.querySelector('#kplx-tel').value, ph = window.kplByPhone ? window.kplByPhone(tel) : (tel.replace(/\D/g, '').length >= 9 ? tel : null);
+      var btn = this, tel = m.querySelector('#kplx-tel').value, ph = phone(tel);
       var prob = m.querySelector('#kplx-prob').value.trim(), adr = m.querySelector('#kplx-adr').value.trim(), nm = m.querySelector('#kplx-nm').value.trim();
       if (!S.type) return err('Выберите, что ремонтируем.');
       if (S.mode === 'courier' && !adr) return err('Укажите адрес, откуда забрать технику.');
