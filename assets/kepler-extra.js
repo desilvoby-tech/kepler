@@ -99,8 +99,18 @@
   function place() {
     var h = document.querySelector('header[data-elementor-type="header"]') || document.querySelector('header');
     if (h && h.parentNode) h.parentNode.insertBefore(bar, h.nextSibling); else document.body.insertBefore(bar, document.body.firstChild);
-    if (KX) burger(h);
+    if (KX) { logoHome(h); burger(h); }
     fitPh();
+  }
+  /* kandix: логотип KANDIX в шапке — ссылка на главную (в копии сайта он был просто текстом) */
+  function logoHome(h) {
+    if (!h) return;
+    [].forEach.call(h.querySelectorAll('.elementor-widget'), function (w) {
+      if (w.querySelector('a') || !/^kandix$/i.test(w.textContent.trim())) return;
+      var box = w.querySelector('.elementor-widget-container') || w, a = el('a', { href: '/', 'aria-label': 'KANDIX — на главную', style: 'color:inherit!important;text-decoration:none!important;display:inline-block' });
+      while (box.firstChild) a.appendChild(box.firstChild);
+      box.appendChild(a);
+    });
   }
   /* kandix: меню сайта (Главная, Компьютерная помощь, Ремонт техники, Статьи, Цены, Контакты…) спрятано под ☰ справа в верхней строке шапки */
   function burger(h) {
