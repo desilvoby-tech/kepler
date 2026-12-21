@@ -119,7 +119,7 @@
     navs.forEach(function (w) {
       w.classList.add('kplx-navhide');
       var sec = w.closest('.elementor-section'); /* строка шапки, где было только меню (kandix.by), — тоже убрать, без пустой полосы */
-      if (sec && sec !== (h.querySelector('a[href^="tel:"]') || {}).closest && ![].some.call(sec.querySelectorAll('.elementor-widget'), function (x) { return !x.classList.contains('elementor-widget-nav-menu'); })) sec.classList.add('kplx-navhide');
+      if (sec && !sec.querySelector('a[href^="tel:"]') && ![].some.call(sec.querySelectorAll('.elementor-widget'), function (x) { return !x.classList.contains('elementor-widget-nav-menu'); })) sec.classList.add('kplx-navhide');
     });
     document.body.appendChild(menu);
     var b = el('button', { 'class': 'kplx-burger', type: 'button', 'aria-label': 'Меню', 'aria-expanded': 'false' },
