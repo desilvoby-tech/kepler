@@ -51,7 +51,7 @@
     '.kplx-bar .kplx-btn{height:38px!important;padding:0 12px!important;font-size:14px!important}.kplx-bar .kplx-btn.o{flex:1 1 100%}'+
     '.kplx-bar .kplx-f input{height:38px!important;width:100%!important;min-width:0;font-size:14px!important;padding:0 8px!important}.kplx-bar .kplx-f input::placeholder{font-size:14px!important}.kplx-res{font-size:13px}.kplx-f .kplx-btn{width:46px!important;padding:0!important;display:flex!important;align-items:center;justify-content:center}.kplx-gt{display:none!important}.kplx-go{display:block!important}'+
     '.kplx-ov{padding:10px 8px}.kplx-m{padding:14px 14px 16px;font-size:14px}.kplx-m h3{font-size:17px!important}.kplx-m label{margin:8px 0 3px;font-size:13px}.kplx-m .kplx-chips button{padding:5px 8px!important;font-size:13px!important}}';
-  if (KX) css += '.kplx-navhide{display:none!important}' +
+  css += (KX ? '.kplx-navhide{display:none!important}' : '@media(min-width:1025px){.kplx-navhide{display:none!important}}@media(max-width:1024px){.kplx-burger,.kplx-menu.open{display:none!important}.kplx-host{padding-right:0!important}}') +
     '.kplx-host{position:relative!important;padding-right:54px!important}' +
     '.kplx-burger{position:absolute!important;right:6px;top:50%;transform:translateY(-50%);z-index:5;display:inline-flex!important;align-items:center;justify-content:center;width:40px!important;height:40px!important;padding:0!important;margin:0!important;border:1px solid #cfd6e0!important;border-radius:8px!important;background:#fff!important;color:' + DARK + '!important;cursor:pointer;box-shadow:none!important}' +
     '.kplx-burger.fix{position:fixed!important;top:10px;right:10px;transform:none;z-index:9998}' +
@@ -99,6 +99,7 @@
   function place() {
     var h = document.querySelector('header[data-elementor-type="header"]') || document.querySelector('header');
     if (h && h.parentNode) h.parentNode.insertBefore(bar, h.nextSibling); else document.body.insertBefore(bar, document.body.firstChild);
+    if (!KX && window.innerWidth >= 1025) burger(h); /* kepler.by: меню сайта под ☰ — на компьютере (на телефоне у сайта своё меню ☰) */
     if (KX) { logoHome(h); burger(h); fixGap(h); window.addEventListener('resize', function () { fixGap(h); }); }
     fitPh();
   }
@@ -125,7 +126,9 @@
   }
   /* kandix: меню сайта (Главная, Компьютерная помощь, Ремонт техники, Статьи, Цены, Контакты…) спрятано под ☰ справа в верхней строке шапки */
   function burger(h) {
-    var navs = h ? [].slice.call(h.querySelectorAll('.elementor-widget-nav-menu')) : [];
+    if (!h) return;
+    var navs = [].slice.call(h.querySelectorAll('.elementor-widget-nav-menu'));
+    if (!KX) navs = navs.filter(function (w) { return w.offsetParent; });
     var src = navs.map(function (w) { return w.querySelector('ul.elementor-nav-menu') || w.querySelector('ul'); }).filter(Boolean)[0];
     if (!src) return;
     var menu = el('nav', { 'class': 'kplx-menu', 'aria-label': 'Меню сайта' }), ul = src.cloneNode(true);
