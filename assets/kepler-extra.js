@@ -59,7 +59,7 @@
     '.kplx-menu{display:none;background:#fff;border-bottom:1px solid #e3e7ee;box-shadow:0 8px 16px rgba(0,0,0,.08);font:15px/1.35 Montserrat,system-ui,sans-serif;max-height:75vh;overflow:auto}.kplx-menu.open{display:block}' +
     '.kplx-menu ul{list-style:none!important;margin:0!important;padding:0!important;max-width:1240px;margin:0 auto!important}' +
     '.kplx-menu li{display:block!important;margin:0!important;border-top:1px solid #eef1f5;position:relative}' +
-    '.kplx-menu a{display:block!important;padding:12px 56px 12px 16px!important;color:' + DARK + '!important;text-decoration:none!important;font-weight:600;background:none!important}' +
+    '.kplx-menu a{display:block!important;font-size:15px!important;line-height:1.3!important;padding:12px 56px 12px 16px!important;color:' + DARK + '!important;text-decoration:none!important;font-weight:600;background:none!important}' +
     '.kplx-menu a .sub-arrow{display:none!important}' +
     '.kplx-menu li ul{display:none!important;background:#f7f8fa;margin:0!important}.kplx-menu li.open>ul{display:block!important}' +
     '.kplx-menu li li a{padding-left:30px!important;font-weight:500}.kplx-menu li li li a{padding-left:44px!important}' +
