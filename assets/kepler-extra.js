@@ -116,7 +116,11 @@
       li.insertBefore(t, sub);
     });
     menu.appendChild(ul);
-    navs.forEach(function (w) { w.classList.add('kplx-navhide'); });
+    navs.forEach(function (w) {
+      w.classList.add('kplx-navhide');
+      var sec = w.closest('.elementor-section'); /* строка шапки, где было только меню (kandix.by), — тоже убрать, без пустой полосы */
+      if (sec && sec !== (h.querySelector('a[href^="tel:"]') || {}).closest && ![].some.call(sec.querySelectorAll('.elementor-widget'), function (x) { return !x.classList.contains('elementor-widget-nav-menu'); })) sec.classList.add('kplx-navhide');
+    });
     document.body.appendChild(menu);
     var b = el('button', { 'class': 'kplx-burger', type: 'button', 'aria-label': 'Меню', 'aria-expanded': 'false' },
       '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>');
