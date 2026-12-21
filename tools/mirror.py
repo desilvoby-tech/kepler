@@ -12,6 +12,8 @@
 Запуск: python3 tools/mirror.py [--base https://тест-адрес] [--out dist]
 """
 import json, os, re, shutil, sys, datetime, html as H
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import extra_pages
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -77,7 +79,7 @@ def process(h):
         h = re.sub(r"<meta name='robots' content='[^']*' />", '', h)
         h = h.replace('<meta charset="UTF-8">', '<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">', 1)
     b = urlpath(BASE) if TEST else ''
-    tail = CHAT_TAGS.format(b=b) + f'<script src="{b}/assets/kepler-forms.js?v=4" defer></script>' + f'<script src="{b}/assets/kepler-extra.js?v=17" defer></script>'  # 21.12.2026: статус ремонта + онлайн-запись
+    tail = CHAT_TAGS.format(b=b) + f'<script src="{b}/assets/kepler-forms.js?v=4" defer></script>' + f'<script src="{b}/assets/kepler-extra.js?v=18" defer></script>'  # 21.12.2026: статус ремонта + онлайн-запись
     assert h.count('</body>') == 1, 'нет </body>'
     h = h.replace('</body>', tail + '\n</body>')
     return rel_host(h)
@@ -133,10 +135,20 @@ def main():
     sm = []
     for p in pages:
         h = open(os.path.join(SRC, 'html', p['path'].strip('/'), 'index.html'), encoding='utf-8').read()
-        out = process(h)
+        out = process(extra_pages.inject(p['path'], h))
         write(p['path'], out)
         if not re.search(r"<meta name='robots' content='noindex", h) and '/page/' not in p['path']:
             sm.append((p['path'], (p.get('modified') or '')[:10] or datetime.date.today().isoformat()))
+    # разделы «Планшеты», «Гаджеты и приставки» и страницы по брендам — tools/extra_pages.py
+    read = lambda slug: open(os.path.join(SRC, 'html', slug, 'index.html'), encoding='utf-8').read()
+    for path, h in extra_pages.pages(read):
+        assert not os.path.exists(os.path.join(DIST, path.strip('/'), 'index.html')), 'страница уже есть: ' + path
+        write(path, process(h))
+        sm.append((path, extra_pages.DATE))
+    fp = os.path.join(DIST, 'assets', 'kepler-extra.js')
+    s = open(fp, encoding='utf-8').read()
+    assert '/*MENU*/[]' in s, 'в kepler-extra.js нет места для меню'
+    open(fp, 'w', encoding='utf-8').write(s.replace('/*MENU*/[]', json.dumps(extra_pages.menu(), ensure_ascii=False)))
     p404 = os.path.join(SRC, 'html', '404.html')
     if os.path.exists(p404):
         with open(os.path.join(DIST, '404.html'), 'w', encoding='utf-8') as f:
