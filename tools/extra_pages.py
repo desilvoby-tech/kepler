@@ -264,26 +264,48 @@ OTHER = {(3, 'imac-monobloki'): [('iMac', 'iMac 21,5;iMac 24;iMac 27'), ('Мон
          (4, '/remont-gejmpadov/'): [('PlayStation', 'DualSense;DualSense Edge;DualShock 4'), ('Xbox', 'Геймпад Xbox Series;Геймпад Xbox One'), ('Nintendo', 'Joy-Con;Switch Pro Controller')],
          (4, '/remont-yandeks-stancij/'): [('Яндекс', 'Яндекс Станция;Станция 2;Станция Макс;Станция Миди;Станция Дуо Макс;Станция Мини;Станция Мини 3;Станция Лайт;Станция Лайт 2;Станция Стрит')]}
 
+# фото серий планшетов/ноутбуков/моноблоков/приставок/геймпадов/станций — из catalog.onliner.by (22.12.2026, владелец:
+# не должно быть фото запчастей). Реальное фото модели, если есть, иначе рисунок категории (ART).
+_IPAD_PHOTO = {'iPad': 'ipad', 'iPad Air': 'ipad-air', 'iPad mini': 'ipad-mini', 'iPad Pro': 'ipad-pro'}
+_LENOVO_TAB_PHOTO = {'Lenovo': 'lenovo-tab'}
+TAB_SHOP_PHOTO = {'Samsung': 'samsung-tab', 'Huawei и Honor': 'huawei-tab', 'Xiaomi': 'xiaomi-tab', 'Другие': 'other-tab'}
+LAPTOP_PHOTO = {'macbook': {'MacBook Air': 'macbook-air', 'MacBook Pro': 'macbook-pro'}, 'asus': {'Asus': 'asus-laptop'}, 'hp': {'HP': 'hp-laptop'},
+                'lenovo': {'Lenovo': 'lenovo-laptop'}, 'acer-dell-msi': {'Acer': 'acer-laptop', 'Dell': 'dell-laptop', 'MSI': 'msi-laptop', 'Другие': 'other-laptop'}}
+OTHER_PHOTO = {(3, 'imac-monobloki'): {'iMac': 'imac', 'Моноблоки': 'monoblock'},
+               (4, '/remont-igrovyh-pristavok/'): {'PlayStation': 'ps5', 'Xbox': 'xbox', 'Nintendo': 'nintendo', 'Steam Deck': 'steamdeck'},
+               (4, '/remont-gejmpadov/'): {'PlayStation': 'ps-pad', 'Xbox': 'xbox-pad', 'Nintendo': 'nintendo-pad'},
+               (4, '/remont-yandeks-stancij/'): {'Яндекс': 'yandex-station'}}
+
+
+def _photo(key, n=96):
+    """<img> реальным фото серии (assets/dev/<key>.webp), если файл существует, иначе пусто."""
+    if key and os.path.exists(os.path.join(M.ROOT, 'assets', 'dev', f'{key}.webp')):
+        return f'<img src="/assets/dev/{key}.webp" width="{n}" height="{n}" loading="lazy" alt="">'
+    return ''
+
 
 def lists(gi, slug):
     """Поиск по моделям на страницах планшетов, ноутбуков и гаджетов (у телефонов — M.grid)."""
-    def plain(groups, art=None):
+    def plain(groups, art=None, photos=None):
         art = art or {1: 'tablet', 2: 'laptop', 3: 'pc'}.get(gi) or {'/remont-gejmpadov/': 'pad', '/remont-yandeks-stancij/': 'speaker'}.get(slug, 'console')
-        pic = f'<svg class="kpm-ph" viewBox="0 0 220 190" aria-hidden="true" style="width:64px;stroke-width:8">{ART[art]}</svg>'
-        return [(n, s, False, M.card(n, POPUP, pic=pic)) for s, t in groups for n in t.split(';')]
-    def shop(pat, s):
+        icon = f'<svg class="kpm-ph" viewBox="0 0 220 190" aria-hidden="true" style="width:64px;stroke-width:8">{ART[art]}</svg>'
+        def pic(s): return _photo((photos or {}).get(s)) or icon
+        return [(n, s, False, M.card(n, POPUP, pic=pic(s))) for s, t in groups for n in t.split(';')]
+    def shop(pat, s, photo=None):
         L = sorted((r for r in M.TABS if re.match(pat, r['n'])), key=lambda r: M.nat(r['n']), reverse=True)
-        return [(r['n'], s, False, M.extra(r, POPUP)) for r in L]
+        pic = _photo(photo, 160)
+        return [(r['n'], s, False, M.extra(r, POPUP, pic or None)) for r in L]
     items = []
     if gi == 1:
-        ipad, sam = plain(_IPAD), shop('Samsung', 'Samsung')
-        rest = shop('Huawei|Honor', 'Huawei и Honor') + shop('Xiaomi|Redmi|Poco', 'Xiaomi') + shop('(?!Samsung|Huawei|Honor|Xiaomi|Redmi|Poco)', 'Другие') + plain([('Lenovo', _LENOVO)])
+        ipad, sam = plain(_IPAD, photos=_IPAD_PHOTO), shop('Samsung', 'Samsung', TAB_SHOP_PHOTO['Samsung'])
+        rest = (shop('Huawei|Honor', 'Huawei и Honor', TAB_SHOP_PHOTO['Huawei и Honor']) + shop('Xiaomi|Redmi|Poco', 'Xiaomi', TAB_SHOP_PHOTO['Xiaomi'])
+                + shop('(?!Samsung|Huawei|Honor|Xiaomi|Redmi|Poco)', 'Другие', TAB_SHOP_PHOTO['Другие']) + plain([('Lenovo', _LENOVO)], photos=_LENOVO_TAB_PHOTO))
         if slug == 'ipad': items = ipad
         elif slug == 'samsung': items = [(n, 'Samsung', p, h) for n, _, p, h in sam]
         elif slug == 'lenovo-huawei': items = rest
         else: items = [(n, 'iPad', p, h) for n, _, p, h in ipad] + sam + rest
-    elif gi == 2 and slug in LAPTOPS: items = plain(LAPTOPS[slug])
-    elif (gi, slug) in OTHER: items = plain(OTHER[gi, slug])
+    elif gi == 2 and slug in LAPTOPS: items = plain(LAPTOPS[slug], photos=LAPTOP_PHOTO.get(slug))
+    elif (gi, slug) in OTHER: items = plain(OTHER[gi, slug], photos=OTHER_PHOTO.get((gi, slug)))
     return ('<h2>Выберите модель</h2>' + M.CSS + M.picker(items)) if items else ''
 
 

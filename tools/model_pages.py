@@ -165,10 +165,10 @@ def card(name, href, small='', pic=''):
     return f'<a class="kpm kpm-m"{{a}} href="{href}">{pic or _PHONE}<span><b>{E(name)}</b>{f"<small>{small}</small>" if small else ""}</span></a>'
 
 
-def extra(r, popup):
+def extra(r, popup, pic=None):
     pr = ' · '.join(f'{t} от {p2(r["lo"][k])}' for k, t in (('screen', 'Экран'), ('battery', 'АКБ')) if k in r.get('lo', {}))
     name = r['n'].replace('Samsung Galaxy ', 'Galaxy ')
-    pic = '' if TABLET.search(r['n']) else dev(r['n'], r['b'], '', 160)
+    if pic is None: pic = '' if TABLET.search(r['n']) else dev(r['n'], r['b'], '', 160)
     return card(name, popup, f'Деталь: {pr} BYN' if pr else '', pic)
 
 
