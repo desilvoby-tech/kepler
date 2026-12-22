@@ -13,6 +13,7 @@
 """
 import json, os, re, shutil, sys, datetime, html as H
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import chat_frame
 import extra_pages
 from urllib.parse import quote
 
@@ -145,6 +146,7 @@ def main():
         assert not os.path.exists(os.path.join(DIST, path.strip('/'), 'index.html')), 'страница уже есть: ' + path
         write(path, process(h))
         sm.append((path, extra_pages.DATE))
+    write('/chat-frame/', chat_frame.page())                  # чат для shop.kandix.by (в sitemap не нужен)
     shutil.copytree(os.path.join(ROOT, 'assets', 'models'), os.path.join(DIST, 'assets', 'models'), dirs_exist_ok=True)  # фото для страниц моделей
     shutil.copytree(os.path.join(ROOT, 'assets', 'thumbs'), os.path.join(DIST, 'assets', 'thumbs'), dirs_exist_ok=True)  # миниатюры моделей
     fp = os.path.join(DIST, 'assets', 'kepler-extra.js')
