@@ -97,10 +97,24 @@
     '<form class="kplx-f" autocomplete="off"><input type="text" inputmode="numeric" placeholder="№ договора (например 26-3100) или телефон" aria-label="Номер договора"><button class="kplx-btn" type="submit" aria-label="Узнать статус"><span class="kplx-gt">Узнать</span><svg class="kplx-go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></form>' +
     '<button class="kplx-btn o" type="button" data-kplx-book>📅 Онлайн-запись</button>' +
     '<div class="kplx-res" hidden></div></div>');
+  /* плитки «Что мы ремонтируем?» — раньше клик обрабатывал премиум-плагин Elementor, в статической копии его JS нет,
+     поэтому плитки были некликабельны (только курсор-«рука»). Делаем клик по плитке рабочим (23.12.2026, владелец) */
+  function premiumLinks() {
+    [].forEach.call(document.querySelectorAll('[data-premium-element-link][link]'), function (el) {
+      var url = el.getAttribute('link'); if (!url || el.__kplxLinked) return;
+      el.__kplxLinked = 1;
+      el.addEventListener('click', function (e) {
+        if (e.target.closest('a[href]:not([href="#"])')) return; /* настоящая ссылка внутри плитки — не мешаем ей */
+        e.preventDefault();
+        location.href = url;
+      });
+    });
+  }
   function place() {
     var h = document.querySelector('header[data-elementor-type="header"]') || document.querySelector('header');
     var home = /^\/(index\.html)?$/.test(location.pathname); /* полоса статуса/записи — только на главной (22.12.2026, владелец) */
     if (home) { if (h && h.parentNode) h.parentNode.insertBefore(bar, h.nextSibling); else document.body.insertBefore(bar, document.body.firstChild); }
+    premiumLinks();
     if (!KX) burger(h);
     if (KX) { logoHome(h); burger(h); fixGap(h); window.addEventListener('resize', function () { fixGap(h); }); }
     fitPh();
