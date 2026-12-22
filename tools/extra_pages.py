@@ -198,11 +198,19 @@ CSS = '''<style id="kpc-css">.kpc{max-width:1200px;margin:0 auto;padding:24px 16
 @media(max-width:760px){.kpc{font-size:16px;padding-top:14px}.kpc-h{grid-template-columns:1fr;padding:24px 20px;border-radius:20px}.kpc-h h1{font-size:28px}.kpc-h svg{max-width:150px;margin:0 auto}.kpc h2{font-size:23px;margin-top:32px}}</style>'''
 
 
+# фото устройств для плиток разделов — из медиатеки самого сайта
+BRAND_PHOTO = {'remont-aifonov-v-gomele': 'iphone-12-pro', 'samsung': 'galaxy-s25', 'xiaomi': 'xiaomi', 'huawei': 'huawei', 'honor': 'honor-90-lite',
+               'asus': 'asus', 'acer-dell-msi': 'dell', 'igrovye-pk': 'pc', 'imac-monobloki': 'monoblock'}
+
+
 def cards(gi, skip=''):
     """Плитки с картинкой: у брендов телефонов — фото модели, у остальных — рисунок раздела."""
     art = {url(p): p[4] for p in P}
     def pic(u):
         r = M.by.get(u.rstrip('/').rsplit('/', 1)[1]) if gi == 0 else None
+        k = u.rstrip('/').rsplit('/', 1)[1]
+        ph = BRAND_PHOTO.get(k) if gi in (0, 2, 3) else None
+        if ph: return f'<img src="/assets/dev/{ph}.webp" width="160" height="160" loading="lazy" alt="">'
         return M.TH(r[0], '', 160) if r else f'<svg viewBox="0 0 220 190" aria-hidden="true">{ART[art.get(u) or GROUPS[gi][2]]}</svg>'
     return M.CSS + '<div class="kpm-g">' + ''.join(f'<a class="kpm" href="{DOMAIN}{u}">{pic(u)}<b>{E(n)}</b></a>' for n, u in links(gi, skip)) + '</div>'
 

@@ -148,7 +148,7 @@ def main():
         sm.append((path, extra_pages.DATE))
     write('/chat-frame/', chat_frame.page())                  # чат для shop.kandix.by (в sitemap не нужен)
     shutil.copytree(os.path.join(ROOT, 'assets', 'models'), os.path.join(DIST, 'assets', 'models'), dirs_exist_ok=True)  # фото для страниц моделей
-    shutil.copytree(os.path.join(ROOT, 'assets', 'thumbs'), os.path.join(DIST, 'assets', 'thumbs'), dirs_exist_ok=True)  # миниатюры моделей
+    shutil.copytree(os.path.join(ROOT, 'assets', 'dev'), os.path.join(DIST, 'assets', 'dev'), dirs_exist_ok=True)  # фото и рисунки устройств
     fp = os.path.join(DIST, 'assets', 'kepler-extra.js')
     s = open(fp, encoding='utf-8').read()
     assert '/*MENU*/[]' in s, 'в kepler-extra.js нет места для меню'

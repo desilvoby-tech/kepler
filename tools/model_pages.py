@@ -14,12 +14,17 @@ rng = lambda a, b: f'{p2(a)} BYN' if a == b else f'{p2(a)}–{p2(b)} BYN'
 nat = lambda s: [int(x) if x.isdigit() else x.lower() for x in re.split(r'(\d+)', s)]
 by = {}
 for r in DB['items']: by.setdefault(r['b'], []).append(r)
-IMG = lambda k, alt='', n=320: f'<img src="/assets/models/{k}.webp" width="{n}" height="{n}" loading="lazy" alt="{E(alt)}">'
-# миниатюра телефона (tools/model_thumbs.py); нет файла — фото детали из магазина
+# Фото моделей и категорий ремонта — без фото запчастей (владелец, 22.12.2026): настоящее фото устройства из медиатеки
+# сайта (assets/dev/*.webp), только если модель совпадает; иначе свой нейтральный рисунок телефона (assets/dev/d-*.svg).
+REAL = {'iphone 12 pro': 'iphone-12-pro', 'galaxy s25': 'galaxy-s25', 'galaxy s25 ultra': 'galaxy-s25-ultra', 'honor 90 lite': 'honor-90-lite'}
+def dev(name, b, alt='', n=320):
+    k = REAL.get(re.sub(r'^(apple|samsung) ', '', name.lower().strip()))
+    if not k: k = 'd-' + (b if os.path.exists(os.path.join(os.path.dirname(__file__), '..', 'assets', 'dev', f'd-{b}.svg')) else 'phone')
+    return f'<img src="/assets/dev/{k}.{"svg" if k.startswith("d-") else "webp"}" width="{n}" height="{n}" loading="lazy" alt="{E(alt)}">'
+
+
 def TH(r, alt='', n=320):
-    if os.path.exists(os.path.join(os.path.dirname(__file__), '..', 'assets', 'thumbs', r['s'] + '.webp')):
-        return f'<img src="/assets/thumbs/{r["s"]}.webp" width="{n}" height="{n}" loading="lazy" alt="{E(alt)}">'
-    return IMG(r['img'], alt, n)
+    return dev(r['n'], r['b'], alt, n)
 
 # (ключ, работа, строка в таблице цен, подпись)
 WORK = [('screen', 'Замена экрана', 'Замена модуля дисплея / LCD (ЖК) экрана', 'Полосы, пятна, не работает сенсор'),
@@ -154,10 +159,7 @@ def card(name, href, small='', pic=''):
 def extra(r, popup):
     pr = ' · '.join(f'{t} от {p2(r["lo"][k])}' for k, t in (('screen', 'Экран'), ('battery', 'АКБ')) if k in r.get('lo', {}))
     name = r['n'].replace('Samsung Galaxy ', 'Galaxy ')
-    pic, t = '', f'{r["b"]}-{r.get("s")}'
-    if os.path.exists(os.path.join(ROOT, 'assets', 'thumbs', t + '.webp')):
-        pic = f'<img src="/assets/thumbs/{t}.webp" width="160" height="160" loading="lazy" alt="">'
-    elif r.get('im'): pic = IMG(r['im'][1], '', 160)
+    pic = '' if TABLET.search(r['n']) else dev(r['n'], r['b'], '', 160)
     return card(name, popup, f'Деталь: {pr} BYN' if pr else '', pic)
 
 
@@ -172,7 +174,7 @@ def grid(b, skip=None, n=None, popup='#online-zapis'):
 
 CSS = '''<style id="kpm-css">.kpm-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.kpc a.kpm{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:12px 10px;color:#1f2230;text-decoration:none;box-shadow:none;font-size:15px;line-height:1.35}.kpc a.kpm:hover{border-color:#088023}.kpc a.kpm-m{flex-direction:row;text-align:left;gap:12px;background:#f3f5f8;border-color:transparent;padding:10px 12px}.kpm-m img{width:96px;height:96px;flex:none}.kpm-m b{display:block}.kpm-m small{display:block;font-size:13px;color:#08791f;margin-top:4px}.kpm-g:has(.kpm-m){grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.kpm img,.kpm svg{width:110px;height:110px;object-fit:contain}.kpm svg{fill:none;stroke:#1f2230;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.kpm svg .g{stroke:#088023}
 .kpf input{width:100%;max-width:520px;min-height:48px;padding:10px 16px;font-size:16px;border:1px solid #c9d0da;border-radius:12px;margin:0 0 12px;background:#fff}.kpf-c{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.kpc .kpf-c button{min-height:40px;padding:6px 16px;border:1px solid #c9d0da;border-radius:999px;background:#fff;color:#1f2230;font-size:15px;font-weight:700;cursor:pointer;line-height:1.3}.kpc .kpf-c button[aria-pressed=true]{background:#088023;border-color:#088023;color:#fff}.kpc svg.kpm-ph{width:48px;height:64px;flex:none;fill:none;stroke:#9aa3b2;stroke-width:2.4;stroke-linecap:round}.kpc details.kpm-d{max-width:none;border:0;padding:0;margin:14px 0 0}.kpm-d summary{display:inline-block;padding:12px 20px;border:1px solid #088023;border-radius:10px;color:#08791f;margin-bottom:12px}.kpc .kpm-h{background:#fff;border-radius:20px;padding:14px}.kpm-h img{display:block;width:100%;height:auto}
-.kpc .kpm-w{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}.kpm-w>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;border:1px solid #e3e7ee;border-radius:14px;padding:14px;align-items:start}.kpm-w img,.kpm-w svg{width:84px;height:84px;object-fit:contain}.kpm-w svg{fill:none;stroke:#1f2230;stroke-width:6;stroke-linecap:round;background:#f3f5f8;border-radius:10px;padding:12px}.kpm-w svg .g{stroke:#088023}.kpm-w p{font-size:15px;margin:0 0 8px}.kpm-w dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:15px}.kpm-w dt{color:#5b6472}.kpm-w dd{margin:0;font-weight:700}
+.kpc .kpm-w{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}.kpm-w>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;border:1px solid #e3e7ee;border-radius:14px;padding:14px;align-items:start}.kpm-w img,.kpm-w>div>svg{width:84px!important;height:84px!important;object-fit:contain}.kpm-w>div>svg{fill:none;stroke:#1f2230;stroke-width:6;stroke-linecap:round;background:#f3f5f8;border-radius:10px;padding:12px}.kpm-w svg .g{stroke:#088023}.kpm-w p{font-size:15px;margin:0 0 8px}.kpm-w dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:15px}.kpm-w dt{color:#5b6472}.kpm-w dd{margin:0;font-weight:700}
 .kpc svg.kpi{width:40px;height:40px;flex:none;fill:none;stroke:#1f2230;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.kpc svg.kpi .g{stroke:#088023}.kpc .kpm-q{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:18px 0}.kpc .kpm-qa{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:12px 14px;color:#1f2230;text-decoration:none;box-shadow:none;line-height:1.35}.kpc a.kpm-qa:hover{border-color:#088023}.kpm-qa b{display:block;font-size:18px;color:#08791f}.kpm-qa small{display:block;font-size:14px;color:#5b6472}.kpm-w h3 a{color:inherit}.kpm-w .kpm-t{display:flex;gap:8px;align-items:center;margin:0 0 4px}.kpm-w .kpm-t svg{width:28px;height:28px;background:none;padding:0;stroke-width:2.8}.kpm-w .kpm-t h3{margin:0}
 @media(max-width:760px){.kpc .kpm-q{grid-template-columns:1fr 1fr;gap:8px}.kpc .kpm-qa{flex-direction:column;align-items:flex-start;gap:6px;padding:10px}.kpm-qa b{font-size:16px}.kpm-g{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.kpm img,.kpm svg{width:84px;height:84px}.kpc a.kpm{font-size:14px;padding:10px 6px}.kpc .kpm-h{max-width:200px;margin:0 auto}}@media(max-width:760px){.kpc a.kpm-m{padding:8px 12px}.kpm-m img{width:84px;height:84px}}</style>'''
 
@@ -194,7 +196,7 @@ def body(r, rows, art, POPUP, TEL, PH, DOMAIN):
     for key, nm, row, sign in WORK:
         if key not in k: continue
         v = k[key]
-        work += (f'<div>{IMG(v["p"], f"{nm}: деталь для {n}", 84) if v["p"] else f"<svg viewBox={chr(34)}0 0 220 190{chr(34)} aria-hidden={chr(34)}true{chr(34)}>{art}</svg>"}<div><div class="kpm-t">{ico(key)}<h3>{link(key, nm)}</h3></div><p>{sign}</p>'
+        work += (f'<div>{ico(key)}<div><div class="kpm-t"><h3>{link(key, nm)}</h3></div><p>{sign}</p>'
                  f'<dl><dt>Деталь</dt><dd>{rng(v["lo"], v["hi"])}</dd><dt>Работа</dt><dd>{w[row] if row else "после осмотра"}</dd></dl></div></div>')
     q = sc['q']
     scr = '<table>' + ''.join(f'<tr><td>{E(a)}</td><td>{rng(x, y)}</td></tr>' for a, x, y, _ in q) + '</table>' + ''.join(f'<p>{E(QUAL[a])}</p>' for a, *_ in q)
@@ -242,7 +244,7 @@ def service(r, key, rows, POPUP, TEL, PH, DOMAIN):
     opts = ''
     if key == 'screen':
         opts = '<h2>Варианты экранов</h2><div class="kpm-w">' + ''.join(
-            f'<div>{IMG(p, f"{a} дисплей для {n}", 84) if p else ico("screen")}<div><h3>{E(a)}</h3><p>{E(QUAL[a])}</p><dl><dt>Деталь</dt><dd>{rng(x, y)}</dd><dt>Работа</dt><dd>{work}</dd></dl></div></div>' for a, x, y, p in v['q']) + '</div>'
+            f'<div>{ico("screen")}<div><h3>{E(a)}</h3><p>{E(QUAL[a])}</p><dl><dt>Деталь</dt><dd>{rng(x, y)}</dd><dt>Работа</dt><dd>{work}</dd></dl></div></div>' for a, x, y, p in v['q']) + '</div>'
     facts = []
     if key == 'battery':
         if v.get('m'): facts.append(('Маркировка аккумулятора', v['m']))
@@ -253,7 +255,7 @@ def service(r, key, rows, POPUP, TEL, PH, DOMAIN):
     faq = [(f'{nm} {n}: сколько это стоит?', f'Деталь — {price}, работа — {work}. Итоговую сумму назовём до начала ремонта.')]
     faq.append(('Сохранятся ли мои данные?', 'При этой работе память телефона не трогаем. Копию важных данных всё равно лучше сделать заранее.'))
     others = ''.join(f'<a class="kpm-qa" href="{DOMAIN}{spath(r, o)}">{ico(o)}<span>{SVC[o][1]}<b>{rng(k[o]["lo"], k[o]["hi"])}</b><small>деталь, работа отдельно</small></span></a>' for o in SVC if o in k and o != key)
-    pic = IMG(v['p'], f'{nm} {n}: деталь').replace(' loading="lazy"', '') if v['p'] else TH(r, n).replace(' loading="lazy"', '')
+    pic = TH(r, n).replace(' loading="lazy"', '')
     html = f'''<div class="kpc" role="main"><nav class="kpc-c" aria-label="Путь">{crumbs}</nav>
 <div class="kpc-h"><div><h1>{E(h1)}</h1><p>{E(lead)}</p><div class="kpc-b"><a class="kpc-a" href="{POPUP}">Заказать ремонт</a><a class="kpc-a o" href="tel:{TEL}">{PH}</a></div></div><div class="kpm-h">{pic}</div></div>
 <div class="kpm-q"><div class="kpm-qa">{ico(key)}<span>Деталь<b>{price}</b><small>цены на {'.'.join(DB['date'].split('-')[::-1])}</small></span></div><div class="kpm-qa">{ico('work')}<span>Работа<b>{work}</b><small>{nm.lower()}</small></span></div></div>
