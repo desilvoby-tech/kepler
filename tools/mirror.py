@@ -65,7 +65,22 @@ def urlpath(b):
     return (m.group(1) or '') if m else ''
 
 
+# Часы сервисного центра (владелец, 22.12.2026) — в старых текстах и разметке WordPress стояло «9:00–20:00/21:00».
+# Часы курьера, выезда и «На связи» — другие (content/site.json), их не меняем.
+HOURS = 'Пн–Пт 10:00–18:30, Сб–Вс 10:00–16:00'
+HOURS_FIX = [
+    ('<b>звоните ежедневно</b> с 9:00 до 20:00', '<b>звоните:</b> ' + HOURS),
+    ('ежедневно с 9:00 до 20:00', HOURS),
+    ('Пн–Вс: 09:00–20:00', HOURS),
+    ('"dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "09:00", "closes": "21:00"}',
+     '"dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "18:30"},\n'
+     '    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "10:00", "closes": "16:00"}'),
+]
+
+
 def process(h):
+    for old, new in HOURS_FIX:
+        h = h.replace(old, new)
     for p in DROP_HEAD:
         h = re.sub(p, '', h)
     for sid in DROP_SCRIPTS:
