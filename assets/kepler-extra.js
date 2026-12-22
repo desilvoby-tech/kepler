@@ -99,7 +99,8 @@
     '<div class="kplx-res" hidden></div></div>');
   function place() {
     var h = document.querySelector('header[data-elementor-type="header"]') || document.querySelector('header');
-    if (h && h.parentNode) h.parentNode.insertBefore(bar, h.nextSibling); else document.body.insertBefore(bar, document.body.firstChild);
+    var home = /^\/(index\.html)?$/.test(location.pathname); /* полоса статуса/записи — только на главной (22.12.2026, владелец) */
+    if (home) { if (h && h.parentNode) h.parentNode.insertBefore(bar, h.nextSibling); else document.body.insertBefore(bar, document.body.firstChild); }
     if (!KX) burger(h);
     if (KX) { logoHome(h); burger(h); fixGap(h); window.addEventListener('resize', function () { fixGap(h); }); }
     fitPh();
