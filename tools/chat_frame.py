@@ -21,9 +21,29 @@ document.addEventListener('click',function(e){if(p.classList.contains('open')&&(
 open();parent.postMessage('kplc-ready',H)})()</script>'''
 
 
+# Магазин — отдельный бот Kandix (kepler-bot/kandix_shop.py): своё имя, свои подсказки и свой диалог.
+SHOP = [
+    ('Меня зовут Кеплер. Задайте вопрос — отвечу сразу, а если не смогу, подключу специалиста.',
+     'Это магазин запчастей Kandix. Подберу экран, батарею или клавиатуру и предложу установку в нашем сервисе. Что купить и на какую модель?'),
+    ('Онлайн-чат Кеплер-центр', 'Kandix — запчасти'),
+    # свои ключи хранения и метка «shopkandix» в номере диалога — по ней бот узнаёт магазин
+    ("get('kplc_sid')", "get('kplc_shop_sid')"),
+    ("set('kplc_sid', sid)", "set('kplc_shop_sid', sid)"),
+    ("sid = ''; var abc", "sid = 'shopkandix'; var abc"),
+    ("!/^[a-zA-Z0-9]{16,40}$/.test(sid)", "!/^shopkandix[a-zA-Z0-9]{24}$/.test(sid)"),
+    ("'kplc_seen'", "'kplc_shop_seen'"),
+    ("'kplc_active'", "'kplc_shop_active'"),
+    ("'kplc_nohints'", "'kplc_shop_nohints'"),
+    ("(list || []).slice(0, 3)", "['Купить экран', 'Купить батарею', 'Купить клавиатуру']"),
+]
+
+
 def page():
     w = open(os.path.join(ROOT, 'assets', 'kplc-widget.html'), encoding='utf-8').read()
+    for a, b in SHOP:
+        assert a in w, 'chat_frame: в виджете нет «%s»' % a
+        w = w.replace(a, b)
     return ('<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<meta name="robots" content="noindex, nofollow"><title>Чат Kepler</title>'
+            '<meta name="robots" content="noindex, nofollow"><title>Чат Kandix</title>'
             '<link rel="stylesheet" href="/assets/kplc-mobile.css?v=2"></head><body>' + w + EXTRA +
             '<script src="/assets/kplc-mobile.js?v=2" defer></script><script src="/assets/kepler-forms.js" defer></script></body></html>')
