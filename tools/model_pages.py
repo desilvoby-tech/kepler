@@ -88,8 +88,9 @@ def spath(r, k): return path(r) + SVC[k][0] + "/"
 
 
 def tile(r):
-    lo = r['k']['screen']['lo']
-    return f'<a class="kpm" href="{path(r)}">{TH(r, "", 160)}<b>{E(r["n"].replace("Samsung ", "").replace("Xiaomi ", ""))}</b></a>'
+    pr = ' · '.join(f'{t} от {p2(r["k"][key]["lo"])}' for key, t in (('screen', 'Экран'), ('battery', 'АКБ')) if key in r['k'])
+    name = E(r["n"].replace("Samsung ", "").replace("Xiaomi ", ""))
+    return f'<a class="kpm kpm-m" href="{path(r)}">{TH(r, "", 160)}<span><b>{name}</b>{f"<small>Деталь: {pr} BYN</small>" if pr else ""}</span></a>'
 
 
 def grid(b, skip=None, n=None):
@@ -100,11 +101,11 @@ def grid(b, skip=None, n=None):
     return h + (f'<details class="kpm-d"><summary>Показать ещё {len(more)}</summary><div class="kpm-g">{"".join(map(tile, more))}</div></details>' if more else '')
 
 
-CSS = '''<style id="kpm-css">.kpm-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.kpc a.kpm{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:12px 10px;color:#1f2230;text-decoration:none;box-shadow:none;font-size:15px;line-height:1.35}.kpc a.kpm:hover{border-color:#088023}.kpm img,.kpm svg{width:110px;height:110px;object-fit:contain}.kpm svg{fill:none;stroke:#1f2230;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.kpm svg .g{stroke:#088023}
+CSS = '''<style id="kpm-css">.kpm-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.kpc a.kpm{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:12px 10px;color:#1f2230;text-decoration:none;box-shadow:none;font-size:15px;line-height:1.35}.kpc a.kpm:hover{border-color:#088023}.kpc a.kpm-m{flex-direction:row;text-align:left;gap:12px;background:#f3f5f8;border-color:transparent;padding:10px 12px}.kpm-m img{width:96px;height:96px;flex:none}.kpm-m b{display:block}.kpm-m small{display:block;font-size:13px;color:#08791f;margin-top:4px}.kpm-g:has(.kpm-m){grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.kpm img,.kpm svg{width:110px;height:110px;object-fit:contain}.kpm svg{fill:none;stroke:#1f2230;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.kpm svg .g{stroke:#088023}
 .kpc details.kpm-d{max-width:none;border:0;padding:0;margin:14px 0 0}.kpm-d summary{display:inline-block;padding:12px 20px;border:1px solid #088023;border-radius:10px;color:#08791f;margin-bottom:12px}.kpc .kpm-h{background:#fff;border-radius:20px;padding:14px}.kpm-h img{display:block;width:100%;height:auto}
 .kpc .kpm-w{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}.kpm-w>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;border:1px solid #e3e7ee;border-radius:14px;padding:14px;align-items:start}.kpm-w img,.kpm-w svg{width:84px;height:84px;object-fit:contain}.kpm-w svg{fill:none;stroke:#1f2230;stroke-width:6;stroke-linecap:round;background:#f3f5f8;border-radius:10px;padding:12px}.kpm-w svg .g{stroke:#088023}.kpm-w p{font-size:15px;margin:0 0 8px}.kpm-w dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:15px}.kpm-w dt{color:#5b6472}.kpm-w dd{margin:0;font-weight:700}
 .kpc svg.kpi{width:40px;height:40px;flex:none;fill:none;stroke:#1f2230;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.kpc svg.kpi .g{stroke:#088023}.kpc .kpm-q{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:18px 0}.kpc .kpm-qa{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:12px 14px;color:#1f2230;text-decoration:none;box-shadow:none;line-height:1.35}.kpc a.kpm-qa:hover{border-color:#088023}.kpm-qa b{display:block;font-size:18px;color:#08791f}.kpm-qa small{display:block;font-size:14px;color:#5b6472}.kpm-w h3 a{color:inherit}.kpm-w .kpm-t{display:flex;gap:8px;align-items:center;margin:0 0 4px}.kpm-w .kpm-t svg{width:28px;height:28px;background:none;padding:0;stroke-width:2.8}.kpm-w .kpm-t h3{margin:0}
-@media(max-width:760px){.kpc .kpm-q{grid-template-columns:1fr 1fr;gap:8px}.kpc .kpm-qa{flex-direction:column;align-items:flex-start;gap:6px;padding:10px}.kpm-qa b{font-size:16px}.kpm-g{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.kpm img,.kpm svg{width:84px;height:84px}.kpc a.kpm{font-size:14px;padding:10px 6px}.kpc .kpm-h{max-width:200px;margin:0 auto}}</style>'''
+@media(max-width:760px){.kpc .kpm-q{grid-template-columns:1fr 1fr;gap:8px}.kpc .kpm-qa{flex-direction:column;align-items:flex-start;gap:6px;padding:10px}.kpm-qa b{font-size:16px}.kpm-g{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.kpm img,.kpm svg{width:84px;height:84px}.kpc a.kpm{font-size:14px;padding:10px 6px}.kpc .kpm-h{max-width:200px;margin:0 auto}}@media(max-width:760px){.kpc a.kpm-m{padding:8px 12px}.kpm-m img{width:84px;height:84px}}</style>'''
 
 
 def body(r, rows, art, POPUP, TEL, PH, DOMAIN):
