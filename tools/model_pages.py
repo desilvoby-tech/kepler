@@ -8,10 +8,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = json.load(open(ROOT + '/content/models.json', encoding='utf-8'))
 E = H.escape
 T = '/remont-telefonov/'
-BR = {'remont-aifonov-v-gomele': 'iPhone', 'samsung': 'Samsung', 'xiaomi': 'Xiaomi и Redmi', 'roso': 'Poco', 'huawei': 'Huawei', 'honor': 'Honor', 'realme': 'Realme, Tecno, Infinix'}
+BR = {'remont-aifonov-v-gomele': 'iPhone', 'samsung': 'Samsung', 'xiaomi': 'Xiaomi и Redmi', 'roso': 'Poco', 'huawei': 'Huawei', 'honor': 'Honor', 'realme': 'Realme', 'tecno': 'Tecno', 'infinix': 'Infinix', 'oppo': 'Oppo'}
 p2 = lambda x: f'{x:.2f}'.replace('.', ',').replace(',00', '')
 rng = lambda a, b: f'{p2(a)} BYN' if a == b else f'{p2(a)}–{p2(b)} BYN'
 nat = lambda s: [int(x) if x.isdigit() else x.lower() for x in re.split(r'(\d+)', s)]
+# Realme, Tecno, Infinix и Oppo — отдельные страницы (владелец, 22.12.2026); в данных магазина они лежат вместе под 'realme'.
+MOVED = []                                              # (старый адрес модели, новый) — для перенаправлений
+for r in DB['items'] + DB.get('more', []):
+    if r['b'] != 'realme': continue
+    k = r['n'].split()[0].lower()
+    k = {'tecno': 'tecno', 'infinix': 'infinix', 'oppo': 'oppo', 'vivo': 'oppo'}.get(k, 'realme')
+    if k != 'realme':
+        if 's' in r and r in DB['items']: MOVED.append((r, f"{T}realme/{r['s']}/"))
+        r['b'] = k
 by = {}
 for r in DB['items']: by.setdefault(r['b'], []).append(r)
 # Фото моделей и категорий ремонта — без фото запчастей (владелец, 22.12.2026): настоящее фото устройства из медиатеки
@@ -56,7 +65,7 @@ NOTE = {'remont-aifonov-v-gomele': 'После замены экрана или 
         'roso': 'Многие Poco — близнецы моделей Redmi, поэтому детали часто подходят от обеих. Проверим по коду, до заказа.',
         'huawei': 'Код модели Huawei состоит из трёх букв и конца вида LX1. По нему подбираем дисплей: внешне похожие телефоны одного года часто несовместимы.',
         'honor': 'У Honor похожие имена у очень разных телефонов: X8, X8a и X8b разбираются и чинятся по-разному. Назовите код модели из настроек.',
-        'realme': 'Названия этих моделей легко перепутать, а экраны у них разные. Проверим код модели, прежде чем заказывать деталь.'}
+        **{k: 'Названия этих моделей легко перепутать, а экраны у них разные. Проверим код модели, прежде чем заказывать деталь.' for k in ('realme', 'tecno', 'infinix', 'oppo')}}
 
 
 def path(r): return f"{T}{r['b']}/{r['s']}/"
@@ -122,7 +131,7 @@ def series(b, n):
     elif b == 'remont-aifonov-v-gomele':
         m = re.match(r'iPhone (\d+|SE|X)', n)
         if m: return 'iPhone ' + m[1] if m[1] in ('SE', 'X') or int(m[1]) >= 11 else 'iPhone 5–8'
-    elif b == 'realme': return n.split()[0].capitalize()
+    elif b in ('realme', 'tecno', 'infinix', 'oppo'): return {'vivo': 'Vivo'}.get(n.split()[0].lower(), BR[b])
     else:
         for pat, nm in {'xiaomi': (('Redmi Note', 'Redmi Note'), ('Redmi', 'Redmi'), ('Mi ', 'Xiaomi Mi'), (r'(Xiaomi )?\d', 'Xiaomi 11–15')),
                         'roso': (('Poco X', 'Poco X'), ('Poco M', 'Poco M'), ('Poco F', 'Poco F'), ('Poco C', 'Poco C')),

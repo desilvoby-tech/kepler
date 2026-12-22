@@ -115,6 +115,12 @@ def redirects():
     extra = {}
     for d in DATE_LINKS:
         extra[d] = extra[d[:9]] = extra[d[:6]] = '/category/vse-stati/'
+    for r, old in extra_pages.M.MOVED:      # модели Tecno и Infinix переехали из /realme/ на свои страницы (22.12.2026)
+        new = extra_pages.M.path(r)
+        extra[old] = new
+        for k, v in extra_pages.M.SVC.items():
+            if os.path.exists(os.path.join(DIST, new.strip('/'), v[0])):
+                extra[old + v[0] + '/'] = new + v[0] + '/'
     for old, new in {**extra, **S.get('redirects', {})}.items():
         fp = os.path.join(DIST, old.strip('/')) if old.endswith('.html') else os.path.join(DIST, old.strip('/'), 'index.html')
         if os.path.exists(fp):
