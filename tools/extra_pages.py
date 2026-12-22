@@ -231,8 +231,10 @@ OTHER = {(3, 'imac-monobloki'): [('iMac', 'iMac 21,5;iMac 24;iMac 27'), ('Мон
 
 def lists(gi, slug):
     """Поиск по моделям на страницах планшетов, ноутбуков и гаджетов (у телефонов — M.grid)."""
-    def plain(groups):
-        return [(n, s, False, M.card(n, POPUP)) for s, t in groups for n in t.split(';')]
+    def plain(groups, art=None):
+        art = art or {1: 'tablet', 2: 'laptop', 3: 'pc'}.get(gi) or {'/remont-gejmpadov/': 'pad', '/remont-yandeks-stancij/': 'speaker'}.get(slug, 'console')
+        pic = f'<svg class="kpm-ph" viewBox="0 0 220 190" aria-hidden="true" style="width:64px;stroke-width:8">{ART[art]}</svg>'
+        return [(n, s, False, M.card(n, POPUP, pic=pic)) for s, t in groups for n in t.split(';')]
     def shop(pat, s):
         L = sorted((r for r in M.TABS if re.match(pat, r['n'])), key=lambda r: M.nat(r['n']), reverse=True)
         return [(r['n'], s, False, M.extra(r, POPUP)) for r in L]

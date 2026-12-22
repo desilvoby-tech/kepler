@@ -135,7 +135,17 @@ def paste(layers):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    items = json.loads((ROOT / 'content/models.json').read_text(encoding='utf-8'))['items']
+    db = json.loads((ROOT / 'content/models.json').read_text(encoding='utf-8'))
+    items, extra = db['items'], 0
+    for r in db.get('more', []):                        # модели без своей страницы: <бренд>-<модель>.webp
+        key, p = r.get('im') or ('', '')
+        for close in (5, 1):
+            t = thumb(SRC / f'{p}.webp', key != 'screen', close) if p else None
+            if t is not None:
+                cv2.imwrite(str(OUT / f"{r['b']}-{r['s']}.webp"), t, [cv2.IMWRITE_WEBP_QUALITY, 86])
+                extra += 1
+                break
+    print('для списков', extra, 'из', len(db.get('more', [])))
     miss = []
     for r in items:
         t = None

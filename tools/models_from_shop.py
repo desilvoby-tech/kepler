@@ -111,7 +111,13 @@ for cat, _ in CATS:
             for key, sec, pat in KIND[:3:2]:
                 if re.search(sec, t) and re.search(pat, i[1], re.I) and not re.search(r'упаковк|\d+ ?шт|защитн|ячейка|скотч|плата', i[1], re.I):
                     x = float(i[2].replace(',', '.')); lo[key] = min(x, lo.get(key, x))
-        if lo: more.setdefault((b, slug), dict(b=b, n=name, lo=lo))
+        if not lo: continue
+        v = more.setdefault((b, slug), dict(b=b, n=name, s=slug, lo=lo))
+        for key, sec, pat in (KIND[4], KIND[5], KIND[0]):          # фото: крышка, корпус, экран
+            if 'im' in v: break
+            L = sorted((i for i in d['i'] if mi in i[3] and i[5] >= 0 and re.search(sec, d['t'][i[5]]) and re.search(pat, i[1], re.I)), key=lambda i: len(i[3]))
+            p = next((p for i in L for p in [photo(i[0], i[8])] if p), '')
+            if p: v['im'] = [key, p]
 seen = {}
 for r in sorted(out, key=lambda r: -r['cnt']): seen.setdefault((r['b'], r['s']), r)
 out = sorted(seen.values(), key=lambda r: (r['b'], -r['cnt'], r['n']))

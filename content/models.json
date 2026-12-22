@@ -16956,64 +16956,105 @@
 {
 "b":"honor",
 "n":"Honor 20",
+"s":"honor-20",
 "lo":{
 "screen":74.8
-}
+},
+"im":[
+"cover",
+"50d7b1e11a4d"
+]
 },
 {
 "b":"honor",
 "n":"Honor 200",
+"s":"honor-200",
 "lo":{
 "screen":145.9
-}
+},
+"im":[
+"cover",
+"3e50b09e13fa"
+]
 },
 {
 "b":"honor",
 "n":"Honor 200 Lite",
+"s":"honor-200-lite",
 "lo":{
 "battery":44.9,
 "screen":168.3
-}
+},
+"im":[
+"screen",
+"cb7b13edabe7"
+]
 },
 {
 "b":"honor",
 "n":"Honor 200 Pro",
+"s":"honor-200-pro",
 "lo":{
 "screen":183.3
-}
+},
+"im":[
+"cover",
+"cb3127915892"
+]
 },
 {
 "b":"honor",
 "n":"Honor 30",
+"s":"honor-30",
 "lo":{
 "screen":213.2
-}
+},
+"im":[
+"cover",
+"17f665a2d818"
+]
 },
 {
 "b":"honor",
 "n":"Honor 30 Premium",
+"s":"honor-30-premium",
 "lo":{
 "screen":213.2
-}
+},
+"im":[
+"cover",
+"17f665a2d818"
+]
 },
 {
 "b":"honor",
 "n":"Honor 400",
+"s":"honor-400",
 "lo":{
 "screen":231.9
-}
+},
+"im":[
+"screen",
+"ef78e93f5d8e"
+]
 },
 {
 "b":"honor",
 "n":"Honor 400 Lite",
+"s":"honor-400-lite",
 "lo":{
 "battery":63.6,
 "screen":179.6
-}
+},
+"im":[
+"cover",
+"b41ceeef4419"
+]
 },
 {
 "b":"honor",
 "n":"Honor 4A",
+"s":"honor-4a",
 "lo":{
 "battery":20.6
 }
@@ -17021,14 +17062,20 @@
 {
 "b":"honor",
 "n":"Honor 4C Pro",
+"s":"honor-4c-pro",
 "lo":{
 "battery":41.2,
 "screen":33.7
-}
+},
+"im":[
+"screen",
+"4fc0f9583cc9"
+]
 },
 {
 "b":"honor",
 "n":"Honor 4X",
+"s":"honor-4x",
 "lo":{
 "battery":22.5
 }
@@ -17036,6 +17083,7 @@
 {
 "b":"honor",
 "n":"Honor 5",
+"s":"honor-5",
 "lo":{
 "battery":20.6
 }
@@ -17043,14 +17091,20 @@
 {
 "b":"honor",
 "n":"Honor 50 SE",
+"s":"honor-50-se",
 "lo":{
 "battery":73.0,
 "screen":93.5
-}
+},
+"im":[
+"screen",
+"8307a183de67"
+]
 },
 {
 "b":"honor",
 "n":"Honor 5A",
+"s":"honor-5a",
 "lo":{
 "battery":20.6
 }
@@ -17058,6 +17112,7 @@
 {
 "b":"honor",
 "n":"Honor 5X",
+"s":"honor-5x",
 "lo":{
 "battery":24.4
 }
@@ -17065,6 +17120,7 @@
 {
 "b":"honor",
 "n":"Honor 6",
+"s":"honor-6",
 "lo":{
 "battery":22.5
 }
@@ -17072,6 +17128,7 @@
 {
 "b":"honor",
 "n":"Honor 60",
+"s":"honor-60",
 "lo":{
 "battery":52.4
 }
@@ -17079,14 +17136,20 @@
 {
 "b":"honor",
 "n":"Honor 6A",
+"s":"honor-6a",
 "lo":{
 "battery":34.5,
 "screen":33.7
-}
+},
+"im":[
+"screen",
+"dbc4f0e6d3b8"
+]
 },
 {
 "b":"honor",
 "n":"Honor 6C",
+"s":"honor-6c",
 "lo":{
 "screen":33.7
 }
@@ -17094,35 +17157,56 @@
 {
 "b":"honor",
 "n":"Honor 7A",
+"s":"honor-7a",
 "lo":{
 "battery":34.5,
 "screen":41.2
-}
+},
+"im":[
+"screen",
+"01f472c18d57"
+]
 },
 {
 "b":"honor",
 "n":"Honor 7A Pro",
+"s":"honor-7a-pro",
 "lo":{
 "screen":44.9
-}
+},
+"im":[
+"cover",
+"47f106e290b8"
+]
 },
 {
 "b":"honor",
 "n":"Honor 7C",
+"s":"honor-7c",
 "lo":{
 "screen":44.9
-}
+},
+"im":[
+"screen",
+"1946da9ceffe"
+]
 },
 {
 "b":"honor",
 "n":"Honor 7S",
+"s":"honor-7s",
 "lo":{
 "screen":41.2
-}
+},
+"im":[
+"screen",
+"64a66455c180"
+]
 },
 {
 "b":"honor",
 "n":"Honor 7X",
+"s":"honor-7x",
 "lo":{
 "battery":33.7
 }
@@ -17130,20 +17214,31 @@
 {
 "b":"honor",
 "n":"Honor 8",
+"s":"honor-8",
 "lo":{
 "screen":44.9
-}
+},
+"im":[
+"cover",
+"fd4b21581e75"
+]
 },
 {
 "b":"honor",
 "n":"Honor 8 Lite",
+"s":"honor-8-lite",
 "lo":{
 "screen":41.2
-}
+},
+"im":[
+"cover",
+"6e1efe89a844"
+]
 },
 {
 "b":"honor",
 "n":"Honor 80 GT",
+"s":"honor-80-gt",
 "lo":{
 "battery":52.4
 }
@@ -17151,6 +17246,7 @@
 {
 "b":"honor",
 "n":"Honor 80 Pro",
+"s":"honor-80-pro",
 "lo":{
 "battery":52.4
 }
@@ -17158,299 +17254,505 @@
 {
 "b":"honor",
 "n":"Honor 8A Pro",
+"s":"honor-8a-pro",
 "lo":{
 "screen":52.4
-}
+},
+"im":[
+"cover",
+"66e5ec888690"
+]
 },
 {
 "b":"honor",
 "n":"Honor 8C",
+"s":"honor-8c",
 "lo":{
 "battery":35.2,
 "screen":33.7
-}
+},
+"im":[
+"cover",
+"c1f65c8e27c0"
+]
 },
 {
 "b":"honor",
 "n":"Honor 8S",
+"s":"honor-8s",
 "lo":{
 "screen":63.6
-}
+},
+"im":[
+"cover",
+"248142cc8f41"
+]
 },
 {
 "b":"honor",
 "n":"Honor 8S Prime",
+"s":"honor-8s-prime",
 "lo":{
 "screen":63.6
-}
+},
+"im":[
+"cover",
+"248142cc8f41"
+]
 },
 {
 "b":"honor",
 "n":"Honor 9",
+"s":"honor-9",
 "lo":{
 "screen":52.4
-}
+},
+"im":[
+"cover",
+"31727c816d02"
+]
 },
 {
 "b":"honor",
 "n":"Honor 9 Lite",
+"s":"honor-9-lite",
 "lo":{
 "screen":52.4
-}
+},
+"im":[
+"cover",
+"e690d88b9178"
+]
 },
 {
 "b":"honor",
 "n":"Honor 9 Premium",
+"s":"honor-9-premium",
 "lo":{
 "screen":52.4
-}
+},
+"im":[
+"cover",
+"31727c816d02"
+]
 },
 {
 "b":"honor",
 "n":"Honor 90 Smart",
+"s":"honor-90-smart",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"41faa19a08cc"
+]
 },
 {
 "b":"honor",
 "n":"Honor 9S",
+"s":"honor-9s",
 "lo":{
 "battery":34.5,
 "screen":71.1
-}
+},
+"im":[
+"cover",
+"6377d7afd6f9"
+]
 },
 {
 "b":"honor",
 "n":"Honor 9X Premium",
+"s":"honor-9x-premium",
 "lo":{
 "screen":97.3
-}
+},
+"im":[
+"cover",
+"7377396387e8"
+]
 },
 {
 "b":"honor",
 "n":"Honor Pad 8",
+"s":"honor-pad-8-12",
 "lo":{
 "screen":198.3
-}
+},
+"im":[
+"screen",
+"5de6a43167a8"
+]
 },
 {
 "b":"honor",
 "n":"Honor Pad 9",
+"s":"honor-pad-9-12-1",
 "lo":{
 "screen":220.7
-}
+},
+"im":[
+"screen",
+"c7b7308ed26d"
+]
 },
 {
 "b":"honor",
 "n":"Honor Pad X7 Wi-Fi",
+"s":"honor-pad-x7-8-7-wi-fi",
 "lo":{
 "screen":130.9
-}
+},
+"im":[
+"screen",
+"d657506760e5"
+]
 },
 {
 "b":"honor",
 "n":"Honor Pad X8 LTE",
+"s":"honor-pad-x8-lte-10-1",
 "lo":{
 "battery":44.9,
 "screen":157.1
-}
+},
+"im":[
+"screen",
+"8b5d6eae055d"
+]
 },
 {
 "b":"honor",
 "n":"Honor Pad X8a Wi-Fi/LTE",
+"s":"honor-pad-x8a-wi-fi-lte-11",
 "lo":{
 "screen":142.2
-}
+},
+"im":[
+"screen",
+"8ae6fbb25cfe"
+]
 },
 {
 "b":"honor",
 "n":"Honor Pad X9",
+"s":"honor-pad-x9-11-5",
 "lo":{
 "screen":168.3
-}
+},
+"im":[
+"screen",
+"36b6307b08fd"
+]
 },
 {
 "b":"honor",
 "n":"Honor X20",
+"s":"honor-x20",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"16953643409e"
+]
 },
 {
 "b":"honor",
 "n":"Honor X30",
+"s":"honor-x30",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"68b6b57a1a90"
+]
 },
 {
 "b":"honor",
 "n":"Honor X40",
+"s":"honor-x40",
 "lo":{
 "screen":153.4
-}
+},
+"im":[
+"screen",
+"61c4256971c6"
+]
 },
 {
 "b":"honor",
 "n":"Honor X5",
+"s":"honor-x5",
 "lo":{
 "battery":41.2,
 "screen":78.6
-}
+},
+"im":[
+"screen",
+"3cb6ff814a3c"
+]
 },
 {
 "b":"honor",
 "n":"Honor X5 Plus",
+"s":"honor-x5-plus",
 "lo":{
 "screen":74.8
-}
+},
+"im":[
+"cover",
+"c194ad77af6b"
+]
 },
 {
 "b":"honor",
 "n":"Honor X5b",
+"s":"honor-x5b",
 "lo":{
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"7507f975e99f"
+]
 },
 {
 "b":"honor",
 "n":"Honor X5b Plus",
+"s":"honor-x5b-plus",
 "lo":{
 "screen":101.0
-}
+},
+"im":[
+"screen",
+"039c249075e9"
+]
 },
 {
 "b":"honor",
 "n":"Honor X5c",
+"s":"honor-x5c",
 "lo":{
 "screen":97.3
-}
+},
+"im":[
+"screen",
+"4a931831734e"
+]
 },
 {
 "b":"honor",
 "n":"Honor X5c Plus",
+"s":"honor-x5c-plus",
 "lo":{
 "screen":97.3
-}
+},
+"im":[
+"screen",
+"4a931831734e"
+]
 },
 {
 "b":"honor",
 "n":"Honor X5d Plus",
+"s":"honor-x5d-plus",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"screen",
+"00b19b4325a3"
+]
 },
 {
 "b":"honor",
 "n":"Honor X6a",
+"s":"honor-x6a",
 "lo":{
 "battery":63.6,
 "screen":71.1
-}
+},
+"im":[
+"cover",
+"7037fe285df0"
+]
 },
 {
 "b":"honor",
 "n":"Honor X6c",
+"s":"honor-x6c",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"screen",
+"f8cf6206bc2f"
+]
 },
 {
 "b":"honor",
 "n":"Honor X7a",
+"s":"honor-x7a",
 "lo":{
 "screen":41.2
-}
+},
+"im":[
+"cover",
+"de283bc56519"
+]
 },
 {
 "b":"honor",
 "n":"Honor X7a Plus",
+"s":"honor-x7a-plus",
 "lo":{
 "screen":41.2
-}
+},
+"im":[
+"cover",
+"9ae36036b55d"
+]
 },
 {
 "b":"honor",
 "n":"Honor X7d 4G",
+"s":"honor-x7d-4g",
 "lo":{
 "screen":74.8
-}
+},
+"im":[
+"screen",
+"d2e82eaf2ac8"
+]
 },
 {
 "b":"honor",
 "n":"Honor X7e",
+"s":"honor-x7e",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"b7e79f957546"
+]
 },
 {
 "b":"honor",
 "n":"Honor X8 5G",
+"s":"honor-x8-5g",
 "lo":{
 "battery":41.2,
 "screen":67.4
-}
+},
+"im":[
+"screen",
+"6716ff9fe093"
+]
 },
 {
 "b":"honor",
 "n":"Honor X8c",
+"s":"honor-x8c",
 "lo":{
 "screen":138.4
-}
+},
+"im":[
+"cover",
+"dc7b9430fa9c"
+]
 },
 {
 "b":"honor",
 "n":"Honor X8d",
+"s":"honor-x8d",
 "lo":{
 "screen":269.3
-}
+},
+"im":[
+"screen",
+"fd82cc13d3d2"
+]
 },
 {
 "b":"honor",
 "n":"Honor X9",
+"s":"honor-x9",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"68b6b57a1a90"
+]
 },
 {
 "b":"honor",
 "n":"Honor X9 5G",
+"s":"honor-x9-5g",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"68b6b57a1a90"
+]
 },
 {
 "b":"honor",
 "n":"Honor X9a 5G",
+"s":"honor-x9a-5g",
 "lo":{
 "screen":153.4
-}
+},
+"im":[
+"cover",
+"c67d335e9648"
+]
 },
 {
 "b":"honor",
 "n":"Honor X9c",
+"s":"honor-x9c",
 "lo":{
 "screen":198.3
-}
+},
+"im":[
+"cover",
+"7d4a52f96ef9"
+]
 },
 {
 "b":"honor",
 "n":"Honor X9c Smart",
+"s":"honor-x9c-smart",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"fceaa7ed5c18"
+]
 },
 {
 "b":"honor",
 "n":"Honor X9d 5G",
+"s":"honor-x9d-5g",
 "lo":{
 "screen":213.2
-}
+},
+"im":[
+"cover",
+"40bcf4ce4c54"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei G350, Y300, Y511, Y520",
+"s":"g350-y300-y511-y520",
 "lo":{
 "battery":22.5
 }
@@ -17458,6 +17760,7 @@
 {
 "b":"huawei",
 "n":"Huawei G521, G615, G620, Y550",
+"s":"g521-g615-g620-y550",
 "lo":{
 "battery":26.2
 }
@@ -17465,6 +17768,7 @@
 {
 "b":"huawei",
 "n":"Huawei G7Plus, G8, G8X",
+"s":"g7plus-g8-g8x",
 "lo":{
 "battery":24.4
 }
@@ -17472,6 +17776,7 @@
 {
 "b":"huawei",
 "n":"Huawei GR3",
+"s":"gr3",
 "lo":{
 "battery":30.0
 }
@@ -17479,27 +17784,43 @@
 {
 "b":"huawei",
 "n":"Huawei Magic 4 Lite 4G",
+"s":"magic-4-lite-4g",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"68b6b57a1a90"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Magic 4 Lite 5G",
+"s":"magic-4-lite-5g",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"68b6b57a1a90"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Magic 5 Lite",
+"s":"magic-5-lite",
 "lo":{
 "screen":183.3
-}
+},
+"im":[
+"screen",
+"efa6a4b49c37"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Mate 10",
+"s":"mate-10",
 "lo":{
 "battery":39.3
 }
@@ -17507,22 +17828,33 @@
 {
 "b":"huawei",
 "n":"Huawei Mate 10 Lite",
+"s":"mate-10-lite",
 "lo":{
 "battery":33.7,
 "screen":67.4
-}
+},
+"im":[
+"screen",
+"8137469fd2ac"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Mate 20",
+"s":"mate-20",
 "lo":{
 "battery":39.3,
 "screen":97.3
-}
+},
+"im":[
+"screen",
+"60c46cc67db0"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Mate 20 Pro",
+"s":"mate-20-pro",
 "lo":{
 "battery":41.2
 }
@@ -17530,6 +17862,7 @@
 {
 "b":"huawei",
 "n":"Huawei Mate 30",
+"s":"mate-30",
 "lo":{
 "battery":41.2
 }
@@ -17537,13 +17870,19 @@
 {
 "b":"huawei",
 "n":"Huawei Mate 50 Pro",
+"s":"mate-50-pro",
 "lo":{
 "screen":303.0
-}
+},
+"im":[
+"screen",
+"d9cca3fe9144"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Mate 8",
+"s":"mate-8",
 "lo":{
 "battery":33.7
 }
@@ -17551,6 +17890,7 @@
 {
 "b":"huawei",
 "n":"Huawei Mate 9 Lite",
+"s":"mate-9-lite",
 "lo":{
 "battery":33.7
 }
@@ -17558,86 +17898,142 @@
 {
 "b":"huawei",
 "n":"Huawei MatePad",
+"s":"matepad-10-4",
 "lo":{
 "screen":183.3
-}
+},
+"im":[
+"screen",
+"091a30a5a99d"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MatePad 11.5 2023 LTE",
+"s":"matepad-11-5-2023-lte",
 "lo":{
 "screen":168.3
-}
+},
+"im":[
+"screen",
+"0fb360e31502"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MatePad 11.5 2023 Wi-Fi",
+"s":"matepad-11-5-2023-wi-fi",
 "lo":{
 "screen":168.3
-}
+},
+"im":[
+"screen",
+"0fb360e31502"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MatePad 2025",
+"s":"matepad-11-5-2025",
 "lo":{
 "screen":202.0
-}
+},
+"im":[
+"screen",
+"2af2228395cf"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MatePad S 2024",
+"s":"matepad-11-5-s-2024",
 "lo":{
 "screen":168.3
-}
+},
+"im":[
+"screen",
+"afe342fcb0ab"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MatePad 11 Wi-Fi",
+"s":"matepad-11-wi-fi-10-9",
 "lo":{
 "screen":160.9
-}
+},
+"im":[
+"screen",
+"76e3152f3457"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MatePad LTE (2022)",
+"s":"matepad-lte-10-4-2022",
 "lo":{
 "screen":175.8
-}
+},
+"im":[
+"screen",
+"26ba01e55a5f"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MatePad SE 11 Wi-Fi/LTE",
+"s":"matepad-se-11-wi-fi-lte-11",
 "lo":{
 "screen":168.3
-}
+},
+"im":[
+"screen",
+"b056adbcb726"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MatePad SE LTE",
+"s":"matepad-se-lte-10-4",
 "lo":{
 "battery":44.9,
 "screen":175.8
-}
+},
+"im":[
+"screen",
+"c6203a06d9b9"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MatePad T10 2021 LTE",
+"s":"matepad-t10-2021-lte-9-7",
 "lo":{
 "battery":44.9,
 "screen":142.2
-}
+},
+"im":[
+"screen",
+"cbd0d4c7b1f0"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MatePad T10s",
+"s":"matepad-t10s",
 "lo":{
 "battery":44.9,
 "screen":157.1
-}
+},
+"im":[
+"screen",
+"2f1ebd95197b"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MatePad T10s",
+"s":"matepad-t10s-10-1",
 "lo":{
 "battery":44.9
 }
@@ -17645,162 +18041,268 @@
 {
 "b":"huawei",
 "n":"Huawei MatePad T8",
+"s":"matepad-t8-8",
 "lo":{
 "battery":44.9,
 "screen":97.3
-}
+},
+"im":[
+"screen",
+"a168da86c247"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MatePad Wi-Fi (2022)",
+"s":"matepad-wi-fi-10-4-2022",
 "lo":{
 "screen":175.8
-}
+},
+"im":[
+"screen",
+"26ba01e55a5f"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MediaPad M3 Lite",
+"s":"mediapad-m3-lite-8",
 "lo":{
 "battery":41.2,
 "screen":93.5
-}
+},
+"im":[
+"screen",
+"6875bc50e528"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MediaPad M5 Lite",
+"s":"mediapad-m5-lite-10",
 "lo":{
 "screen":153.4
-}
+},
+"im":[
+"screen",
+"1798459d4efe"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MediaPad T3",
+"s":"mediapad-t3-10",
 "lo":{
 "battery":41.2,
 "screen":127.2
-}
+},
+"im":[
+"screen",
+"7969d5b51a74"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MediaPad T3 3G",
+"s":"mediapad-t3-3g-7",
 "lo":{
 "screen":52.4
-}
+},
+"im":[
+"screen",
+"c8eefe238684"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MediaPad T3",
+"s":"mediapad-t3-8",
 "lo":{
 "battery":41.2,
 "screen":104.8
-}
+},
+"im":[
+"screen",
+"99a7c0f735fe"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei MediaPad T5",
+"s":"mediapad-t5-10",
 "lo":{
 "battery":44.9,
 "screen":134.7
-}
+},
+"im":[
+"screen",
+"275e8c4e3a28"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova",
+"s":"nova",
 "lo":{
 "screen":44.9
-}
+},
+"im":[
+"screen",
+"f7ccbf9a43ad"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova 10",
+"s":"nova-10",
 "lo":{
 "battery":73.0,
 "screen":164.6
-}
+},
+"im":[
+"screen",
+"b5b2c558f0c9"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova 10 Pro",
+"s":"nova-10-pro",
 "lo":{
 "battery":82.3,
 "screen":250.6
-}
+},
+"im":[
+"screen",
+"470830be5b5f"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova 10 SE",
+"s":"nova-10-se",
 "lo":{
 "screen":217.0
-}
+},
+"im":[
+"screen",
+"d2e710eebe35"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova 11",
+"s":"nova-11",
 "lo":{
 "screen":179.6
-}
+},
+"im":[
+"screen",
+"7a45bf8acce1"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova 11 Pro",
+"s":"nova-11-pro",
 "lo":{
 "battery":82.3,
 "screen":250.6
-}
+},
+"im":[
+"screen",
+"470830be5b5f"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova 11 SE",
+"s":"nova-11-se",
 "lo":{
 "screen":205.7
-}
+},
+"im":[
+"screen",
+"05c670b76812"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova 12 SE",
+"s":"nova-12-se",
 "lo":{
 "screen":205.7
-}
+},
+"im":[
+"screen",
+"05c670b76812"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova 12s",
+"s":"nova-12s",
 "lo":{
 "screen":179.6
-}
+},
+"im":[
+"screen",
+"7a45bf8acce1"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova 13",
+"s":"nova-13",
 "lo":{
 "screen":183.3
-}
+},
+"im":[
+"cover",
+"284064d2c385"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova 13i",
+"s":"nova-13i",
 "lo":{
 "battery":63.6,
 "screen":89.8
-}
+},
+"im":[
+"screen",
+"a4de8a45a67f"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei nova 14",
+"s":"nova-14",
 "lo":{
 "screen":205.7
-}
+},
+"im":[
+"screen",
+"c884c54d5026"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei nova 14i",
+"s":"nova-14i",
 "lo":{
 "screen":119.7
-}
+},
+"im":[
+"screen",
+"a1c456ddf701"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova 2",
+"s":"nova-2",
 "lo":{
 "battery":37.4
 }
@@ -17808,28 +18310,44 @@
 {
 "b":"huawei",
 "n":"Huawei Nova 2i",
+"s":"nova-2i",
 "lo":{
 "battery":33.7,
 "screen":67.4
-}
+},
+"im":[
+"screen",
+"8137469fd2ac"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova 3",
+"s":"nova-3",
 "lo":{
 "battery":37.8
-}
+},
+"im":[
+"cover",
+"9e672cd1186d"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova 3e",
+"s":"nova-3e",
 "lo":{
 "screen":56.1
-}
+},
+"im":[
+"screen",
+"3fadf96b46cd"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova 3i",
+"s":"nova-3i",
 "lo":{
 "battery":33.7
 }
@@ -17837,6 +18355,7 @@
 {
 "b":"huawei",
 "n":"Huawei Nova 4",
+"s":"nova-4",
 "lo":{
 "battery":37.8
 }
@@ -17844,6 +18363,7 @@
 {
 "b":"huawei",
 "n":"Huawei Nova 6 5G",
+"s":"nova-6-5g",
 "lo":{
 "battery":52.4
 }
@@ -17851,6 +18371,7 @@
 {
 "b":"huawei",
 "n":"Huawei Nova 6 SE",
+"s":"nova-6-se",
 "lo":{
 "battery":52.4
 }
@@ -17858,6 +18379,7 @@
 {
 "b":"huawei",
 "n":"Huawei Nova 7i",
+"s":"nova-7i",
 "lo":{
 "battery":52.4
 }
@@ -17865,95 +18387,156 @@
 {
 "b":"huawei",
 "n":"Huawei Nova 8",
+"s":"nova-8",
 "lo":{
 "screen":93.5
-}
+},
+"im":[
+"screen",
+"0c415341e171"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova 9",
+"s":"nova-9",
 "lo":{
 "battery":78.6,
 "screen":175.8
-}
+},
+"im":[
+"screen",
+"8f69a86b1ff2"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova 9 SE",
+"s":"nova-9-se",
 "lo":{
 "battery":73.0,
 "screen":93.5
-}
+},
+"im":[
+"cover",
+"407c985febe8"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova Y63",
+"s":"nova-y63",
 "lo":{
 "screen":56.1
-}
+},
+"im":[
+"screen",
+"732148921083"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova Y72",
+"s":"nova-y72",
 "lo":{
 "battery":39.3,
 "screen":89.8
-}
+},
+"im":[
+"cover",
+"4a2ee9160f82"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova Y72S",
+"s":"nova-y72s",
 "lo":{
 "screen":56.1
-}
+},
+"im":[
+"screen",
+"732148921083"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova Y73",
+"s":"nova-y73",
 "lo":{
 "screen":74.8
-}
+},
+"im":[
+"screen",
+"79ec8d3687d8"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Nova Y91",
+"s":"nova-y91",
 "lo":{
 "battery":48.7,
 "screen":130.9
-}
+},
+"im":[
+"cover",
+"379c0b9fc420"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei P Smart",
+"s":"p-smart",
 "lo":{
 "screen":71.1
-}
+},
+"im":[
+"cover",
+"d5effb761d5a"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei P Smart S",
+"s":"p-smart-s",
 "lo":{
 "screen":183.3
-}
+},
+"im":[
+"screen",
+"1898162e2b05"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei P20",
+"s":"p20",
 "lo":{
 "battery":34.1,
 "screen":112.2
-}
+},
+"im":[
+"cover",
+"87a89d9b5856"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei P20 Lite",
+"s":"p20-lite",
 "lo":{
 "screen":56.1
-}
+},
+"im":[
+"cover",
+"1b7b1525b663"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei P20 Lite (2019)",
+"s":"p20-lite-2019",
 "lo":{
 "battery":37.4
 }
@@ -17961,58 +18544,94 @@
 {
 "b":"huawei",
 "n":"Huawei P20 Pro",
+"s":"p20-pro",
 "lo":{
 "battery":39.3,
 "screen":239.4
-}
+},
+"im":[
+"screen",
+"84cf07a0f781"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei P30",
+"s":"p30",
 "lo":{
 "battery":41.2,
 "screen":168.3
-}
+},
+"im":[
+"cover",
+"13cafd5a9dcc"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei P30 Pro",
+"s":"p30-pro",
 "lo":{
 "battery":43.1,
 "screen":250.6
-}
+},
+"im":[
+"cover",
+"d4fb8671bed6"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei P40",
+"s":"p40",
 "lo":{
 "screen":280.5
-}
+},
+"im":[
+"screen",
+"cdebb6d0890c"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei P50",
+"s":"p50",
 "lo":{
 "screen":25.5
-}
+},
+"im":[
+"screen",
+"f19f449e3898"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei P60",
+"s":"p60",
 "lo":{
 "screen":291.8
-}
+},
+"im":[
+"cover",
+"c85d9f36ced8"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei P60 Pro",
+"s":"p60-pro",
 "lo":{
 "screen":291.8
-}
+},
+"im":[
+"cover",
+"c85d9f36ced8"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei P8 Lite",
+"s":"p8-lite",
 "lo":{
 "battery":30.0
 }
@@ -18020,6 +18639,7 @@
 {
 "b":"huawei",
 "n":"Huawei Y3 2017",
+"s":"y3-2017",
 "lo":{
 "battery":30.0
 }
@@ -18027,6 +18647,7 @@
 {
 "b":"huawei",
 "n":"Huawei Y5 (2017)",
+"s":"y5-2017",
 "lo":{
 "battery":34.5
 }
@@ -18034,14 +18655,20 @@
 {
 "b":"huawei",
 "n":"Huawei Y5 (2018)",
+"s":"y5-2018",
 "lo":{
 "battery":34.5,
 "screen":41.2
-}
+},
+"im":[
+"cover",
+"c1963211fc44"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Y5 II",
+"s":"y5-ii",
 "lo":{
 "battery":20.6
 }
@@ -18049,28 +18676,44 @@
 {
 "b":"huawei",
 "n":"Huawei Y5 Lite",
+"s":"y5-lite",
 "lo":{
 "screen":41.2
-}
+},
+"im":[
+"cover",
+"c1963211fc44"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Y5 Prime (2018)",
+"s":"y5-prime-2018",
 "lo":{
 "screen":41.2
-}
+},
+"im":[
+"cover",
+"c1963211fc44"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Y5p",
+"s":"y5p",
 "lo":{
 "battery":34.5,
 "screen":71.1
-}
+},
+"im":[
+"cover",
+"6377d7afd6f9"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Y6",
+"s":"y6",
 "lo":{
 "battery":20.6
 }
@@ -18078,13 +18721,19 @@
 {
 "b":"huawei",
 "n":"Huawei Y6 (2018)",
+"s":"y6-2018",
 "lo":{
 "screen":44.9
-}
+},
+"im":[
+"screen",
+"1946da9ceffe"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Y6 II",
+"s":"y6-ii",
 "lo":{
 "battery":24.4
 }
@@ -18092,28 +18741,44 @@
 {
 "b":"huawei",
 "n":"Huawei Y6 Prime (2018)",
+"s":"y6-prime-2018",
 "lo":{
 "screen":44.9
-}
+},
+"im":[
+"screen",
+"1946da9ceffe"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Y6 Pro",
+"s":"y6-pro",
 "lo":{
 "battery":41.2,
 "screen":33.7
-}
+},
+"im":[
+"screen",
+"4fc0f9583cc9"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Y6S",
+"s":"y6s",
 "lo":{
 "screen":52.4
-}
+},
+"im":[
+"screen",
+"96ffb8d356a4"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Y7 (2017)",
+"s":"y7-2017",
 "lo":{
 "battery":35.2
 }
@@ -18121,29 +18786,45 @@
 {
 "b":"huawei",
 "n":"Huawei Y7A",
+"s":"y7a",
 "lo":{
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"110da8199ed9"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Y8P",
+"s":"y8p",
 "lo":{
 "battery":37.4,
 "screen":183.3
-}
+},
+"im":[
+"screen",
+"1898162e2b05"
+]
 },
 {
 "b":"huawei",
 "n":"Huawei Y9 (2018)",
+"s":"y9-2018",
 "lo":{
 "battery":35.2,
 "screen":41.2
-}
+},
+"im":[
+"screen",
+"6b86d2275851"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Hot 10 Lite",
+"s":"infinix-hot-10-lite",
 "lo":{
 "battery":40.8
 }
@@ -18151,6 +18832,7 @@
 {
 "b":"realme",
 "n":"Infinix Hot 10S",
+"s":"infinix-hot-10s",
 "lo":{
 "battery":40.8
 }
@@ -18158,176 +18840,292 @@
 {
 "b":"realme",
 "n":"Infinix Hot 11",
+"s":"infinix-hot-11",
 "lo":{
 "screen":41.2
-}
+},
+"im":[
+"screen",
+"bc288f593aa0"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Hot 11S",
+"s":"infinix-hot-11s",
 "lo":{
 "battery":59.9,
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"f039fcdc8fb9"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Hot 12",
+"s":"infinix-hot-12",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"460d01bcab3f"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Hot 12 Play",
+"s":"infinix-hot-12-play",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"3624212194d3"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Hot 12 Pro",
+"s":"infinix-hot-12-pro",
 "lo":{
 "battery":59.9,
 "screen":82.3
-}
+},
+"im":[
+"cover",
+"e331fd87d401"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Hot 12i",
+"s":"infinix-hot-12i",
 "lo":{
 "battery":40.8,
 "screen":71.1
-}
+},
+"im":[
+"cover",
+"ac0205352a64"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Hot 20 4G",
+"s":"infinix-hot-20-4g",
 "lo":{
 "screen":56.1
-}
+},
+"im":[
+"screen",
+"a919293c7189"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Hot 20S",
+"s":"infinix-hot-20s",
 "lo":{
 "screen":48.7
-}
+},
+"im":[
+"screen",
+"cb5604067e98"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Hot 30 Play",
+"s":"infinix-hot-30-play",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"cover",
+"adcaff7fb6c9"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Hot 50 4G",
+"s":"infinix-hot-50-4g",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"cover",
+"2cc525b54437"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Hot 50 Pro",
+"s":"infinix-hot-50-pro",
 "lo":{
 "battery":41.9,
 "screen":183.3
-}
+},
+"im":[
+"screen",
+"f70f811bb0cc"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Hot 50i",
+"s":"infinix-hot-50i",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"screen",
+"f787db4df1e3"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Hot 60i",
+"s":"infinix-hot-60i",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"screen",
+"c5a23fbeeeae"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Note 10 Pro",
+"s":"infinix-note-10-pro",
 "lo":{
 "battery":41.9,
 "screen":93.5
-}
+},
+"im":[
+"screen",
+"fe0f41e90aab"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Note 11",
+"s":"infinix-note-11",
 "lo":{
 "battery":52.4,
 "screen":168.3
-}
+},
+"im":[
+"cover",
+"7cf4e1937d72"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Note 11 Pro",
+"s":"infinix-note-11-pro",
 "lo":{
 "battery":41.9,
 "screen":93.5
-}
+},
+"im":[
+"screen",
+"fe0f41e90aab"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Note 12",
+"s":"infinix-note-12",
 "lo":{
 "battery":52.4,
 "screen":168.3
-}
+},
+"im":[
+"screen",
+"73158ca3b9c6"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Note 30 4G",
+"s":"infinix-note-30-4g",
 "lo":{
 "screen":97.3
-}
+},
+"im":[
+"cover",
+"bf56c4459182"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Note 30 Pro",
+"s":"infinix-note-30-pro",
 "lo":{
 "screen":190.8
-}
+},
+"im":[
+"cover",
+"5f94a609bbf7"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Note 30 VIP",
+"s":"infinix-note-30-vip",
 "lo":{
 "screen":190.8
-}
+},
+"im":[
+"cover",
+"0fb00a9143b7"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Note 40 Pro 4G",
+"s":"infinix-note-40-pro-4g",
 "lo":{
 "screen":205.7
-}
+},
+"im":[
+"screen",
+"58c8f8ca9033"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Note 40 Pro+ 5G",
+"s":"infinix-note-40-pro-plus-5g",
 "lo":{
 "screen":205.7
-}
+},
+"im":[
+"screen",
+"58c8f8ca9033"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Smart 6",
+"s":"infinix-smart-6",
 "lo":{
 "battery":40.8,
 "screen":67.4
-}
+},
+"im":[
+"screen",
+"c7d8b33e6752"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Smart 6 HD",
+"s":"infinix-smart-6-hd",
 "lo":{
 "battery":40.8
 }
@@ -18335,266 +19133,447 @@
 {
 "b":"realme",
 "n":"Infinix Smart 6 Plus",
+"s":"infinix-smart-6-plus",
 "lo":{
 "battery":40.8,
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"f5f33aa31178"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Smart 7 Plus",
+"s":"infinix-smart-7-plus",
 "lo":{
 "battery":43.4,
 "screen":78.6
-}
+},
+"im":[
+"screen",
+"516a4243b047"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Smart 8 Plus",
+"s":"infinix-smart-8-plus",
 "lo":{
 "battery":43.4,
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"a36310293835"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Smart 8 Pro",
+"s":"infinix-smart-8-pro",
 "lo":{
 "battery":41.9,
 "screen":67.4
-}
+},
+"im":[
+"screen",
+"3e8931777813"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Smart 9",
+"s":"infinix-smart-9",
 "lo":{
 "screen":87.9
-}
+},
+"im":[
+"screen",
+"d904a334b60a"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Zero 20",
+"s":"infinix-zero-20",
 "lo":{
 "screen":157.1
-}
+},
+"im":[
+"screen",
+"13076cf08c2b"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Zero 30 4G",
+"s":"infinix-zero-30-4g",
 "lo":{
 "screen":213.2
-}
+},
+"im":[
+"screen",
+"72a6f5420f79"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Zero 30 5G",
+"s":"infinix-zero-30-5g",
 "lo":{
 "screen":213.2
-}
+},
+"im":[
+"screen",
+"72a6f5420f79"
+]
 },
 {
 "b":"realme",
 "n":"Infinix Zero X Pro",
+"s":"infinix-zero-x-pro",
 "lo":{
 "screen":194.5
-}
+},
+"im":[
+"screen",
+"a1d276151ea3"
+]
 },
 {
 "b":"realme",
 "n":"itel A60s",
+"s":"itel-a60s",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"460d01bcab3f"
+]
 },
 {
 "b":"realme",
 "n":"OnePlus 3",
+"s":"oneplus-3",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"0fa320097224"
+]
 },
 {
 "b":"realme",
 "n":"OnePlus 5",
+"s":"oneplus-5",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"screen",
+"5f12282d7072"
+]
 },
 {
 "b":"realme",
 "n":"OnePlus Nord 2 5G",
+"s":"oneplus-nord-2-5g",
 "lo":{
 "screen":213.2
-}
+},
+"im":[
+"screen",
+"b83acce5194c"
+]
 },
 {
 "b":"realme",
 "n":"OnePlus Nord N20 SE",
+"s":"oneplus-nord-n20-se",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"02ccd923c283"
+]
 },
 {
 "b":"realme",
 "n":"OPPO A15",
+"s":"oppo-a15",
 "lo":{
 "screen":74.8
-}
+},
+"im":[
+"screen",
+"00af3284ae7b"
+]
 },
 {
 "b":"realme",
 "n":"OPPO A15s",
+"s":"oppo-a15s",
 "lo":{
 "screen":74.8
-}
+},
+"im":[
+"screen",
+"00af3284ae7b"
+]
 },
 {
 "b":"realme",
 "n":"OPPO A1K",
+"s":"oppo-a1k",
 "lo":{
 "battery":30.0,
 "screen":41.2
-}
+},
+"im":[
+"screen",
+"00793485e0cd"
+]
 },
 {
 "b":"realme",
 "n":"OPPO A31",
+"s":"oppo-a31",
 "lo":{
 "screen":67.4
-}
+},
+"im":[
+"screen",
+"3229cb940914"
+]
 },
 {
 "b":"realme",
 "n":"OPPO A5 (2020)",
+"s":"oppo-a5-2020",
 "lo":{
 "screen":67.4
-}
+},
+"im":[
+"screen",
+"3229cb940914"
+]
 },
 {
 "b":"realme",
 "n":"OPPO A53",
+"s":"oppo-a53",
 "lo":{
 "screen":35.6
-}
+},
+"im":[
+"screen",
+"0c73bf92cdd6"
+]
 },
 {
 "b":"realme",
 "n":"OPPO A57",
+"s":"oppo-a57",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"02ccd923c283"
+]
 },
 {
 "b":"realme",
 "n":"OPPO A57s",
+"s":"oppo-a57s",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"02ccd923c283"
+]
 },
 {
 "b":"realme",
 "n":"OPPO A58 4G",
+"s":"oppo-a58-4g",
 "lo":{
 "screen":44.9
-}
+},
+"im":[
+"screen",
+"a3c544d76486"
+]
 },
 {
 "b":"realme",
 "n":"OPPO A9 (2020)",
+"s":"oppo-a9-2020",
 "lo":{
 "screen":67.4
-}
+},
+"im":[
+"screen",
+"3229cb940914"
+]
 },
 {
 "b":"realme",
 "n":"OPPO Reno 12 F 4G",
+"s":"oppo-reno-12-f-4g",
 "lo":{
 "screen":168.3
-}
+},
+"im":[
+"screen",
+"1666cb92a654"
+]
 },
 {
 "b":"realme",
 "n":"Realme 10",
+"s":"realme-10",
 "lo":{
 "screen":108.5
-}
+},
+"im":[
+"cover",
+"76c8197d279e"
+]
 },
 {
 "b":"realme",
 "n":"Realme 10 Pro 5G",
+"s":"realme-10-pro-5g",
 "lo":{
 "screen":89.8
-}
+},
+"im":[
+"screen",
+"f76f8f2333df"
+]
 },
 {
 "b":"realme",
 "n":"Realme 11 4G",
+"s":"realme-11-4g",
 "lo":{
 "screen":217.0
-}
+},
+"im":[
+"screen",
+"004a8cf1fefe"
+]
 },
 {
 "b":"realme",
 "n":"Realme 11 Pro 5G",
+"s":"realme-11-pro-5g",
 "lo":{
 "screen":220.7
-}
+},
+"im":[
+"cover",
+"53fc31176b47"
+]
 },
 {
 "b":"realme",
 "n":"Realme 11 Pro+ 5G",
+"s":"realme-11-pro-plus-5g",
 "lo":{
 "screen":220.7
-}
+},
+"im":[
+"screen",
+"4d75a53ddac6"
+]
 },
 {
 "b":"realme",
 "n":"Realme 12 4G",
+"s":"realme-12-4g",
 "lo":{
 "screen":168.3
-}
+},
+"im":[
+"screen",
+"0f84959d94da"
+]
 },
 {
 "b":"realme",
 "n":"Realme 12 5G",
+"s":"realme-12-5g",
 "lo":{
 "battery":52.4,
 "screen":52.4
-}
+},
+"im":[
+"screen",
+"cfb59cbe9a2b"
+]
 },
 {
 "b":"realme",
 "n":"Realme 12 Pro 5G",
+"s":"realme-12-pro-5g",
 "lo":{
 "screen":175.8
-}
+},
+"im":[
+"screen",
+"4459dad93939"
+]
 },
 {
 "b":"realme",
 "n":"Realme 13 5G",
+"s":"realme-13-5g",
 "lo":{
 "battery":52.4,
 "screen":93.5
-}
+},
+"im":[
+"screen",
+"6333a49cfb58"
+]
 },
 {
 "b":"realme",
 "n":"Realme 14 Pro 5G",
+"s":"realme-14-pro-5g",
 "lo":{
 "screen":220.7
-}
+},
+"im":[
+"screen",
+"9e39c4968ec1"
+]
 },
 {
 "b":"realme",
 "n":"Realme 5",
+"s":"realme-5",
 "lo":{
 "battery":39.3,
 "screen":67.4
-}
+},
+"im":[
+"screen",
+"3229cb940914"
+]
 },
 {
 "b":"realme",
 "n":"Realme 5i",
+"s":"realme-5i",
 "lo":{
 "battery":39.3
 }
@@ -18602,30 +19581,46 @@
 {
 "b":"realme",
 "n":"Realme 6",
+"s":"realme-6",
 "lo":{
 "battery":41.2,
 "screen":78.6
-}
+},
+"im":[
+"screen",
+"23db637f6ccd"
+]
 },
 {
 "b":"realme",
 "n":"Realme 6 Pro",
+"s":"realme-6-pro",
 "lo":{
 "battery":41.2,
 "screen":89.8
-}
+},
+"im":[
+"cover",
+"30f5cf4e89aa"
+]
 },
 {
 "b":"realme",
 "n":"Realme 6i",
+"s":"realme-6i",
 "lo":{
 "battery":41.2,
 "screen":67.4
-}
+},
+"im":[
+"cover",
+"9037d2f34ac4"
+]
 },
 {
 "b":"realme",
 "n":"Realme 6S",
+"s":"realme-6s",
 "lo":{
 "battery":41.2
 }
@@ -18633,224 +19628,375 @@
 {
 "b":"realme",
 "n":"Realme 9",
+"s":"realme-9",
 "lo":{
 "screen":104.8
-}
+},
+"im":[
+"screen",
+"aa97dd05f527"
+]
 },
 {
 "b":"realme",
 "n":"Realme 9 5G",
+"s":"realme-9-5g",
 "lo":{
 "screen":89.8
-}
+},
+"im":[
+"screen",
+"e8d1c3c646ed"
+]
 },
 {
 "b":"realme",
 "n":"Realme 9 Pro",
+"s":"realme-9-pro",
 "lo":{
 "screen":48.7
-}
+},
+"im":[
+"screen",
+"19895bc0fab1"
+]
 },
 {
 "b":"realme",
 "n":"Realme 9 Pro+",
+"s":"realme-9-pro-plus",
 "lo":{
 "battery":48.7,
 "screen":332.9
-}
+},
+"im":[
+"cover",
+"dcbe1b2e583a"
+]
 },
 {
 "b":"realme",
 "n":"Realme 9i",
+"s":"realme-9i",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"c6ab5c5ef2be"
+]
 },
 {
 "b":"realme",
 "n":"Realme C15",
+"s":"realme-c15",
 "lo":{
 "battery":39.3,
 "screen":44.9
-}
+},
+"im":[
+"screen",
+"fd482f56c8a2"
+]
 },
 {
 "b":"realme",
 "n":"Realme C2",
+"s":"realme-c2",
 "lo":{
 "battery":30.0,
 "screen":41.2
-}
+},
+"im":[
+"screen",
+"00793485e0cd"
+]
 },
 {
 "b":"realme",
 "n":"Realme C20",
+"s":"realme-c20",
 "lo":{
 "screen":49.4
-}
+},
+"im":[
+"screen",
+"a18906ed985b"
+]
 },
 {
 "b":"realme",
 "n":"Realme C25Y",
+"s":"realme-c25y",
 "lo":{
 "battery":40.1,
 "screen":78.6
-}
+},
+"im":[
+"cover",
+"f4c31436bf94"
+]
 },
 {
 "b":"realme",
 "n":"Realme C51",
+"s":"realme-c51",
 "lo":{
 "screen":41.2
-}
+},
+"im":[
+"cover",
+"14b98141323a"
+]
 },
 {
 "b":"realme",
 "n":"Realme C61",
+"s":"realme-c61",
 "lo":{
 "screen":89.8
-}
+},
+"im":[
+"screen",
+"785871e41f58"
+]
 },
 {
 "b":"realme",
 "n":"Realme C63",
+"s":"realme-c63",
 "lo":{
 "screen":93.5
-}
+},
+"im":[
+"screen",
+"57962d417855"
+]
 },
 {
 "b":"realme",
 "n":"Realme C65 4G",
+"s":"realme-c65-4g",
 "lo":{
 "battery":52.4,
 "screen":52.4
-}
+},
+"im":[
+"screen",
+"4316c495475c"
+]
 },
 {
 "b":"realme",
 "n":"Realme C67 4G",
+"s":"realme-c67-4g",
 "lo":{
 "battery":52.4,
 "screen":101.0
-}
+},
+"im":[
+"screen",
+"cb49a707ba15"
+]
 },
 {
 "b":"realme",
 "n":"Realme C71",
+"s":"realme-c71",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"dc17d225330c"
+]
 },
 {
 "b":"realme",
 "n":"Realme C75 4G",
+"s":"realme-c75-4g",
 "lo":{
 "screen":93.5
-}
+},
+"im":[
+"screen",
+"ba04b4929b78"
+]
 },
 {
 "b":"realme",
 "n":"Realme GT 5G",
+"s":"realme-gt-5g",
 "lo":{
 "screen":213.2
-}
+},
+"im":[
+"screen",
+"aea1a8407203"
+]
 },
 {
 "b":"realme",
 "n":"Realme GT Master Edition",
+"s":"realme-gt-master-edition",
 "lo":{
 "screen":213.2
-}
+},
+"im":[
+"screen",
+"aea1a8407203"
+]
 },
 {
 "b":"realme",
 "n":"Realme GT Neo",
+"s":"realme-gt-neo",
 "lo":{
 "screen":213.2
-}
+},
+"im":[
+"screen",
+"aea1a8407203"
+]
 },
 {
 "b":"realme",
 "n":"Realme Narzo 30 5G",
+"s":"realme-narzo-30-5g",
 "lo":{
 "screen":97.3
-}
+},
+"im":[
+"screen",
+"31aeab677346"
+]
 },
 {
 "b":"realme",
 "n":"Realme Narzo 30A",
+"s":"realme-narzo-30a",
 "lo":{
 "battery":41.9,
 "screen":44.9
-}
+},
+"im":[
+"cover",
+"17ed55669374"
+]
 },
 {
 "b":"realme",
 "n":"Realme Narzo 50A",
+"s":"realme-narzo-50a",
 "lo":{
 "battery":41.9,
 "screen":63.6
-}
+},
+"im":[
+"cover",
+"084afc652e85"
+]
 },
 {
 "b":"realme",
 "n":"Realme Narzo 50i",
+"s":"realme-narzo-50i",
 "lo":{
 "screen":49.4
-}
+},
+"im":[
+"screen",
+"a18906ed985b"
+]
 },
 {
 "b":"realme",
 "n":"Realme Note 50",
+"s":"realme-note-50",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"cover",
+"c02cc7815cfd"
+]
 },
 {
 "b":"realme",
 "n":"Realme Note 60",
+"s":"realme-note-60",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"0b33c0878c0a"
+]
 },
 {
 "b":"realme",
 "n":"Realme Note 60x",
+"s":"realme-note-60x",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"0b33c0878c0a"
+]
 },
 {
 "b":"realme",
 "n":"Realme P3 Lite 4G",
+"s":"realme-p3-lite-4g",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"dc17d225330c"
+]
 },
 {
 "b":"realme",
 "n":"Realme Pad Mini Wi-Fi/LTE",
+"s":"realme-pad-mini-wi-fi-lte-8-7",
 "lo":{
 "screen":101.0
-}
+},
+"im":[
+"screen",
+"7f09cf5a6aef"
+]
 },
 {
 "b":"realme",
 "n":"Realme Q5",
+"s":"realme-q5",
 "lo":{
 "screen":112.2
-}
+},
+"im":[
+"screen",
+"dca6b98e8700"
+]
 },
 {
 "b":"realme",
 "n":"Realme XT/X2",
+"s":"realme-xt-x2",
 "lo":{
 "screen":123.5
-}
+},
+"im":[
+"screen",
+"de9ce002b0ac"
+]
 },
 {
 "b":"realme",
 "n":"TCL 20 SE",
+"s":"tcl-20-se",
 "lo":{
 "screen":41.2
 }
@@ -18858,62 +20004,103 @@
 {
 "b":"realme",
 "n":"TCL 20B",
+"s":"tcl-20b",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"cover",
+"817f30ba8b7c"
+]
 },
 {
 "b":"realme",
 "n":"TCL 30 SE",
+"s":"tcl-30-se",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"ea7c4bd98532"
+]
 },
 {
 "b":"realme",
 "n":"TCL 30E",
+"s":"tcl-30e",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"ea7c4bd98532"
+]
 },
 {
 "b":"realme",
 "n":"TCL 40 SE",
+"s":"tcl-40-se",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"8b3117c63a45"
+]
 },
 {
 "b":"realme",
 "n":"TCL 408",
+"s":"tcl-408",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"95492c63aacb"
+]
 },
 {
 "b":"realme",
 "n":"TCL 50 Pro NXTPAPER 5G",
+"s":"tcl-50-pro-nxtpaper-5g",
 "lo":{
 "screen":112.2
-}
+},
+"im":[
+"screen",
+"976bc9f630b8"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Camon 12",
+"s":"tecno-camon-12",
 "lo":{
 "screen":44.9
-}
+},
+"im":[
+"screen",
+"9e1610d812eb"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Camon 15 Air",
+"s":"tecno-camon-15-air",
 "lo":{
 "screen":44.9
-}
+},
+"im":[
+"screen",
+"14c4703c8359"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Camon 17P",
+"s":"tecno-camon-17p",
 "lo":{
 "battery":40.8
 }
@@ -18921,6 +20108,7 @@
 {
 "b":"realme",
 "n":"Tecno Camon 18",
+"s":"tecno-camon-18",
 "lo":{
 "battery":40.8
 }
@@ -18928,13 +20116,19 @@
 {
 "b":"realme",
 "n":"Tecno Camon 18 Premier",
+"s":"tecno-camon-18-premier",
 "lo":{
 "screen":93.5
-}
+},
+"im":[
+"screen",
+"cbb1b18486c3"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Camon 18P",
+"s":"tecno-camon-18p",
 "lo":{
 "battery":41.6
 }
@@ -18942,60 +20136,96 @@
 {
 "b":"realme",
 "n":"Tecno Camon 19",
+"s":"tecno-camon-19",
 "lo":{
 "battery":33.7,
 "screen":59.9
-}
+},
+"im":[
+"cover",
+"59fdcdde6dee"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Camon 19 Neo",
+"s":"tecno-camon-19-neo",
 "lo":{
 "battery":40.8,
 "screen":86.1
-}
+},
+"im":[
+"cover",
+"d8b0fb083ed7"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Camon 19 Pro",
+"s":"tecno-camon-19-pro",
 "lo":{
 "screen":93.5
-}
+},
+"im":[
+"cover",
+"93351f6cee44"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Camon 20",
+"s":"tecno-camon-20",
 "lo":{
 "battery":56.1,
 "screen":183.3
-}
+},
+"im":[
+"cover",
+"5dbbd7024c33"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Camon 20 Premier 5G",
+"s":"tecno-camon-20-premier-5g",
 "lo":{
 "screen":183.3
-}
+},
+"im":[
+"screen",
+"7e71f6faafa2"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Camon 20 Pro 4G",
+"s":"tecno-camon-20-pro-4g",
 "lo":{
 "battery":56.1,
 "screen":183.3
-}
+},
+"im":[
+"cover",
+"5dbbd7024c33"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Camon 20 Pro 5G",
+"s":"tecno-camon-20-pro-5g",
 "lo":{
 "battery":56.1,
 "screen":183.3
-}
+},
+"im":[
+"screen",
+"7e71f6faafa2"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Camon 20 Pro+",
+"s":"tecno-camon-20-pro-plus",
 "lo":{
 "battery":56.1
 }
@@ -19003,20 +20233,31 @@
 {
 "b":"realme",
 "n":"Tecno Camon 30 4G",
+"s":"tecno-camon-30-4g",
 "lo":{
 "screen":205.7
-}
+},
+"im":[
+"screen",
+"2d6bfa819a8e"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Camon 30 5G",
+"s":"tecno-camon-30-5g",
 "lo":{
 "screen":205.7
-}
+},
+"im":[
+"screen",
+"2d6bfa819a8e"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Camon 30S",
+"s":"tecno-camon-30s",
 "lo":{
 "battery":56.1
 }
@@ -19024,613 +20265,1039 @@
 {
 "b":"realme",
 "n":"Tecno Camon 40 Pro 4G",
+"s":"tecno-camon-40-pro-4g",
 "lo":{
 "screen":205.7
-}
+},
+"im":[
+"screen",
+"58c8f8ca9033"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Phantom X2",
+"s":"tecno-phantom-x2",
 "lo":{
 "screen":153.4
-}
+},
+"im":[
+"screen",
+"3f1038d6b0ba"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Phantom X2 Pro",
+"s":"tecno-phantom-x2-pro",
 "lo":{
 "screen":153.4
-}
+},
+"im":[
+"screen",
+"3f1038d6b0ba"
+]
 },
 {
 "b":"realme",
 "n":"Tecno POP 5 LTE",
+"s":"tecno-pop-5-lte",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"74ffb23a7323"
+]
 },
 {
 "b":"realme",
 "n":"Tecno POP 6 Pro",
+"s":"tecno-pop-6-pro",
 "lo":{
 "screen":67.4
-}
+},
+"im":[
+"cover",
+"b078f85d0657"
+]
 },
 {
 "b":"realme",
 "n":"Tecno POP 7",
+"s":"tecno-pop-7",
 "lo":{
 "battery":41.6,
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"d02c27657689"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Pouvoir 4",
+"s":"tecno-pouvoir-4",
 "lo":{
 "battery":45.3,
 "screen":41.2
-}
+},
+"im":[
+"screen",
+"866e538943d2"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Pova 3",
+"s":"tecno-pova-3",
 "lo":{
 "battery":46.8,
 "screen":63.6
-}
+},
+"im":[
+"screen",
+"2002659d7f00"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Pova 4",
+"s":"tecno-pova-4",
 "lo":{
 "battery":45.3,
 "screen":44.9
-}
+},
+"im":[
+"cover",
+"94ae21eeebbb"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Pova 4 Pro",
+"s":"tecno-pova-4-pro",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"f6a095f75f67"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Pova 5 Pro 5G",
+"s":"tecno-pova-5-pro-5g",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"cover",
+"dc121aaa94e9"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Pova 6 4G",
+"s":"tecno-pova-6-4g",
 "lo":{
 "screen":205.7
-}
+},
+"im":[
+"screen",
+"2d6bfa819a8e"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Pova 6 Neo",
+"s":"tecno-pova-6-neo",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"5411facd365e"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Pova 6 Pro 5G",
+"s":"tecno-pova-6-pro-5g",
 "lo":{
 "screen":205.7
-}
+},
+"im":[
+"screen",
+"2d6bfa819a8e"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Pova 7",
+"s":"tecno-pova-7",
 "lo":{
 "screen":93.5
-}
+},
+"im":[
+"screen",
+"3d2f058c7c29"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Pova 7 Neo",
+"s":"tecno-pova-7-neo",
 "lo":{
 "screen":93.5
-}
+},
+"im":[
+"screen",
+"3d2f058c7c29"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Pova Neo 2",
+"s":"tecno-pova-neo-2",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"cover",
+"92124a76ed2a"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Pova Neo 3",
+"s":"tecno-pova-neo-3",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"cover",
+"d41804833dde"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Spark 20 Pro",
+"s":"tecno-spark-20-pro",
 "lo":{
 "battery":41.6,
 "screen":86.1
-}
+},
+"im":[
+"cover",
+"8a6ca0589100"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Spark 20 Pro+",
+"s":"tecno-spark-20-pro-plus",
 "lo":{
 "screen":217.0
-}
+},
+"im":[
+"screen",
+"9d77078f7850"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Spark 30 4G",
+"s":"tecno-spark-30-4g",
 "lo":{
 "screen":25.5
-}
+},
+"im":[
+"screen",
+"bf92736eef27"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Spark 30 Pro",
+"s":"tecno-spark-30-pro",
 "lo":{
 "screen":183.3
-}
+},
+"im":[
+"screen",
+"f70f811bb0cc"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Spark 30C 4G",
+"s":"tecno-spark-30c-4g",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"screen",
+"8ae4ec633009"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Spark 4",
+"s":"tecno-spark-4",
 "lo":{
 "screen":67.4
-}
+},
+"im":[
+"screen",
+"0720966b7f36"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Spark 40",
+"s":"tecno-spark-40",
 "lo":{
 "screen":89.8
-}
+},
+"im":[
+"screen",
+"71b0330e5292"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Spark 40C",
+"s":"tecno-spark-40c",
 "lo":{
 "screen":89.8
-}
+},
+"im":[
+"screen",
+"71b0330e5292"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Spark 5 Air",
+"s":"tecno-spark-5-air",
 "lo":{
 "screen":41.2
-}
+},
+"im":[
+"screen",
+"866e538943d2"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Spark 6 GO",
+"s":"tecno-spark-6-go",
 "lo":{
 "screen":67.4
-}
+},
+"im":[
+"screen",
+"94d8344c84cd"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Spark 8C",
+"s":"tecno-spark-8c",
 "lo":{
 "screen":59.9
-}
+},
+"im":[
+"cover",
+"259b1ed08833"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Spark 8P",
+"s":"tecno-spark-8p",
 "lo":{
 "screen":41.2
-}
+},
+"im":[
+"screen",
+"2b3a61b43b38"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Spark 8T",
+"s":"tecno-spark-8t",
 "lo":{
 "screen":41.2
-}
+},
+"im":[
+"screen",
+"2b3a61b43b38"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Spark 9 Pro",
+"s":"tecno-spark-9-pro",
 "lo":{
 "battery":40.8,
 "screen":82.3
-}
+},
+"im":[
+"cover",
+"fb8c23b7d785"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Spark Go 1",
+"s":"tecno-spark-go-1",
 "lo":{
 "screen":74.8
-}
+},
+"im":[
+"screen",
+"76663e295cb3"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Spark Go 2",
+"s":"tecno-spark-go-2",
 "lo":{
 "screen":89.8
-}
+},
+"im":[
+"screen",
+"71b0330e5292"
+]
 },
 {
 "b":"realme",
 "n":"Tecno Spark Go 2020",
+"s":"tecno-spark-go-2020",
 "lo":{
 "screen":67.4
-}
+},
+"im":[
+"screen",
+"94d8344c84cd"
+]
 },
 {
 "b":"realme",
 "n":"Vivo T2 4G",
+"s":"vivo-t2-4g",
 "lo":{
 "screen":202.0
-}
+},
+"im":[
+"screen",
+"4fb190936178"
+]
 },
 {
 "b":"realme",
 "n":"Vivo V17",
+"s":"vivo-v17",
 "lo":{
 "screen":130.9
-}
+},
+"im":[
+"screen",
+"9b2b933364d7"
+]
 },
 {
 "b":"realme",
 "n":"Vivo V20",
+"s":"vivo-v20",
 "lo":{
 "screen":123.5
-}
+},
+"im":[
+"screen",
+"2cf2b23f7c21"
+]
 },
 {
 "b":"realme",
 "n":"Vivo V20 SE",
+"s":"vivo-v20-se",
 "lo":{
 "screen":119.7
-}
+},
+"im":[
+"screen",
+"bb7c7f401b12"
+]
 },
 {
 "b":"realme",
 "n":"Vivo V21",
+"s":"vivo-v21",
 "lo":{
 "screen":145.9
-}
+},
+"im":[
+"screen",
+"07197880d637"
+]
 },
 {
 "b":"realme",
 "n":"Vivo V21E",
+"s":"vivo-v21e",
 "lo":{
 "screen":123.5
-}
+},
+"im":[
+"screen",
+"2cf2b23f7c21"
+]
 },
 {
 "b":"realme",
 "n":"Vivo V23E",
+"s":"vivo-v23e",
 "lo":{
 "screen":123.5
-}
+},
+"im":[
+"screen",
+"2cf2b23f7c21"
+]
 },
 {
 "b":"realme",
 "n":"Vivo V25",
+"s":"vivo-v25",
 "lo":{
 "screen":145.9
-}
+},
+"im":[
+"screen",
+"07197880d637"
+]
 },
 {
 "b":"realme",
 "n":"Vivo V25e",
+"s":"vivo-v25e",
 "lo":{
 "screen":145.9
-}
+},
+"im":[
+"screen",
+"07197880d637"
+]
 },
 {
 "b":"realme",
 "n":"Vivo V27 5G",
+"s":"vivo-v27-5g",
 "lo":{
 "screen":157.1
-}
+},
+"im":[
+"screen",
+"7e40d79ac6b9"
+]
 },
 {
 "b":"realme",
 "n":"Vivo V27e",
+"s":"vivo-v27e",
 "lo":{
 "screen":202.0
-}
+},
+"im":[
+"screen",
+"4fb190936178"
+]
 },
 {
 "b":"realme",
 "n":"Vivo V29",
+"s":"vivo-v29",
 "lo":{
 "screen":157.1
-}
+},
+"im":[
+"screen",
+"1bcaa922a3d3"
+]
 },
 {
 "b":"realme",
 "n":"Vivo V29e",
+"s":"vivo-v29e",
 "lo":{
 "screen":175.8
-}
+},
+"im":[
+"screen",
+"b79da976c894"
+]
 },
 {
 "b":"realme",
 "n":"Vivo V30 Lite 4G",
+"s":"vivo-v30-lite-4g",
 "lo":{
 "screen":104.8
-}
+},
+"im":[
+"screen",
+"3042dc49be00"
+]
 },
 {
 "b":"realme",
 "n":"Vivo V40 Lite 4G",
+"s":"vivo-v40-lite-4g",
 "lo":{
 "screen":104.8
-}
+},
+"im":[
+"screen",
+"3042dc49be00"
+]
 },
 {
 "b":"realme",
 "n":"Vivo V40 Lite 5G",
+"s":"vivo-v40-lite-5g",
 "lo":{
 "screen":104.8
-}
+},
+"im":[
+"screen",
+"3042dc49be00"
+]
 },
 {
 "b":"realme",
 "n":"Vivo V9",
+"s":"vivo-v9",
 "lo":{
 "screen":44.9
-}
+},
+"im":[
+"screen",
+"46cebb9205fc"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y02",
+"s":"vivo-y02",
 "lo":{
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"1fcf8bb3cf81"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y03",
+"s":"vivo-y03",
 "lo":{
 "screen":56.1
-}
+},
+"im":[
+"screen",
+"628c28c84df3"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y04",
+"s":"vivo-y04",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"d43de9b7bfe4"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y04s",
+"s":"vivo-y04s",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"d43de9b7bfe4"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y11 (1906)",
+"s":"vivo-y11-1906",
 "lo":{
 "battery":37.4,
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"0d47a2035a5a"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y12 (1904)",
+"s":"vivo-y12-1904",
 "lo":{
 "battery":37.4,
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"0d47a2035a5a"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y16",
+"s":"vivo-y16",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"screen",
+"bc8fb0aaa4ca"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y17 (1902)",
+"s":"vivo-y17-1902",
 "lo":{
 "battery":37.4,
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"0d47a2035a5a"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y17s",
+"s":"vivo-y17s",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"d9a3123cd96d"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y18",
+"s":"vivo-y18",
 "lo":{
 "screen":56.1
-}
+},
+"im":[
+"screen",
+"628c28c84df3"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y19 (1915)",
+"s":"vivo-y19-1915",
 "lo":{
 "screen":44.9
-}
+},
+"im":[
+"screen",
+"5503890829c2"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y1S",
+"s":"vivo-y1s",
 "lo":{
 "battery":39.3,
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"6fe1b87724bb"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y20",
+"s":"vivo-y20",
 "lo":{
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"795a7a08d58a"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y21 2021",
+"s":"vivo-y21-2021",
 "lo":{
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"766017106bd2"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y22",
+"s":"vivo-y22",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"9ffe7cd54c8a"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y27 4G",
+"s":"vivo-y27-4g",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"65a44a9f070b"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y27s",
+"s":"vivo-y27s",
 "lo":{
 "screen":97.3
-}
+},
+"im":[
+"screen",
+"2e3177edd0fc"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y29 4G",
+"s":"vivo-y29-4g",
 "lo":{
 "screen":93.5
-}
+},
+"im":[
+"screen",
+"9dbf165bac2c"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y30",
+"s":"vivo-y30",
 "lo":{
 "screen":41.2
-}
+},
+"im":[
+"screen",
+"45125749f49f"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y31 2021",
+"s":"vivo-y31-2021",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"cover",
+"9b4cdacebd36"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y33S",
+"s":"vivo-y33s",
 "lo":{
 "screen":41.2
-}
+},
+"im":[
+"screen",
+"7bb827b40dbf"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y35",
+"s":"vivo-y35",
 "lo":{
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"a341ad71d1ce"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y36 4G",
+"s":"vivo-y36-4g",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"096d3fcc22b5"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y36 5G",
+"s":"vivo-y36-5g",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"096d3fcc22b5"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y53S",
+"s":"vivo-y53s",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"0ae42fe23d07"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y81 (1803)",
+"s":"vivo-y81-1803",
 "lo":{
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"a57a413715ca"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y91",
+"s":"vivo-y91",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"screen",
+"6fe1b87724bb"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y91C",
+"s":"vivo-y91c",
 "lo":{
 "battery":39.3,
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"6fe1b87724bb"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y93",
+"s":"vivo-y93",
 "lo":{
 "battery":39.3,
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"6fe1b87724bb"
+]
 },
 {
 "b":"realme",
 "n":"Vivo Y93 Lite",
+"s":"vivo-y93-lite",
 "lo":{
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"6fe1b87724bb"
+]
 },
 {
 "b":"realme",
 "n":"ZTE Blade A3 2019",
+"s":"zte-blade-a3-2019",
 "lo":{
 "screen":35.6
-}
+},
+"im":[
+"screen",
+"ff35313c153d"
+]
 },
 {
 "b":"realme",
 "n":"ZTE Blade A3 2020",
+"s":"zte-blade-a3-2020",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"f85a3db0b321"
+]
 },
 {
 "b":"realme",
 "n":"ZTE Blade A5 2020",
+"s":"zte-blade-a5-2020",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"44b773cbb08a"
+]
 },
 {
 "b":"realme",
 "n":"ZTE Blade A510",
+"s":"zte-blade-a510",
 "lo":{
 "battery":26.2
 }
@@ -19638,6 +21305,7 @@
 {
 "b":"realme",
 "n":"ZTE Blade A520",
+"s":"zte-blade-a520",
 "lo":{
 "battery":28.1
 }
@@ -19645,20 +21313,31 @@
 {
 "b":"realme",
 "n":"ZTE Blade A7 2020",
+"s":"zte-blade-a7-2020",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"44b773cbb08a"
+]
 },
 {
 "b":"realme",
 "n":"ZTE Blade A71",
+"s":"zte-blade-a71",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"cover",
+"4c596ca5205f"
+]
 },
 {
 "b":"realme",
 "n":"ZTE Blade A910",
+"s":"zte-blade-a910",
 "lo":{
 "battery":26.2
 }
@@ -19666,6 +21345,7 @@
 {
 "b":"realme",
 "n":"ZTE Blade L5",
+"s":"zte-blade-l5",
 "lo":{
 "battery":24.0
 }
@@ -19673,6 +21353,7 @@
 {
 "b":"realme",
 "n":"ZTE Blade L5 Plus",
+"s":"zte-blade-l5-plus",
 "lo":{
 "battery":24.0
 }
@@ -19680,6 +21361,7 @@
 {
 "b":"realme",
 "n":"ZTE Blade L7",
+"s":"zte-blade-l7",
 "lo":{
 "battery":30.0
 }
@@ -19687,34 +21369,55 @@
 {
 "b":"realme",
 "n":"ZTE Blade L8",
+"s":"zte-blade-l8",
 "lo":{
 "screen":35.6
-}
+},
+"im":[
+"screen",
+"ff35313c153d"
+]
 },
 {
 "b":"realme",
 "n":"ZTE Blade V10 Vita",
+"s":"zte-blade-v10-vita",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"screen",
+"7685f4e1734c"
+]
 },
 {
 "b":"realme",
 "n":"ZTE Blade V2020 Smart",
+"s":"zte-blade-v2020-smart",
 "lo":{
 "screen":89.8
-}
+},
+"im":[
+"screen",
+"5b3ca5770d62"
+]
 },
 {
 "b":"realme",
 "n":"ZTE Blade V30 Vita",
+"s":"zte-blade-v30-vita",
 "lo":{
 "screen":48.7
-}
+},
+"im":[
+"screen",
+"e3f219edc174"
+]
 },
 {
 "b":"realme",
 "n":"ZTE Blade V7",
+"s":"zte-blade-v7",
 "lo":{
 "battery":26.2
 }
@@ -19722,6 +21425,7 @@
 {
 "b":"realme",
 "n":"ZTE Blade V7 Lite",
+"s":"zte-blade-v7-lite",
 "lo":{
 "battery":31.8
 }
@@ -19729,6 +21433,7 @@
 {
 "b":"realme",
 "n":"ZTE Blade V8",
+"s":"zte-blade-v8",
 "lo":{
 "battery":26.2
 }
@@ -19736,6 +21441,7 @@
 {
 "b":"realme",
 "n":"ZTE Blade Z10",
+"s":"zte-blade-z10",
 "lo":{
 "battery":26.2
 }
@@ -19743,6 +21449,7 @@
 {
 "b":"remont-aifonov-v-gomele",
 "n":"iPhone 15 Plus",
+"s":"iphone-15-plus",
 "lo":{
 "battery":74.8
 }
@@ -19750,6 +21457,7 @@
 {
 "b":"remont-aifonov-v-gomele",
 "n":"iPhone 16e",
+"s":"iphone-16e",
 "lo":{
 "battery":56.1
 }
@@ -19757,35 +21465,56 @@
 {
 "b":"remont-aifonov-v-gomele",
 "n":"iPhone 17",
+"s":"iphone-17",
 "lo":{
 "screen":374.0
-}
+},
+"im":[
+"cover",
+"e86edda44399"
+]
 },
 {
 "b":"remont-aifonov-v-gomele",
 "n":"iPhone 17 Pro",
+"s":"iphone-17-pro",
 "lo":{
 "screen":486.2
-}
+},
+"im":[
+"cover",
+"db998fa5993d"
+]
 },
 {
 "b":"remont-aifonov-v-gomele",
 "n":"iPhone 17 Pro Max",
+"s":"iphone-17-pro-max",
 "lo":{
 "screen":430.1
-}
+},
+"im":[
+"cover",
+"db998fa5993d"
+]
 },
 {
 "b":"remont-aifonov-v-gomele",
 "n":"iPhone 5",
+"s":"iphone-5",
 "lo":{
 "battery":33.7,
 "screen":48.7
-}
+},
+"im":[
+"screen",
+"a46c59d9196f"
+]
 },
 {
 "b":"remont-aifonov-v-gomele",
 "n":"iPhone 6 Plus",
+"s":"iphone-6-plus",
 "lo":{
 "battery":41.2
 }
@@ -19793,6 +21522,7 @@
 {
 "b":"remont-aifonov-v-gomele",
 "n":"iPhone 6S Plus",
+"s":"iphone-6s-plus",
 "lo":{
 "battery":41.2
 }
@@ -19800,14 +21530,20 @@
 {
 "b":"remont-aifonov-v-gomele",
 "n":"iPhone SE",
+"s":"iphone-se",
 "lo":{
 "battery":37.4,
 "screen":44.9
-}
+},
+"im":[
+"screen",
+"9f10f669bd27"
+]
 },
 {
 "b":"remont-aifonov-v-gomele",
 "n":"iPhone SE 2023",
+"s":"iphone-se-2023",
 "lo":{
 "battery":52.4
 }
@@ -19815,90 +21551,146 @@
 {
 "b":"roso",
 "n":"Poco C50",
+"s":"poco-c50",
 "lo":{
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"4d737339b738"
+]
 },
 {
 "b":"roso",
 "n":"Poco C51",
+"s":"poco-c51",
 "lo":{
 "battery":41.2,
 "screen":69.2
-}
+},
+"im":[
+"cover",
+"2750b6fb56d3"
+]
 },
 {
 "b":"roso",
 "n":"Poco C55",
+"s":"poco-c55",
 "lo":{
 "screen":74.8
-}
+},
+"im":[
+"screen",
+"6b72a52993d6"
+]
 },
 {
 "b":"roso",
 "n":"Poco C61",
+"s":"poco-c61",
 "lo":{
 "battery":44.9,
 "screen":74.8
-}
+},
+"im":[
+"cover",
+"bfe031c389bd"
+]
 },
 {
 "b":"roso",
 "n":"Poco C71",
+"s":"poco-c71",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"screen",
+"fcf8430475bf"
+]
 },
 {
 "b":"roso",
 "n":"Poco C85",
+"s":"poco-c85",
 "lo":{
 "battery":71.1,
 "screen":93.5
-}
+},
+"im":[
+"screen",
+"4a03404227c6"
+]
 },
 {
 "b":"roso",
 "n":"Poco F2 Pro",
+"s":"poco-f2-pro",
 "lo":{
 "battery":39.3
-}
+},
+"im":[
+"cover",
+"1df42e8b03ec"
+]
 },
 {
 "b":"roso",
 "n":"Poco F3",
+"s":"poco-f3",
 "lo":{
 "battery":37.4,
 "screen":179.6
-}
+},
+"im":[
+"cover",
+"75c56ad85186"
+]
 },
 {
 "b":"roso",
 "n":"Poco F4",
+"s":"poco-f4",
 "lo":{
 "battery":48.7,
 "screen":175.8
-}
+},
+"im":[
+"screen",
+"9a1da25c958f"
+]
 },
 {
 "b":"roso",
 "n":"Poco F4 GT",
+"s":"poco-f4-gt",
 "lo":{
 "battery":59.9,
 "screen":194.5
-}
+},
+"im":[
+"screen",
+"efbbdd4f56b3"
+]
 },
 {
 "b":"roso",
 "n":"Poco F5",
+"s":"poco-f5",
 "lo":{
 "battery":41.2,
 "screen":179.6
-}
+},
+"im":[
+"cover",
+"40abfad22485"
+]
 },
 {
 "b":"roso",
 "n":"Poco F5 Pro",
+"s":"poco-f5-pro",
 "lo":{
 "battery":41.2
 }
@@ -19906,28 +21698,44 @@
 {
 "b":"roso",
 "n":"Poco F6",
+"s":"poco-f6",
 "lo":{
 "screen":179.6
-}
+},
+"im":[
+"screen",
+"e801d730b8b3"
+]
 },
 {
 "b":"roso",
 "n":"Poco F6 Pro",
+"s":"poco-f6-pro",
 "lo":{
 "battery":52.4,
 "screen":291.8
-}
+},
+"im":[
+"screen",
+"1248a9c9a131"
+]
 },
 {
 "b":"roso",
 "n":"Poco F7",
+"s":"poco-f7",
 "lo":{
 "screen":243.1
-}
+},
+"im":[
+"screen",
+"0669ae246896"
+]
 },
 {
 "b":"roso",
 "n":"Poco M2 Pro",
+"s":"poco-m2-pro",
 "lo":{
 "battery":48.7
 }
@@ -19935,86 +21743,142 @@
 {
 "b":"roso",
 "n":"Poco M3 Pro",
+"s":"poco-m3-pro",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"e3845afd766d"
+]
 },
 {
 "b":"roso",
 "n":"Poco M3 Pro 5G",
+"s":"poco-m3-pro-5g",
 "lo":{
 "screen":67.4
-}
+},
+"im":[
+"screen",
+"95ddd03a236f"
+]
 },
 {
 "b":"roso",
 "n":"Poco M4 5G",
+"s":"poco-m4-5g",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"cover",
+"90bdb44d4693"
+]
 },
 {
 "b":"roso",
 "n":"Poco M4 Pro 5G",
+"s":"poco-m4-pro-5g",
 "lo":{
 "battery":43.1,
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"273ff22dcc04"
+]
 },
 {
 "b":"roso",
 "n":"Poco M5",
+"s":"poco-m5",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"cover",
+"687536dd81da"
+]
 },
 {
 "b":"roso",
 "n":"Poco M6 4G",
+"s":"poco-m6-4g",
 "lo":{
 "battery":52.4,
 "screen":78.6
-}
+},
+"im":[
+"screen",
+"4d25ccc98de7"
+]
 },
 {
 "b":"roso",
 "n":"Poco M6 Pro 4G",
+"s":"poco-m6-pro-4g",
 "lo":{
 "screen":194.5
-}
+},
+"im":[
+"screen",
+"e22bc9ea5991"
+]
 },
 {
 "b":"roso",
 "n":"Poco M7",
+"s":"poco-m7",
 "lo":{
 "battery":74.8,
 "screen":101.0
-}
+},
+"im":[
+"screen",
+"50df070a7b7a"
+]
 },
 {
 "b":"roso",
 "n":"Poco M7 Pro 5G",
+"s":"poco-m7-pro-5g",
 "lo":{
 "screen":168.3
-}
+},
+"im":[
+"screen",
+"372474a9db05"
+]
 },
 {
 "b":"roso",
 "n":"Poco M8 5G",
+"s":"poco-m8-5g",
 "lo":{
 "screen":187.0
-}
+},
+"im":[
+"screen",
+"f019c0688c36"
+]
 },
 {
 "b":"roso",
 "n":"Poco Pad",
+"s":"poco-pad-12-1",
 "lo":{
 "screen":164.6
-}
+},
+"im":[
+"screen",
+"1e989b7eac1b"
+]
 },
 {
 "b":"roso",
 "n":"Poco X3",
+"s":"poco-x3",
 "lo":{
 "battery":43.1
 }
@@ -20022,6 +21886,7 @@
 {
 "b":"roso",
 "n":"Poco X3 GT",
+"s":"poco-x3-gt",
 "lo":{
 "battery":44.9
 }
@@ -20029,51 +21894,82 @@
 {
 "b":"roso",
 "n":"Poco X4 GT",
+"s":"poco-x4-gt",
 "lo":{
 "battery":44.9,
 "screen":89.8
-}
+},
+"im":[
+"screen",
+"a3156a03953d"
+]
 },
 {
 "b":"roso",
 "n":"Poco X6 5G",
+"s":"poco-x6-5g",
 "lo":{
 "battery":44.9,
 "screen":179.6
-}
+},
+"im":[
+"screen",
+"bea6abadb1aa"
+]
 },
 {
 "b":"roso",
 "n":"Poco X6 Pro 5G",
+"s":"poco-x6-pro-5g",
 "lo":{
 "screen":194.5
-}
+},
+"im":[
+"screen",
+"25d7bede55f3"
+]
 },
 {
 "b":"roso",
 "n":"Poco X7",
+"s":"poco-x7",
 "lo":{
 "screen":183.3
-}
+},
+"im":[
+"screen",
+"4e5bf0d10f7e"
+]
 },
 {
 "b":"roso",
 "n":"Poco X7 Pro",
+"s":"poco-x7-pro",
 "lo":{
 "screen":205.7
-}
+},
+"im":[
+"cover",
+"82981cd5736e"
+]
 },
 {
 "b":"roso",
 "n":"Pocophone F1",
+"s":"pocophone-f1",
 "lo":{
 "battery":41.2,
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"2033b08bab75"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A01 Core",
+"s":"galaxy-a01-core",
 "lo":{
 "battery":33.7
 }
@@ -20081,74 +21977,120 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy A02",
+"s":"galaxy-a02",
 "lo":{
 "screen":59.9
-}
+},
+"im":[
+"cover",
+"218dbed69504"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A03 Core",
+"s":"galaxy-a03-core",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"cover",
+"fa91eea567c9"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A04",
+"s":"galaxy-a04",
 "lo":{
 "battery":63.6,
 "screen":78.6
-}
+},
+"im":[
+"cover",
+"8e0075a35f36"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A04e",
+"s":"galaxy-a04e",
 "lo":{
 "battery":63.6,
 "screen":41.2
-}
+},
+"im":[
+"screen",
+"02b4a5bc3d40"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A04s",
+"s":"galaxy-a04s",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"cover",
+"6e54c802c832"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A05",
+"s":"galaxy-a05",
 "lo":{
 "battery":63.6,
 "screen":78.6
-}
+},
+"im":[
+"screen",
+"ddd291941f01"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A05s",
+"s":"galaxy-a05s",
 "lo":{
 "battery":33.7,
 "screen":78.6
-}
+},
+"im":[
+"cover",
+"97f7afc98c41"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A06",
+"s":"galaxy-a06",
 "lo":{
 "battery":67.4,
 "screen":108.5
-}
+},
+"im":[
+"screen",
+"9b583d0126c1"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A07",
+"s":"galaxy-a07",
 "lo":{
 "screen":93.5
-}
+},
+"im":[
+"cover",
+"25ace9f63bae"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A10S",
+"s":"galaxy-a10s",
 "lo":{
 "battery":34.1
 }
@@ -20156,57 +22098,93 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy A12",
+"s":"galaxy-a12",
 "lo":{
 "screen":67.4
-}
+},
+"im":[
+"cover",
+"6b27e76a2e70"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A12 Nacho",
+"s":"galaxy-a12-nacho",
 "lo":{
 "screen":71.1
-}
+},
+"im":[
+"cover",
+"6b27e76a2e70"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A13",
+"s":"galaxy-a13",
 "lo":{
 "screen":89.8
-}
+},
+"im":[
+"cover",
+"1b49416ff9a6"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A14 5G",
+"s":"galaxy-a14-5g",
 "lo":{
 "battery":63.6,
 "screen":89.8
-}
+},
+"im":[
+"cover",
+"56a3d3bd32dc"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A15 5G",
+"s":"galaxy-a15-5g",
 "lo":{
 "battery":44.9,
 "screen":243.1
-}
+},
+"im":[
+"screen",
+"7d2c68f2ed48"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A16 5G",
+"s":"galaxy-a16-5g",
 "lo":{
 "battery":41.2
-}
+},
+"im":[
+"cover",
+"2dfd77ac5c99"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A17 4G",
+"s":"galaxy-a17-4g",
 "lo":{
 "screen":261.8
-}
+},
+"im":[
+"screen",
+"3e9ae12f1b08"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A21",
+"s":"galaxy-a21",
 "lo":{
 "battery":34.1
 }
@@ -20214,13 +22192,19 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy A21S",
+"s":"galaxy-a21s",
 "lo":{
 "screen":71.1
-}
+},
+"im":[
+"cover",
+"8b061047c401"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A22 5G",
+"s":"galaxy-a22-5g",
 "lo":{
 "battery":39.3
 }
@@ -20228,42 +22212,68 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy A22S 5G",
+"s":"galaxy-a22s-5g",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"403562ca83de"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A24 4G",
+"s":"galaxy-a24-4g",
 "lo":{
 "screen":254.4
-}
+},
+"im":[
+"cover",
+"9cb20adc7321"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A25 5G",
+"s":"galaxy-a25-5g",
 "lo":{
 "screen":164.6
-}
+},
+"im":[
+"screen",
+"7c82f2a3ebe6"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A26 5G",
+"s":"galaxy-a26-5g",
 "lo":{
 "screen":194.5
-}
+},
+"im":[
+"screen",
+"4570dca22e44"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A3 2016",
+"s":"galaxy-a3-2016",
 "lo":{
 "battery":22.5,
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"6b20396108fd"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A3 2017",
+"s":"galaxy-a3-2017",
 "lo":{
 "battery":26.2
 }
@@ -20271,6 +22281,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy A33",
+"s":"galaxy-a33",
 "lo":{
 "battery":41.2
 }
@@ -20278,49 +22289,80 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy A33 5G",
+"s":"galaxy-a33-5g",
 "lo":{
 "screen":332.9
-}
+},
+"im":[
+"cover",
+"2a75a9e99beb"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A34 5G",
+"s":"galaxy-a34-5g",
 "lo":{
 "screen":344.1
-}
+},
+"im":[
+"cover",
+"a24d2afabfbb"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A35 5G",
+"s":"galaxy-a35-5g",
 "lo":{
 "screen":187.0
-}
+},
+"im":[
+"screen",
+"466aa0885958"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A36 5G",
+"s":"galaxy-a36-5g",
 "lo":{
 "battery":25.5,
 "screen":187.0
-}
+},
+"im":[
+"screen",
+"ffd5b30357a4"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A37 5G",
+"s":"galaxy-a37-5g",
 "lo":{
 "screen":164.6
-}
+},
+"im":[
+"screen",
+"d14d505b9ca0"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A40",
+"s":"galaxy-a40",
 "lo":{
 "battery":33.7
-}
+},
+"im":[
+"cover",
+"115ce58d2610"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A5",
+"s":"galaxy-a5",
 "lo":{
 "battery":19.9
 }
@@ -20328,57 +22370,93 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy A5 2016",
+"s":"galaxy-a5-2016",
 "lo":{
 "screen":73.0
-}
+},
+"im":[
+"cover",
+"f8623c1aedaa"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A5 2017",
+"s":"galaxy-a5-2017",
 "lo":{
 "battery":30.0,
 "screen":78.6
-}
+},
+"im":[
+"cover",
+"17beb4faf284"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A50S",
+"s":"galaxy-a50s",
 "lo":{
 "screen":130.9
-}
+},
+"im":[
+"screen",
+"2627585aa055"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A52 5G",
+"s":"galaxy-a52-5g",
 "lo":{
 "screen":205.7
-}
+},
+"im":[
+"cover",
+"0dfcd67fc3f1"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A52S",
+"s":"galaxy-a52s",
 "lo":{
 "screen":168.3
-}
+},
+"im":[
+"cover",
+"1631405ec07c"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A54 5G",
+"s":"galaxy-a54-5g",
 "lo":{
 "screen":108.5
-}
+},
+"im":[
+"cover",
+"643bff105bb7"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A56 5G",
+"s":"galaxy-a56-5g",
 "lo":{
 "battery":25.5,
 "screen":306.7
-}
+},
+"im":[
+"cover",
+"aff88c22c2fe"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A57 5G",
+"s":"galaxy-a57-5g",
 "lo":{
 "battery":25.5
 }
@@ -20386,22 +22464,33 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy A6 2018",
+"s":"galaxy-a6-2018",
 "lo":{
 "battery":34.1,
 "screen":175.8
-}
+},
+"im":[
+"screen",
+"2a61f417fedf"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A6+ 2018",
+"s":"galaxy-a6-plus-2018",
 "lo":{
 "battery":33.7,
 "screen":145.9
-}
+},
+"im":[
+"screen",
+"d4cf6584cf7e"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A60",
+"s":"galaxy-a60",
 "lo":{
 "battery":33.7
 }
@@ -20409,6 +22498,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy A7 2014",
+"s":"galaxy-a7-2014",
 "lo":{
 "battery":31.8
 }
@@ -20416,42 +22506,68 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy A7 2016",
+"s":"galaxy-a7-2016",
 "lo":{
 "battery":33.7,
 "screen":59.9
-}
+},
+"im":[
+"screen",
+"2a817214e56a"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A7 2017",
+"s":"galaxy-a7-2017",
 "lo":{
 "battery":37.1
-}
+},
+"im":[
+"cover",
+"42732874fa33"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A8 2018",
+"s":"galaxy-a8-2018",
 "lo":{
 "battery":36.7
-}
+},
+"im":[
+"cover",
+"1183674dd7a7"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A8+",
+"s":"galaxy-a8-plus",
 "lo":{
 "battery":33.7
-}
+},
+"im":[
+"cover",
+"722601a3daf1"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy A80",
+"s":"galaxy-a80",
 "lo":{
 "battery":33.7
-}
+},
+"im":[
+"cover",
+"1b4c79862670"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy G310",
+"s":"galaxy-g310",
 "lo":{
 "battery":26.2
 }
@@ -20459,6 +22575,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy G318H",
+"s":"galaxy-g318h",
 "lo":{
 "battery":26.2
 }
@@ -20466,6 +22583,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy G350E",
+"s":"galaxy-g350e",
 "lo":{
 "battery":28.1
 }
@@ -20473,6 +22591,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy G355H",
+"s":"galaxy-g355h",
 "lo":{
 "battery":31.8
 }
@@ -20480,6 +22599,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy G360H",
+"s":"galaxy-g360h",
 "lo":{
 "battery":30.0
 }
@@ -20487,6 +22607,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy G530H",
+"s":"galaxy-g530h",
 "lo":{
 "battery":26.2
 }
@@ -20494,6 +22615,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy G531H",
+"s":"galaxy-g531h",
 "lo":{
 "battery":26.2
 }
@@ -20501,6 +22623,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy G850",
+"s":"galaxy-g850",
 "lo":{
 "battery":28.1
 }
@@ -20508,13 +22631,19 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy G981F",
+"s":"galaxy-g981f",
 "lo":{
 "screen":628.4
-}
+},
+"im":[
+"screen",
+"4c4bce62ce2a"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy i8160",
+"s":"galaxy-i8160",
 "lo":{
 "battery":22.5
 }
@@ -20522,6 +22651,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy i8260",
+"s":"galaxy-i8260",
 "lo":{
 "battery":28.1
 }
@@ -20529,6 +22659,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy i8552",
+"s":"galaxy-i8552",
 "lo":{
 "battery":31.8
 }
@@ -20536,6 +22667,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy i9060",
+"s":"galaxy-i9060",
 "lo":{
 "battery":30.0
 }
@@ -20543,6 +22675,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy i9082",
+"s":"galaxy-i9082",
 "lo":{
 "battery":30.0
 }
@@ -20550,6 +22683,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy J1 2016",
+"s":"galaxy-j1-2016",
 "lo":{
 "battery":22.5
 }
@@ -20557,6 +22691,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy J1 Mini",
+"s":"galaxy-j1-mini",
 "lo":{
 "battery":22.5
 }
@@ -20564,6 +22699,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy J2 2015",
+"s":"galaxy-j2-2015",
 "lo":{
 "battery":30.0
 }
@@ -20571,6 +22707,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy J2 2018",
+"s":"galaxy-j2-2018",
 "lo":{
 "battery":26.2
 }
@@ -20578,6 +22715,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy J2 Core",
+"s":"galaxy-j2-core",
 "lo":{
 "battery":26.2
 }
@@ -20585,6 +22723,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy J2 Prime",
+"s":"galaxy-j2-prime",
 "lo":{
 "battery":26.2
 }
@@ -20592,36 +22731,57 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy J3 2016",
+"s":"galaxy-j3-2016",
 "lo":{
 "battery":26.2
-}
+},
+"im":[
+"cover",
+"e44b000266fc"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy J3 2017",
+"s":"galaxy-j3-2017",
 "lo":{
 "battery":30.0,
 "screen":41.2
-}
+},
+"im":[
+"screen",
+"6ede6126ed67"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy J4 2018",
+"s":"galaxy-j4-2018",
 "lo":{
 "screen":108.5
-}
+},
+"im":[
+"screen",
+"79aa2043452c"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy J4+ 2018",
+"s":"galaxy-j4-plus-2018",
 "lo":{
 "battery":37.4,
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"9025cf7c1380"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy J5 2015",
+"s":"galaxy-j5-2015",
 "lo":{
 "battery":26.2
 }
@@ -20629,6 +22789,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy J5 2016",
+"s":"galaxy-j5-2016",
 "lo":{
 "battery":22.5
 }
@@ -20636,14 +22797,20 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy J5 2017",
+"s":"galaxy-j5-2017",
 "lo":{
 "battery":30.0,
 "screen":119.7
-}
+},
+"im":[
+"screen",
+"009e40492cca"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy J5 Prime",
+"s":"galaxy-j5-prime",
 "lo":{
 "battery":30.0
 }
@@ -20651,6 +22818,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy J6 2018",
+"s":"galaxy-j6-2018",
 "lo":{
 "battery":34.1
 }
@@ -20658,37 +22826,58 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy J6+ 2018",
+"s":"galaxy-j6-plus-2018",
 "lo":{
 "battery":37.4,
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"9025cf7c1380"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy J7 2016",
+"s":"galaxy-j7-2016",
 "lo":{
 "battery":35.6,
 "screen":119.7
-}
+},
+"im":[
+"screen",
+"1a79a3f760aa"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy J7 2017",
+"s":"galaxy-j7-2017",
 "lo":{
 "battery":37.1,
 "screen":119.7
-}
+},
+"im":[
+"screen",
+"504a01f2b57c"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy J7 Neo",
+"s":"galaxy-j7-neo",
 "lo":{
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"1a1a02916519"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy J8 2018",
+"s":"galaxy-j8-2018",
 "lo":{
 "battery":37.4
 }
@@ -20696,49 +22885,80 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy M01",
+"s":"galaxy-m01",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"screen",
+"308e7258ea3f"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy M02",
+"s":"galaxy-m02",
 "lo":{
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"a5b609c0e8bb"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy M10",
+"s":"galaxy-m10",
 "lo":{
 "battery":37.4,
 "screen":59.9
-}
+},
+"im":[
+"screen",
+"039c16cd6c08"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy M11",
+"s":"galaxy-m11",
 "lo":{
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"6c7e22fa18e7"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy M13",
+"s":"galaxy-m13",
 "lo":{
 "screen":89.8
-}
+},
+"im":[
+"screen",
+"f755de766d59"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy M14 5G",
+"s":"galaxy-m14-5g",
 "lo":{
 "screen":93.5
-}
+},
+"im":[
+"screen",
+"5ef6bcfce99d"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy M20S",
+"s":"galaxy-m20s",
 "lo":{
 "battery":41.2
 }
@@ -20746,14 +22966,20 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy M22",
+"s":"galaxy-m22",
 "lo":{
 "battery":39.3,
 "screen":138.4
-}
+},
+"im":[
+"screen",
+"32f9ec30f2b7"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy M23 5G",
+"s":"galaxy-m23-5g",
 "lo":{
 "battery":41.2
 }
@@ -20761,37 +22987,58 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy M30",
+"s":"galaxy-m30",
 "lo":{
 "screen":130.9
-}
+},
+"im":[
+"screen",
+"54b4935a77d0"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy M33 5G",
+"s":"galaxy-m33-5g",
 "lo":{
 "battery":41.2,
 "screen":89.8
-}
+},
+"im":[
+"screen",
+"2f6d0d651f8d"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy M51",
+"s":"galaxy-m51",
 "lo":{
 "battery":39.3,
 "screen":168.3
-}
+},
+"im":[
+"screen",
+"8740ac62dd9c"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy M52",
+"s":"galaxy-m52",
 "lo":{
 "battery":41.2,
 "screen":198.3
-}
+},
+"im":[
+"cover",
+"401364955ce7"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy M53 5G",
+"s":"galaxy-m53-5g",
 "lo":{
 "battery":41.2
 }
@@ -20799,21 +23046,32 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy M54",
+"s":"galaxy-m54",
 "lo":{
 "screen":261.8
-}
+},
+"im":[
+"screen",
+"9becf8479d8c"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy Note 10",
+"s":"galaxy-note-10",
 "lo":{
 "battery":35.6,
 "screen":187.0
-}
+},
+"im":[
+"cover",
+"1426f41bffb8"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy Note 10 Lite",
+"s":"galaxy-note-10-lite",
 "lo":{
 "battery":43.8
 }
@@ -20821,14 +23079,20 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy Note 10+",
+"s":"galaxy-note-10-plus",
 "lo":{
 "battery":37.4,
 "screen":336.6
-}
+},
+"im":[
+"cover",
+"f1c61a516223"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy Note 20",
+"s":"galaxy-note-20",
 "lo":{
 "battery":43.8
 }
@@ -20836,14 +23100,20 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy Note 20 Ultra",
+"s":"galaxy-note-20-ultra",
 "lo":{
 "battery":52.4,
 "screen":224.4
-}
+},
+"im":[
+"cover",
+"0d28428b23d3"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy Note 3",
+"s":"galaxy-note-3",
 "lo":{
 "battery":33.7
 }
@@ -20851,6 +23121,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy Note 4",
+"s":"galaxy-note-4",
 "lo":{
 "battery":31.8
 }
@@ -20858,6 +23129,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy Note 5",
+"s":"galaxy-note-5",
 "lo":{
 "battery":33.7
 }
@@ -20865,20 +23137,31 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy Note 8",
+"s":"galaxy-note-8",
 "lo":{
 "battery":41.2
-}
+},
+"im":[
+"cover",
+"e081ab06e21a"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy Note 9",
+"s":"galaxy-note-9",
 "lo":{
 "battery":39.3
-}
+},
+"im":[
+"cover",
+"ecee24f5881d"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy P3110",
+"s":"galaxy-p3110",
 "lo":{
 "battery":30.0
 }
@@ -20886,6 +23169,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy P5100",
+"s":"galaxy-p5100",
 "lo":{
 "battery":42.7
 }
@@ -20893,6 +23177,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy P5110",
+"s":"galaxy-p5110",
 "lo":{
 "battery":42.7
 }
@@ -20900,6 +23185,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy P5200",
+"s":"galaxy-p5200",
 "lo":{
 "battery":48.3
 }
@@ -20907,6 +23193,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy P5210",
+"s":"galaxy-p5210",
 "lo":{
 "battery":48.3
 }
@@ -20914,20 +23201,31 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy P610",
+"s":"galaxy-p610",
 "lo":{
 "screen":183.3
-}
+},
+"im":[
+"screen",
+"107dd246878d"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy P615",
+"s":"galaxy-p615",
 "lo":{
 "screen":183.3
-}
+},
+"im":[
+"screen",
+"107dd246878d"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy P6200",
+"s":"galaxy-p6200",
 "lo":{
 "battery":30.0
 }
@@ -20935,6 +23233,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy P6201",
+"s":"galaxy-p6201",
 "lo":{
 "battery":30.0
 }
@@ -20942,6 +23241,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy P6208",
+"s":"galaxy-p6208",
 "lo":{
 "battery":30.0
 }
@@ -20949,6 +23249,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy P6210",
+"s":"galaxy-p6210",
 "lo":{
 "battery":30.0
 }
@@ -20956,6 +23257,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy P7500",
+"s":"galaxy-p7500",
 "lo":{
 "battery":42.7
 }
@@ -20963,30 +23265,46 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy S10",
+"s":"galaxy-s10",
 "lo":{
 "battery":43.1,
 "screen":116.0
-}
+},
+"im":[
+"cover",
+"b2ac5c329f9f"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S10+",
+"s":"galaxy-s10-plus",
 "lo":{
 "battery":41.2,
 "screen":168.3
-}
+},
+"im":[
+"cover",
+"0a07e93cd177"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S10E",
+"s":"galaxy-s10e",
 "lo":{
 "battery":41.2,
 "screen":134.7
-}
+},
+"im":[
+"cover",
+"59e042d6291c"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S2",
+"s":"galaxy-s2",
 "lo":{
 "battery":24.4
 }
@@ -20994,107 +23312,173 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy S20",
+"s":"galaxy-s20",
 "lo":{
 "battery":35.6,
 "screen":168.3
-}
+},
+"im":[
+"cover",
+"5acaa0ab64eb"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S20 FE 5G",
+"s":"galaxy-s20-fe-5g",
 "lo":{
 "battery":41.2,
 "screen":190.8
-}
+},
+"im":[
+"screen",
+"14250c12e440"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S20 Ultra",
+"s":"galaxy-s20-ultra",
 "lo":{
 "battery":52.4,
 "screen":160.9
-}
+},
+"im":[
+"cover",
+"ed739fc74cd7"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S21",
+"s":"galaxy-s21",
 "lo":{
 "battery":37.4
-}
+},
+"im":[
+"cover",
+"81f558db8152"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S21 ULTRA",
+"s":"galaxy-s21-ultra",
 "lo":{
 "battery":43.8,
 "screen":415.2
-}
+},
+"im":[
+"cover",
+"e5b7b4c85462"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S21FE",
+"s":"galaxy-s21fe",
 "lo":{
 "battery":41.2
-}
+},
+"im":[
+"cover",
+"e7bd7f3b690d"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S22 Ultra",
+"s":"galaxy-s22-ultra",
 "lo":{
 "battery":37.4,
 "screen":366.6
-}
+},
+"im":[
+"cover",
+"2ecb29be07aa"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S23 FE",
+"s":"galaxy-s23-fe",
 "lo":{
 "battery":48.7,
 "screen":280.5
-}
+},
+"im":[
+"cover",
+"979c47fcddf3"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S23 Ultra",
+"s":"galaxy-s23-ultra",
 "lo":{
 "battery":37.4,
 "screen":467.5
-}
+},
+"im":[
+"cover",
+"05f8484c238b"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S24",
+"s":"galaxy-s24",
 "lo":{
 "battery":44.9,
 "screen":680.7
-}
+},
+"im":[
+"cover",
+"3ceb9f54daee"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S24 FE",
+"s":"galaxy-s24-fe",
 "lo":{
 "battery":48.7,
 "screen":284.3
-}
+},
+"im":[
+"screen",
+"65a0b7c2d5d6"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S24+",
+"s":"galaxy-s24-plus",
 "lo":{
 "battery":52.4,
 "screen":605.9
-}
+},
+"im":[
+"cover",
+"26b1f421837b"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S24 Ultra",
+"s":"galaxy-s24-ultra",
 "lo":{
 "battery":52.4
-}
+},
+"im":[
+"cover",
+"9924edb4d19b"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S25",
+"s":"galaxy-s25",
 "lo":{
 "battery":56.1
 }
@@ -21102,6 +23486,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy S25 FE",
+"s":"galaxy-s25-fe",
 "lo":{
 "battery":59.9
 }
@@ -21109,6 +23494,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy S25+",
+"s":"galaxy-s25-plus",
 "lo":{
 "battery":59.9
 }
@@ -21116,6 +23502,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy S3",
+"s":"galaxy-s3",
 "lo":{
 "battery":30.0
 }
@@ -21123,6 +23510,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy S3 mini",
+"s":"galaxy-s3-mini",
 "lo":{
 "battery":22.5
 }
@@ -21130,6 +23518,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy S4",
+"s":"galaxy-s4",
 "lo":{
 "battery":20.6
 }
@@ -21137,6 +23526,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy S4 mini",
+"s":"galaxy-s4-mini",
 "lo":{
 "battery":18.7
 }
@@ -21144,6 +23534,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy S5",
+"s":"galaxy-s5",
 "lo":{
 "battery":33.7
 }
@@ -21151,6 +23542,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy S5 Mini",
+"s":"galaxy-s5-mini",
 "lo":{
 "battery":26.2
 }
@@ -21158,6 +23550,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy S6",
+"s":"galaxy-s6",
 "lo":{
 "battery":33.7
 }
@@ -21165,6 +23558,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy S6 edge",
+"s":"galaxy-s6-edge",
 "lo":{
 "battery":33.7
 }
@@ -21172,6 +23566,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy S6 edge+",
+"s":"galaxy-s6-edge-plus",
 "lo":{
 "battery":33.7
 }
@@ -21179,13 +23574,19 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy S7",
+"s":"galaxy-s7",
 "lo":{
 "battery":37.4
-}
+},
+"im":[
+"cover",
+"5d217ea494d3"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S7 edge",
+"s":"galaxy-s7-edge",
 "lo":{
 "battery":43.1
 }
@@ -21193,68 +23594,109 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy S8",
+"s":"galaxy-s8",
 "lo":{
 "battery":41.2,
 "screen":213.2
-}
+},
+"im":[
+"cover",
+"c203016d5d29"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S8+",
+"s":"galaxy-s8-plus",
 "lo":{
 "battery":43.1,
 "screen":145.9
-}
+},
+"im":[
+"cover",
+"4b16e0d717d5"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S9",
+"s":"galaxy-s9",
 "lo":{
 "battery":41.2,
 "screen":217.0
-}
+},
+"im":[
+"cover",
+"e3df15362513"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy S9+",
+"s":"galaxy-s9-plus",
 "lo":{
 "battery":43.1,
 "screen":157.1
-}
+},
+"im":[
+"cover",
+"2b430b3684d7"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy T220",
+"s":"galaxy-t220",
 "lo":{
 "screen":97.3
-}
+},
+"im":[
+"screen",
+"ae8bb58219e9"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy T225",
+"s":"galaxy-t225",
 "lo":{
 "screen":97.3
-}
+},
+"im":[
+"screen",
+"7f74539e8b78"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy T290",
+"s":"galaxy-t290",
 "lo":{
 "battery":40.4,
 "screen":89.8
-}
+},
+"im":[
+"screen",
+"0cde2010b01b"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy T295",
+"s":"galaxy-t295",
 "lo":{
 "battery":40.4,
 "screen":86.1
-}
+},
+"im":[
+"screen",
+"8516128985d2"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy T310",
+"s":"galaxy-t310",
 "lo":{
 "battery":30.0
 }
@@ -21262,6 +23704,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy T311",
+"s":"galaxy-t311",
 "lo":{
 "battery":30.0
 }
@@ -21269,6 +23712,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy T4500C",
+"s":"galaxy-t4500c",
 "lo":{
 "battery":48.3
 }
@@ -21276,6 +23720,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy T4500E",
+"s":"galaxy-t4500e",
 "lo":{
 "battery":48.3
 }
@@ -21283,27 +23728,43 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy T500",
+"s":"galaxy-t500",
 "lo":{
 "screen":134.7
-}
+},
+"im":[
+"screen",
+"37076d0fb450"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy T505",
+"s":"galaxy-t505",
 "lo":{
 "screen":134.7
-}
+},
+"im":[
+"screen",
+"37076d0fb450"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy T515",
+"s":"galaxy-t515",
 "lo":{
 "screen":138.4
-}
+},
+"im":[
+"screen",
+"35b9d98dd524"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy T550",
+"s":"galaxy-t550",
 "lo":{
 "battery":48.7
 }
@@ -21311,6 +23772,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy T555",
+"s":"galaxy-t555",
 "lo":{
 "battery":48.7
 }
@@ -21318,6 +23780,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy T560",
+"s":"galaxy-t560",
 "lo":{
 "battery":35.6
 }
@@ -21325,6 +23788,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy T561",
+"s":"galaxy-t561",
 "lo":{
 "battery":35.6
 }
@@ -21332,6 +23796,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy T800",
+"s":"galaxy-t800",
 "lo":{
 "battery":56.1
 }
@@ -21339,6 +23804,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy T801",
+"s":"galaxy-t801",
 "lo":{
 "battery":56.1
 }
@@ -21346,6 +23812,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy T805",
+"s":"galaxy-t805",
 "lo":{
 "battery":56.1
 }
@@ -21353,6 +23820,7 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy Tab N8000",
+"s":"galaxy-tab-n8000",
 "lo":{
 "battery":42.7
 }
@@ -21360,113 +23828,189 @@
 {
 "b":"samsung",
 "n":"Samsung Galaxy Tab S6 Lite 2022 LTE/Wi-Fi",
+"s":"galaxy-tab-s6-lite-2022-lte-wi-fi-10-4",
 "lo":{
 "screen":183.3
-}
+},
+"im":[
+"screen",
+"107dd246878d"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy X110",
+"s":"galaxy-x110",
 "lo":{
 "screen":112.2
-}
+},
+"im":[
+"screen",
+"9374f9e004ff"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy X115",
+"s":"galaxy-x115",
 "lo":{
 "screen":112.2
-}
+},
+"im":[
+"screen",
+"9374f9e004ff"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy X205",
+"s":"galaxy-x205",
 "lo":{
 "screen":157.1
-}
+},
+"im":[
+"screen",
+"9abea7120110"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy X210",
+"s":"galaxy-x210",
 "lo":{
 "screen":153.4
-}
+},
+"im":[
+"screen",
+"2354ab621d40"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy X215",
+"s":"galaxy-x215",
 "lo":{
 "screen":153.4
-}
+},
+"im":[
+"screen",
+"2354ab621d40"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy X216",
+"s":"galaxy-x216",
 "lo":{
 "screen":153.4
-}
+},
+"im":[
+"screen",
+"2354ab621d40"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy X510N",
+"s":"galaxy-x510n",
 "lo":{
 "screen":134.7
-}
+},
+"im":[
+"screen",
+"743c87d82e88"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy X516B",
+"s":"galaxy-x516b",
 "lo":{
 "screen":134.7
-}
+},
+"im":[
+"screen",
+"743c87d82e88"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy X610N",
+"s":"galaxy-x610n",
 "lo":{
 "screen":134.7
-}
+},
+"im":[
+"screen",
+"058011dc88bd"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy X616B",
+"s":"galaxy-x616b",
 "lo":{
 "screen":134.7
-}
+},
+"im":[
+"screen",
+"058011dc88bd"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy X700",
+"s":"galaxy-x700",
 "lo":{
 "screen":116.0
-}
+},
+"im":[
+"screen",
+"978d62a95a37"
+]
 },
 {
 "b":"samsung",
 "n":"Samsung Galaxy X706",
+"s":"galaxy-x706",
 "lo":{
 "screen":116.0
-}
+},
+"im":[
+"screen",
+"978d62a95a37"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi 12",
+"s":"12",
 "lo":{
 "battery":48.7,
 "screen":243.1
-}
+},
+"im":[
+"screen",
+"717cb10a7bb9"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi 12 Lite",
+"s":"12-lite",
 "lo":{
 "battery":48.7,
 "screen":142.2
-}
+},
+"im":[
+"cover",
+"24ff4abbb569"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi 12 Pro",
+"s":"12-pro",
 "lo":{
 "battery":52.4
 }
@@ -21474,6 +24018,7 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi 12S Ultra",
+"s":"12s-ultra",
 "lo":{
 "battery":44.9
 }
@@ -21481,105 +24026,171 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi 12T",
+"s":"12t",
 "lo":{
 "battery":61.8,
 "screen":190.8
-}
+},
+"im":[
+"cover",
+"e019040fc15a"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi 12T Pro",
+"s":"12t-pro",
 "lo":{
 "battery":61.8,
 "screen":190.8
-}
+},
+"im":[
+"cover",
+"e019040fc15a"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi 12X",
+"s":"12x",
 "lo":{
 "battery":48.7,
 "screen":243.1
-}
+},
+"im":[
+"cover",
+"b16f4f738b04"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi 13 4G",
+"s":"13-4g",
 "lo":{
 "battery":48.7,
 "screen":366.6
-}
+},
+"im":[
+"screen",
+"d1fa9d95f9e8"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi 13 Lite",
+"s":"13-lite",
 "lo":{
 "battery":44.9,
 "screen":258.1
-}
+},
+"im":[
+"cover",
+"28d307ee2950"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi 13 Pro",
+"s":"13-pro",
 "lo":{
 "battery":48.7,
 "screen":243.1
-}
+},
+"im":[
+"screen",
+"cd33af7d75d2"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi 13T",
+"s":"13t",
 "lo":{
 "screen":168.3
-}
+},
+"im":[
+"cover",
+"49ab7c2623fe"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi 13T Pro",
+"s":"13t-pro",
 "lo":{
 "battery":73.0,
 "screen":168.3
-}
+},
+"im":[
+"cover",
+"49ab7c2623fe"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi 14",
+"s":"14",
 "lo":{
 "screen":366.6
-}
+},
+"im":[
+"screen",
+"94aec40fbbe3"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi 14T",
+"s":"14t",
 "lo":{
 "screen":149.6
-}
+},
+"im":[
+"cover",
+"25f2aaa0f8f9"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi 14T Pro",
+"s":"14t-pro",
 "lo":{
 "battery":52.4,
 "screen":149.6
-}
+},
+"im":[
+"cover",
+"25f2aaa0f8f9"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi 15",
+"s":"15",
 "lo":{
 "screen":254.4
-}
+},
+"im":[
+"screen",
+"ce7e716b2a50"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi 15T",
+"s":"15t",
 "lo":{
 "screen":404.0
-}
+},
+"im":[
+"screen",
+"1e3ee114297b"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 10",
+"s":"mi-10",
 "lo":{
 "battery":37.4
 }
@@ -21587,30 +24198,46 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 10T",
+"s":"mi-10t",
 "lo":{
 "battery":44.9,
 "screen":93.5
-}
+},
+"im":[
+"cover",
+"90bb3effd3d0"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 10T Lite",
+"s":"mi-10t-lite",
 "lo":{
 "battery":41.2,
 "screen":97.3
-}
+},
+"im":[
+"screen",
+"a31f709dcbca"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 10T Pro",
+"s":"mi-10t-pro",
 "lo":{
 "battery":44.9,
 "screen":93.5
-}
+},
+"im":[
+"cover",
+"90bb3effd3d0"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 11",
+"s":"mi-11",
 "lo":{
 "battery":44.9
 }
@@ -21618,14 +24245,20 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 11 Lite 5G",
+"s":"mi-11-lite-5g",
 "lo":{
 "battery":44.9,
 "screen":194.5
-}
+},
+"im":[
+"cover",
+"da5a30abf008"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 11 Pro",
+"s":"mi-11-pro",
 "lo":{
 "battery":52.4
 }
@@ -21633,6 +24266,7 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 11 Ultra",
+"s":"mi-11-ultra",
 "lo":{
 "battery":52.4
 }
@@ -21640,13 +24274,19 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 11i",
+"s":"mi-11i",
 "lo":{
 "screen":179.6
-}
+},
+"im":[
+"screen",
+"9ebd193eaba7"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 11T",
+"s":"mi-11t",
 "lo":{
 "battery":52.4
 }
@@ -21654,6 +24294,7 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 11X Pro",
+"s":"mi-11x-pro",
 "lo":{
 "battery":44.2
 }
@@ -21661,6 +24302,7 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 12S Ultra 5G",
+"s":"mi-12s-ultra-5g",
 "lo":{
 "battery":44.9
 }
@@ -21668,6 +24310,7 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 12T Pro",
+"s":"mi-12t-pro",
 "lo":{
 "battery":33.7
 }
@@ -21675,6 +24318,7 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 4C",
+"s":"mi-4c",
 "lo":{
 "battery":26.2
 }
@@ -21682,37 +24326,58 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 6",
+"s":"mi-6",
 "lo":{
 "battery":26.2
-}
+},
+"im":[
+"cover",
+"ee7f81414a93"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 6X",
+"s":"mi-6x",
 "lo":{
 "battery":35.6,
 "screen":59.9
-}
+},
+"im":[
+"screen",
+"cb540c57de04"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 8",
+"s":"mi-8",
 "lo":{
 "battery":37.4,
 "screen":97.3
-}
+},
+"im":[
+"cover",
+"8f92a52b6de6"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 8 Lite",
+"s":"mi-8-lite",
 "lo":{
 "battery":20.6,
 "screen":56.1
-}
+},
+"im":[
+"cover",
+"f7f0e7b62793"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 8 SE",
+"s":"mi-8-se",
 "lo":{
 "battery":22.5
 }
@@ -21720,60 +24385,96 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 9",
+"s":"mi-9",
 "lo":{
 "battery":37.4,
 "screen":145.9
-}
+},
+"im":[
+"cover",
+"0523c0f2e691"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 9 Lite",
+"s":"mi-9-lite",
 "lo":{
 "battery":37.4,
 "screen":138.4
-}
+},
+"im":[
+"cover",
+"15d59110d315"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 9 SE",
+"s":"mi-9-se",
 "lo":{
 "battery":35.6
-}
+},
+"im":[
+"cover",
+"8432013cb255"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 9T",
+"s":"mi-9t",
 "lo":{
 "screen":164.6
-}
+},
+"im":[
+"cover",
+"cfe53a14aeda"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi 9T Pro",
+"s":"mi-9t-pro",
 "lo":{
 "battery":39.3,
 "screen":164.6
-}
+},
+"im":[
+"cover",
+"cfe53a14aeda"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi A1/Mi 5X",
+"s":"mi-a1-mi-5x",
 "lo":{
 "battery":33.7,
 "screen":67.4
-}
+},
+"im":[
+"screen",
+"0514553bb716"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi A2",
+"s":"mi-a2",
 "lo":{
 "battery":35.6,
 "screen":59.9
-}
+},
+"im":[
+"screen",
+"cb540c57de04"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi A2 Lite",
+"s":"mi-a2-lite",
 "lo":{
 "battery":43.1
 }
@@ -21781,21 +24482,32 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi A3",
+"s":"mi-a3",
 "lo":{
 "battery":37.4,
 "screen":213.2
-}
+},
+"im":[
+"cover",
+"f536cb734e6c"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi A3 Lite",
+"s":"mi-a3-lite",
 "lo":{
 "screen":138.4
-}
+},
+"im":[
+"screen",
+"3641295fa72e"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi Max",
+"s":"mi-max",
 "lo":{
 "battery":37.4
 }
@@ -21803,22 +24515,33 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi Max 2",
+"s":"mi-max-2",
 "lo":{
 "battery":44.9,
 "screen":71.1
-}
+},
+"im":[
+"screen",
+"15a47613111d"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi Max 3",
+"s":"mi-max-3",
 "lo":{
 "battery":41.2,
 "screen":108.5
-}
+},
+"im":[
+"screen",
+"5572a347281a"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi Mix 2",
+"s":"mi-mix-2",
 "lo":{
 "battery":37.4
 }
@@ -21826,6 +24549,7 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi Mix 2S",
+"s":"mi-mix-2s",
 "lo":{
 "battery":37.4
 }
@@ -21833,27 +24557,43 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi Note 10",
+"s":"mi-note-10",
 "lo":{
 "battery":48.7
-}
+},
+"im":[
+"cover",
+"de84b78ff752"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi Note 10 Lite",
+"s":"mi-note-10-lite",
 "lo":{
 "battery":48.7
-}
+},
+"im":[
+"cover",
+"c4b0137c19bc"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi Note 10 Pro",
+"s":"mi-note-10-pro",
 "lo":{
 "battery":48.7
-}
+},
+"im":[
+"cover",
+"de84b78ff752"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi Note 2",
+"s":"mi-note-2",
 "lo":{
 "battery":30.0
 }
@@ -21861,13 +24601,19 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi Note 3",
+"s":"mi-note-3",
 "lo":{
 "battery":30.0
-}
+},
+"im":[
+"cover",
+"40b7c0c25738"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Mi Play",
+"s":"mi-play",
 "lo":{
 "battery":37.4
 }
@@ -21875,62 +24621,103 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Pad 5",
+"s":"pad-5-11",
 "lo":{
 "screen":164.6
-}
+},
+"im":[
+"screen",
+"499ad36631d6"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Pad 5 Pro",
+"s":"pad-5-pro-11",
 "lo":{
 "screen":164.6
-}
+},
+"im":[
+"screen",
+"499ad36631d6"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Pad 6",
+"s":"pad-6-11",
 "lo":{
 "screen":168.3
-}
+},
+"im":[
+"screen",
+"03eb8366c505"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Pad 6 Pro",
+"s":"pad-6-pro-11",
 "lo":{
 "screen":168.3
-}
+},
+"im":[
+"screen",
+"03eb8366c505"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Pad 7",
+"s":"pad-7-11-2",
 "lo":{
 "screen":172.1
-}
+},
+"im":[
+"screen",
+"c5c60f1d9e31"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Pad 7 Pro",
+"s":"pad-7-pro-11-2",
 "lo":{
 "screen":172.1
-}
+},
+"im":[
+"screen",
+"c5c60f1d9e31"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi 10",
+"s":"redmi-10",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"cover",
+"aa48dcf0c6da"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi 10 2022",
+"s":"redmi-10-2022",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"cover",
+"aa48dcf0c6da"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi 10 Prime",
+"s":"redmi-10-prime",
 "lo":{
 "battery":37.4
 }
@@ -21938,22 +24725,33 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi 15 4G",
+"s":"redmi-15-4g",
 "lo":{
 "battery":74.8,
 "screen":101.0
-}
+},
+"im":[
+"screen",
+"50df070a7b7a"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi 15C 4G",
+"s":"redmi-15c-4g",
 "lo":{
 "battery":71.1,
 "screen":93.5
-}
+},
+"im":[
+"screen",
+"4a03404227c6"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi 3/3S/3 Pro",
+"s":"redmi-3-3s-3-pro",
 "lo":{
 "battery":41.2
 }
@@ -21961,6 +24759,7 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi 3X",
+"s":"redmi-3x",
 "lo":{
 "battery":43.1
 }
@@ -21968,6 +24767,7 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi 4.",
+"s":"redmi-4",
 "lo":{
 "battery":39.3
 }
@@ -21975,61 +24775,97 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi 4 Prime/Pro",
+"s":"redmi-4-prime-pro",
 "lo":{
 "screen":41.2
-}
+},
+"im":[
+"screen",
+"c1f05bafb008"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi 4A",
+"s":"redmi-4a",
 "lo":{
 "battery":31.8,
 "screen":33.7
-}
+},
+"im":[
+"screen",
+"15ad3788de61"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi 4X",
+"s":"redmi-4x",
 "lo":{
 "battery":41.2,
 "screen":59.9
-}
+},
+"im":[
+"cover",
+"977e82a4d5e0"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi 5.",
+"s":"redmi-5",
 "lo":{
 "battery":33.7,
 "screen":67.4
-}
+},
+"im":[
+"screen",
+"5dc4fa1e389a"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi 5 Plus",
+"s":"redmi-5-plus",
 "lo":{
 "battery":39.3,
 "screen":63.6
-}
+},
+"im":[
+"cover",
+"707ff5016094"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi 6",
+"s":"redmi-6",
 "lo":{
 "battery":33.7,
 "screen":59.9
-}
+},
+"im":[
+"cover",
+"509bf04fcbb9"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi 6 Pro/Mi A2 Lite",
+"s":"redmi-6-pro-mi-a2-lite",
 "lo":{
 "battery":33.7,
 "screen":74.8
-}
+},
+"im":[
+"cover",
+"3760dfe2f71a"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi 6A",
+"s":"redmi-6a",
 "lo":{
 "battery":41.2
 }
@@ -22037,74 +24873,120 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi 9 Prime",
+"s":"redmi-9-prime",
 "lo":{
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"58191e7331c7"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi A2",
+"s":"redmi-a2",
 "lo":{
 "screen":69.2
-}
+},
+"im":[
+"screen",
+"e612ecf52563"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi A2+",
+"s":"redmi-a2-plus",
 "lo":{
 "battery":41.2,
 "screen":69.2
-}
+},
+"im":[
+"cover",
+"a86be9bca9f9"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi A3x",
+"s":"redmi-a3x",
 "lo":{
 "battery":44.9,
 "screen":78.6
-}
+},
+"im":[
+"cover",
+"d00dd67a7c85"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi A5 4G",
+"s":"redmi-a5-4g",
 "lo":{
 "screen":78.6
-}
+},
+"im":[
+"screen",
+"fcf8430475bf"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi K20",
+"s":"redmi-k20",
 "lo":{
 "screen":164.6
-}
+},
+"im":[
+"screen",
+"bce953a7f908"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi K20 Pro",
+"s":"redmi-k20-pro",
 "lo":{
 "battery":39.3,
 "screen":164.6
-}
+},
+"im":[
+"screen",
+"bce953a7f908"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi K40",
+"s":"redmi-k40",
 "lo":{
 "battery":44.2,
 "screen":179.6
-}
+},
+"im":[
+"screen",
+"9ebd193eaba7"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi K40 Pro",
+"s":"redmi-k40-pro",
 "lo":{
 "battery":44.2,
 "screen":179.6
-}
+},
+"im":[
+"screen",
+"9ebd193eaba7"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi K60",
+"s":"redmi-k60",
 "lo":{
 "battery":44.9
 }
@@ -22112,58 +24994,94 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 10 5G",
+"s":"redmi-note-10-5g",
 "lo":{
 "screen":67.4
-}
+},
+"im":[
+"screen",
+"95ddd03a236f"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 10T 4G",
+"s":"redmi-note-10t-4g",
 "lo":{
 "screen":67.4
-}
+},
+"im":[
+"screen",
+"95ddd03a236f"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 10T 5G",
+"s":"redmi-note-10t-5g",
 "lo":{
 "screen":106.6
-}
+},
+"im":[
+"screen",
+"b66bf191dc8a"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 11 Pro+ 5G",
+"s":"redmi-note-11-pro-plus-5g",
 "lo":{
 "battery":59.9,
 "screen":164.6
-}
+},
+"im":[
+"cover",
+"527b505fcf6e"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 11S 5G",
+"s":"redmi-note-11s-5g",
 "lo":{
 "battery":46.8,
 "screen":82.3
-}
+},
+"im":[
+"screen",
+"273ff22dcc04"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 12 5G",
+"s":"redmi-note-12-5g",
 "lo":{
 "battery":33.7,
 "screen":153.4
-}
+},
+"im":[
+"cover",
+"1cabb944d396"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 12 Pro Speed",
+"s":"redmi-note-12-pro-speed",
 "lo":{
 "screen":164.6
-}
+},
+"im":[
+"screen",
+"6f0eba61af99"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 13 5G",
+"s":"redmi-note-13-5g",
 "lo":{
 "battery":44.9
 }
@@ -22171,96 +25089,157 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 13 Pro 5G",
+"s":"redmi-note-13-pro-5g",
 "lo":{
 "battery":44.9,
 "screen":179.6
-}
+},
+"im":[
+"screen",
+"bea6abadb1aa"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 13 Pro+ 5G",
+"s":"redmi-note-13-pro-plus-5g",
 "lo":{
 "battery":59.9,
 "screen":205.7
-}
+},
+"im":[
+"cover",
+"1e3512915166"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 14",
+"s":"redmi-note-14",
 "lo":{
 "battery":74.8,
 "screen":97.3
-}
+},
+"im":[
+"cover",
+"170639d085f4"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 14 Pro 4G",
+"s":"redmi-note-14-pro-4g",
 "lo":{
 "battery":71.1,
 "screen":269.3
-}
+},
+"im":[
+"cover",
+"650384bd6517"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 14 Pro 5G",
+"s":"redmi-note-14-pro-5g",
 "lo":{
 "battery":52.4,
 "screen":183.3
-}
+},
+"im":[
+"cover",
+"54870cff8d7d"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 14 Pro+ 5G",
+"s":"redmi-note-14-pro-plus-5g",
 "lo":{
 "battery":74.8,
 "screen":183.3
-}
+},
+"im":[
+"screen",
+"5575331df341"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 14S",
+"s":"redmi-note-14s",
 "lo":{
 "screen":194.5
-}
+},
+"im":[
+"screen",
+"afda075f5d50"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 15 4G",
+"s":"redmi-note-15-4g",
 "lo":{
 "screen":187.0
-}
+},
+"im":[
+"screen",
+"cfde9ab814d9"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 15 5G",
+"s":"redmi-note-15-5g",
 "lo":{
 "screen":187.0
-}
+},
+"im":[
+"screen",
+"8f32fc32cf73"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 15 Pro 4G",
+"s":"redmi-note-15-pro-4g",
 "lo":{
 "screen":261.8
-}
+},
+"im":[
+"screen",
+"cac3b5111b4f"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 15 Pro 5G",
+"s":"redmi-note-15-pro-5g",
 "lo":{
 "screen":243.1
-}
+},
+"im":[
+"screen",
+"59d6ab6f91af"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 15 Pro+ 5G",
+"s":"redmi-note-15-pro-plus-5g",
 "lo":{
 "screen":254.4
-}
+},
+"im":[
+"screen",
+"cc15f235606f"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 3/Note 3 Pro",
+"s":"redmi-note-3-note-3-pro",
 "lo":{
 "battery":41.2
 }
@@ -22268,22 +25247,33 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 4",
+"s":"redmi-note-4",
 "lo":{
 "battery":39.3,
 "screen":48.7
-}
+},
+"im":[
+"screen",
+"f314e07ccfd6"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 5",
+"s":"redmi-note-5",
 "lo":{
 "battery":33.7,
 "screen":63.6
-}
+},
+"im":[
+"cover",
+"c1b7dd4e390d"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 5 Pro",
+"s":"redmi-note-5-pro",
 "lo":{
 "battery":44.9
 }
@@ -22291,64 +25281,105 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 5A",
+"s":"redmi-note-5a",
 "lo":{
 "battery":33.7
-}
+},
+"im":[
+"cover",
+"e328e618b7a0"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 5A Prime",
+"s":"redmi-note-5a-prime",
 "lo":{
 "battery":33.7,
 "screen":41.2
-}
+},
+"im":[
+"screen",
+"089812f82c0e"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 6 Pro",
+"s":"redmi-note-6-pro",
 "lo":{
 "battery":39.3,
 "screen":82.3
-}
+},
+"im":[
+"cover",
+"fc3e5c63ea73"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Note 9T",
+"s":"redmi-note-9t",
 "lo":{
 "battery":41.2
-}
+},
+"im":[
+"cover",
+"687b814d96c4"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Pad 2",
+"s":"redmi-pad-2-11",
 "lo":{
 "screen":172.1
-}
+},
+"im":[
+"screen",
+"b45a10bcea85"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Pad Pro Wi-Fi/5G",
+"s":"redmi-pad-pro-wi-fi-5g-12-1",
 "lo":{
 "screen":164.6
-}
+},
+"im":[
+"screen",
+"1e989b7eac1b"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Pad SE",
+"s":"redmi-pad-se-8-7",
 "lo":{
 "screen":130.9
-}
+},
+"im":[
+"screen",
+"208dd7664c37"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Pad SE Wi-Fi",
+"s":"redmi-pad-se-wi-fi-11",
 "lo":{
 "screen":149.6
-}
+},
+"im":[
+"screen",
+"7775f454c51b"
+]
 },
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi Pro",
+"s":"redmi-pro",
 "lo":{
 "battery":37.4
 }
@@ -22356,10 +25387,15 @@
 {
 "b":"xiaomi",
 "n":"Xiaomi Redmi S2",
+"s":"redmi-s2",
 "lo":{
 "battery":33.7,
 "screen":59.9
-}
+},
+"im":[
+"screen",
+"0be8fe8c6137"
+]
 }
 ]
 }

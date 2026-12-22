@@ -65,10 +65,7 @@
     '.kplx-menu li ul{display:none!important;background:#f7f8fa;margin:0!important}.kplx-menu li.open>ul{display:block!important}' +
     '.kplx-menu li li a{padding-left:30px!important;font-weight:500}.kplx-menu li li li a{padding-left:44px!important}' +
     '.kplx-menu .kplx-sub{position:absolute;right:8px;top:6px;width:36px!important;height:34px!important;padding:0!important;margin:0!important;border:0!important;border-radius:8px!important;background:#eef1f5!important;color:' + DARK + '!important;font:700 15px system-ui!important;cursor:pointer;box-shadow:none!important}' +
-    '.kplx-menu li.open>.kplx-sub{transform:rotate(180deg)}' +
-    '.kplx-top{display:none}@media(min-width:1430px){.kplx-top{display:flex;gap:2px;position:absolute;left:148px;top:50%;transform:translateY(-50%);z-index:6;font:600 14px/1.3 Montserrat,system-ui,sans-serif}}' +
-    '.kplx-top>div{position:relative}.kplx-top a{color:' + DARK + '!important;text-decoration:none!important;box-shadow:none!important;white-space:nowrap;display:block;padding:12px 8px;border-radius:8px}.kplx-top a:hover,.kplx-top a:focus{background:#eef1f5!important}' +
-    '.kplx-top p{display:none;position:absolute;left:0;top:100%;margin:0!important;padding:8px;background:#fff;border:1px solid #e3e7ee;border-radius:10px;box-shadow:0 10px 20px rgba(0,0,0,.12);min-width:220px}.kplx-top>div:hover p,.kplx-top>div:focus-within p{display:block}';
+    '.kplx-menu li.open>.kplx-sub{transform:rotate(180deg)}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   /* 21.12.2026: телефон в любом формате (+375 / 375 / 00375 / 80 / 8 / 0 / 9 цифр, скобки, пробелы, дефисы) -> +375XXXXXXXXX или null */
@@ -164,12 +161,6 @@
     Object.keys(top).forEach(function (k) { if (!/^(help|repair|about)$/.test(k)) out.appendChild(top[k]); });
     return out;
   }
-  /* kepler.by, широкий экран: разделы строкой в шапке, при наведении — бренды */
-  function topRow() {
-    return el('nav', { 'class': 'kplx-top', 'aria-label': 'Что ремонтируем' }, CATS.map(function (c) {
-      return '<div><a href="' + c[1] + '">' + esc(c[0]) + ' ▾</a><p>' + c[2].map(function (x) { return '<a href="' + x[1] + '">' + esc(x[0]) + '</a>'; }).join('') + '</p></div>';
-    }).join(''));
-  }
   /* kandix: меню сайта (Главная, Компьютерная помощь, Ремонт техники, Статьи, Цены, Контакты…) спрятано под ☰ справа в верхней строке шапки */
   function burger(h) {
     if (!h) return;
@@ -207,7 +198,7 @@
     if (!KX) [].forEach.call(h.querySelectorAll('.elementor-widget-icon'), function (w) { if (w.querySelector('.fa-bars')) w.classList.add('kplx-navhide'); }); /* старая ☰ на телефоне и планшете */
     var tel = [].filter.call(h.querySelectorAll('a[href^="tel:"]'), function (a) { return a.offsetParent; })[0];
     var host = tel && tel.closest('.elementor-container');
-    if (host) { host.classList.add('kplx-host'); host.appendChild(b); if (!KX && CATS.length) host.appendChild(topRow()); } else { b.classList.add('fix'); document.body.appendChild(b); }
+    if (host) { host.classList.add('kplx-host'); host.appendChild(b); } else { b.classList.add('fix'); document.body.appendChild(b); }
     /* шапка kandix «липкая» — меню открывается прямо под её видимой строкой, где бы ни была прокрутка */
     function pos() { var r = (b.closest('.elementor-section') || h).getBoundingClientRect(), t = Math.max(0, Math.round(b.classList.contains('fix') ? b.getBoundingClientRect().bottom + 8 : r.bottom)); menu.style.top = t + 'px'; menu.style.maxHeight = (innerHeight - t) + 'px'; }
     function set(on) { menu.classList.toggle('open', on); b.classList.toggle('on', on); b.setAttribute('aria-expanded', on); if (on) pos(); }

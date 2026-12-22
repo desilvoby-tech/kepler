@@ -100,6 +100,8 @@ for r in DB.get('more', []) + DB['items']:
     if not TABLET.search(r['n']): continue
     name = re.sub(r'^Samsung Galaxy (?=[TPX]\d)', 'Samsung ', r['n'])     # одно имя — одна строка, цена минимальная
     t = _tabs.setdefault(name.lower(), dict(b=r['b'], n=name, lo={}))
+    pic = r.get('im') or [None, r.get('img')]
+    if pic[1] and not t.get('im'): t.update(s=r['s'], im=pic)
     for key, x in (r.get('lo') or {k: v['lo'] for k, v in r['k'].items() if k in ('screen', 'battery')}).items():
         t['lo'][key] = min(x, t['lo'].get(key, x))
 TABS = list(_tabs.values())
@@ -145,13 +147,18 @@ def picker(items, label='Найти модель'):
             + f'</div><div class="kpm-g">{tiles}</div><p class="kpf-0" hidden>Такой модели в списке нет. Позвоните или оставьте заявку: проверим.</p>{JS}</div>')
 
 
-def card(name, href, small=''):
-    return f'<a class="kpm kpm-m"{{a}} href="{href}">{_PHONE}<span><b>{E(name)}</b>{f"<small>{small}</small>" if small else ""}</span></a>'
+def card(name, href, small='', pic=''):
+    return f'<a class="kpm kpm-m"{{a}} href="{href}">{pic or _PHONE}<span><b>{E(name)}</b>{f"<small>{small}</small>" if small else ""}</span></a>'
 
 
 def extra(r, popup):
     pr = ' · '.join(f'{t} от {p2(r["lo"][k])}' for k, t in (('screen', 'Экран'), ('battery', 'АКБ')) if k in r.get('lo', {}))
-    return card(r['n'].replace('Samsung Galaxy ', 'Galaxy '), popup, f'Деталь: {pr} BYN' if pr else '')
+    name = r['n'].replace('Samsung Galaxy ', 'Galaxy ')
+    pic, t = '', f'{r["b"]}-{r.get("s")}'
+    if os.path.exists(os.path.join(ROOT, 'assets', 'thumbs', t + '.webp')):
+        pic = f'<img src="/assets/thumbs/{t}.webp" width="160" height="160" loading="lazy" alt="">'
+    elif r.get('im'): pic = IMG(r['im'][1], '', 160)
+    return card(name, popup, f'Деталь: {pr} BYN' if pr else '', pic)
 
 
 def grid(b, skip=None, n=None, popup='#online-zapis'):
