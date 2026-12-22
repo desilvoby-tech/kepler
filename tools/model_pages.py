@@ -52,6 +52,36 @@ NOTE = {'remont-aifonov-v-gomele': 'После замены экрана или 
 def path(r): return f"{T}{r['b']}/{r['s']}/"
 
 
+# свои значки услуг: линии, акцент — зелёный класс g
+_PH = '<rect x="14" y="5" width="20" height="38" rx="4"/>'
+ICON = {'screen': _PH + '<path class="g" d="M26 12l-5 9h6l-5 11"/>',
+        'glass': _PH + '<path class="g" d="M14 22l8 3 3-7 3 8 6-2M25 26l-2 9"/>',
+        'battery': '<rect x="12" y="10" width="24" height="33" rx="4"/><path d="M19 5h10v5H19z"/><path class="g" d="M26 17l-6 11h8l-6 10"/>',
+        'port': '<path d="M10 40h28M16 40v-7h16v7"/><path class="g" d="M20 33V22h8v11M18 22v-8h12v8M22 14V7M26 14V7"/>',
+        'cover': _PH + '<circle class="g" cx="21" cy="13" r="3"/><path class="g" d="M21 30h6"/>',
+        'case': _PH + '<path class="g" d="M14 16h20M14 33h20"/>',
+        'camera': '<rect x="6" y="14" width="36" height="26" rx="5"/><path d="M17 14l3-6h8l3 6"/><circle class="g" cx="24" cy="27" r="8"/>',
+        'camglass': '<circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="8"/><path class="g" d="M13 14l9 9-4 4 8 9"/>',
+        'speaker': '<path d="M8 19h7l10-9v28l-10-9H8z"/><path class="g" d="M31 17a10 10 0 010 14M36 11a18 18 0 010 26"/>',
+        'buzzer': '<path d="M12 35h24l-3-5V20a9 9 0 00-18 0v10z"/><path class="g" d="M20 40a4 4 0 008 0M7 17a18 18 0 016-9M41 17a18 18 0 00-6-9"/>',
+        'work': '<path d="M30 7a10 10 0 00-9 14L7 35a4 4 0 006 6l14-14a10 10 0 0014-9l-7 6-7-2-2-7z"/><circle class="g" cx="10.5" cy="37.500" r="1.5"/>',
+        'button': '<rect x="10" y="5" width="22" height="38" rx="4"/><path class="g" d="M38 14v12M38 32v3"/>'}
+ico = lambda k: f'<svg class="kpi" viewBox="0 0 48 48" aria-hidden="true">{ICON[k]}</svg>'
+# отдельные страницы услуг: ключ → адрес, заголовок, что это, признаки, что проверяем
+SVC = {'screen': ('zamena-ekrana', 'Замена экрана', 'дисплей', ['На экране полосы, пятна или чёрные области', 'Сенсор не реагирует или нажимает сам', 'Экран не светится, а телефон звонит и вибрирует'], 'изображение, сенсор по всей площади, яркость и датчик приближения'),
+       'battery': ('zamena-akkumulyatora', 'Замена аккумулятора', 'аккумулятор', ['Заряда не хватает до вечера', 'Телефон выключается на холоде или при остатке заряда', 'Задняя крышка или экран приподнялись: батарея вздулась'], 'зарядку, расход в покое и нагрев'),
+       'cover': ('zamena-zadney-kryshki', 'Замена задней крышки', 'крышку', ['Крышка треснула или разбита', 'Крышка отклеилась, видна щель', 'Корпус пропускает пыль'], 'прилегание крышки, кнопки, вспышку и беспроводную зарядку, если она есть'),
+       'port': ('remont-razema-zaryadki', 'Замена разъёма зарядки', 'разъём', ['Кабель держится слабо и выпадает', 'Зарядка идёт только в одном положении', 'Компьютер не видит телефон'], 'зарядку разными кабелями, передачу данных и микрофон'),
+       'glass': ('zamena-stekla', 'Замена стекла экрана', 'стекло', ['Стекло треснуло, а изображение целое', 'Сенсор работает по всей площади', 'Под стеклом нет пятен и полос'], 'изображение, сенсор и чистоту под стеклом'),
+       'camera': ('zamena-kamery', 'Замена основной камеры', 'камеру', ['Снимки мутные или в пятнах', 'Камера не открывается или показывает чёрный экран', 'Фокус не наводится, изображение дрожит'], 'фокус, вспышку и видеозапись')}
+
+
+SHORT = {'screen': 'Экран', 'battery': 'Аккумулятор', 'cover': 'Задняя крышка', 'port': 'Разъём зарядки', 'glass': 'Стекло экрана', 'camera': 'Камера'}
+
+
+def spath(r, k): return path(r) + SVC[k][0] + "/"
+
+
 def tile(r):
     lo = r['k']['screen']['lo']
     return f'<a class="kpm" href="{path(r)}">{IMG(r["img"], "", 160)}<b>{E(r["n"].replace("Samsung ", "").replace("Xiaomi ", ""))}</b></a>'
@@ -68,7 +98,8 @@ def grid(b, skip=None, n=None):
 CSS = '''<style id="kpm-css">.kpm-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.kpc a.kpm{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:12px 10px;color:#1f2230;text-decoration:none;box-shadow:none;font-size:15px;line-height:1.35}.kpc a.kpm:hover{border-color:#088023}.kpm img,.kpm svg{width:110px;height:110px;object-fit:contain}.kpm svg{fill:none;stroke:#1f2230;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.kpm svg .g{stroke:#088023}
 .kpc details.kpm-d{max-width:none;border:0;padding:0;margin:14px 0 0}.kpm-d summary{display:inline-block;padding:12px 20px;border:1px solid #088023;border-radius:10px;color:#08791f;margin-bottom:12px}.kpc .kpm-h{background:#fff;border-radius:20px;padding:14px}.kpm-h img{display:block;width:100%;height:auto}
 .kpc .kpm-w{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}.kpm-w>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;border:1px solid #e3e7ee;border-radius:14px;padding:14px;align-items:start}.kpm-w img,.kpm-w svg{width:84px;height:84px;object-fit:contain}.kpm-w svg{fill:none;stroke:#1f2230;stroke-width:6;stroke-linecap:round;background:#f3f5f8;border-radius:10px;padding:12px}.kpm-w svg .g{stroke:#088023}.kpm-w p{font-size:15px;margin:0 0 8px}.kpm-w dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:15px}.kpm-w dt{color:#5b6472}.kpm-w dd{margin:0;font-weight:700}
-@media(max-width:760px){.kpm-g{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.kpm img,.kpm svg{width:84px;height:84px}.kpc a.kpm{font-size:14px;padding:10px 6px}.kpc .kpm-h{max-width:200px;margin:0 auto}}</style>'''
+.kpc svg.kpi{width:40px;height:40px;flex:none;fill:none;stroke:#1f2230;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.kpc svg.kpi .g{stroke:#088023}.kpc .kpm-q{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:18px 0}.kpc .kpm-qa{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:12px 14px;color:#1f2230;text-decoration:none;box-shadow:none;line-height:1.35}.kpc a.kpm-qa:hover{border-color:#088023}.kpm-qa b{display:block;font-size:18px;color:#08791f}.kpm-qa small{display:block;font-size:14px;color:#5b6472}.kpm-w h3 a{color:inherit}.kpm-w .kpm-t{display:flex;gap:8px;align-items:center;margin:0 0 4px}.kpm-w .kpm-t svg{width:28px;height:28px;background:none;padding:0;stroke-width:2.8}.kpm-w .kpm-t h3{margin:0}
+@media(max-width:760px){.kpc .kpm-q{grid-template-columns:1fr 1fr;gap:8px}.kpc .kpm-qa{flex-direction:column;align-items:flex-start;gap:6px;padding:10px}.kpm-qa b{font-size:16px}.kpm-g{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.kpm img,.kpm svg{width:84px;height:84px}.kpc a.kpm{font-size:14px;padding:10px 6px}.kpc .kpm-h{max-width:200px;margin:0 auto}}</style>'''
 
 
 def body(r, rows, art, POPUP, TEL, PH, DOMAIN):
@@ -82,14 +113,16 @@ def body(r, rows, art, POPUP, TEL, PH, DOMAIN):
     sc, ba = k['screen'], k['battery']
     have = [x[1].lower().replace('замена ', '') for x in WORK if x[0] in k]
     lead = f'Меняем экран, аккумулятор{", разъём зарядки" if "port" in k else ""}{", заднюю крышку" if "cover" in k else ""} на {n}. Дисплей от {p2(sc["lo"])} BYN, аккумулятор от {p2(ba["lo"])} BYN, работа отдельно.'
+    link = lambda key, nm: f'<a href="{DOMAIN}{spath(r, key)}">{nm}</a>' if key in SVC else nm
+    quick = ''.join(f'<a class="kpm-qa" href="{DOMAIN}{spath(r, key)}">{ico(key)}<span>{SHORT[key]}<b>{rng(k[key]["lo"], k[key]["hi"])}</b><small>деталь, работа отдельно</small></span></a>' for key in SVC if key in k)
     work = ''
     for key, nm, row, sign in WORK:
         if key not in k: continue
         v = k[key]
-        work += (f'<div>{IMG(v["p"], f"{nm}: деталь для {n}", 84) if v["p"] else f"<svg viewBox={chr(34)}0 0 220 190{chr(34)} aria-hidden={chr(34)}true{chr(34)}>{art}</svg>"}<div><h3>{nm}</h3><p>{sign}</p>'
+        work += (f'<div>{IMG(v["p"], f"{nm}: деталь для {n}", 84) if v["p"] else f"<svg viewBox={chr(34)}0 0 220 190{chr(34)} aria-hidden={chr(34)}true{chr(34)}>{art}</svg>"}<div><div class="kpm-t">{ico(key)}<h3>{link(key, nm)}</h3></div><p>{sign}</p>'
                  f'<dl><dt>Деталь</dt><dd>{rng(v["lo"], v["hi"])}</dd><dt>Работа</dt><dd>{w[row] if row else "после осмотра"}</dd></dl></div></div>')
     q = sc['q']
-    scr = '<table>' + ''.join(f'<tr><td>{E(a)}</td><td>{rng(x, y)}</td></tr>' for a, x, y in q) + '</table>' + ''.join(f'<p>{E(QUAL[a])}</p>' for a, _, _ in q)
+    scr = '<table>' + ''.join(f'<tr><td>{E(a)}</td><td>{rng(x, y)}</td></tr>' for a, x, y, _ in q) + '</table>' + ''.join(f'<p>{E(QUAL[a])}</p>' for a, *_ in q)
     facts = []
     if r['b'] == 'remont-aifonov-v-gomele':
         y, d = FACT[n.replace('iPhone ', '')]
@@ -100,12 +133,13 @@ def body(r, rows, art, POPUP, TEL, PH, DOMAIN):
     if k.get('cover', {}).get('col'): facts.append(('Цвета задних крышек', ', '.join(k['cover']['col'])))
     ft = '<table>' + ''.join(f'<tr><td>{a}</td><td style="white-space:normal">{E(str(b))}</td></tr>' for a, b in facts) + '</table>' if facts else ''
     pn = w['Замена модуля дисплея / LCD (ЖК) экрана']
-    faq = [(f'Сколько стоит поменять экран на {n}?', f'Сам дисплей стоит {rng(sc["lo"], sc["hi"])}, работа — {pn}. ' + (f'Варианты отличаются качеством: {", ".join(a for a, _, _ in q)}. ' if len(q) > 1 else '') + 'Итог назовём до начала ремонта.')]
+    faq = [(f'Сколько стоит поменять экран на {n}?', f'Сам дисплей стоит {rng(sc["lo"], sc["hi"])}, работа — {pn}. ' + (f'Варианты отличаются качеством: {", ".join(a for a, *_ in q)}. ' if len(q) > 1 else '') + 'Итог назовём до начала ремонта.')]
     if 'glass' in k: faq.append((f'Можно ли на {n} заменить только стекло?', f'Да, если изображение и сенсор работают без дефектов. Стекло стоит {rng(k["glass"]["lo"], k["glass"]["hi"])}, работа {w["Замена стекла дисплея"]}.'))
     faq.append((f'Сколько стоит аккумулятор для {n}?', f'Батарея стоит {rng(ba["lo"], ba["hi"])}, замена {w["Замена аккумулятора"]}.' + (f' Маркировка подходящей батареи: {ba["m"]}.' if ba.get('m') else '')))
     faq.append(('Сохранятся ли мои данные?', 'При замене экрана, батареи и разъёма память не трогаем. Копию важных данных всё равно лучше сделать заранее.'))
     html = f'''<div class="kpc" role="main"><nav class="kpc-c" aria-label="Путь">{crumbs}</nav>
 <div class="kpc-h"><div><h1>{E(h1)}</h1><p>{E(lead)}</p><div class="kpc-b"><a class="kpc-a" href="{POPUP}">Заказать ремонт</a><a class="kpc-a o" href="tel:{TEL}">{PH}</a></div></div><div class="kpm-h">{IMG(r["img"], n).replace(' loading="lazy"', '')}</div></div>
+<div class="kpm-q">{quick}</div>
 <h2>Что чиним и сколько стоит</h2><div class="kpm-w">{work}</div>
 <p style="margin-top:14px">Цены на детали на {'.'.join(DB['date'].split('-')[::-1])}. Наличие подтвердим по телефону. Диагностика при заказе ремонта бесплатна, итоговую сумму согласуем до начала работ.</p>
 <h2>Какие экраны есть для {E(n)}</h2>{scr}
@@ -115,4 +149,44 @@ def body(r, rows, art, POPUP, TEL, PH, DOMAIN):
 <h2>Другие модели</h2>{grid(r['b'], r, 12)}<p style="margin-top:16px"><a href="{DOMAIN}{T}{r['b']}/">Все модели {E(BR[r['b']])}</a></p></div>'''
     title = next(t for t in (f'Ремонт {n} в Гомеле — цены на экран и аккумулятор | Kepler', f'Ремонт {n} в Гомеле — цены | Kepler', f'Ремонт {n} в Гомеле | Kepler') if len(t) <= 66 or t.endswith('Гомеле | Kepler'))
     desc = f'Ремонт {n} в Гомеле: экран от {p2(sc["lo"])} BYN, аккумулятор от {p2(ba["lo"])} BYN плюс работа. Гарантия до 2 лет, ул. Рогачёвская, 13. {PH}'
+    return h1, title, desc, html, chain
+
+
+def service(r, key, rows, POPUP, TEL, PH, DOMAIN):
+    """Страница услуги модели: (h1, заголовок, описание, html, цепочка)"""
+    n, k, w = r['n'], r['k'], dict(rows)
+    v = k[key]
+    slug, nm, what, signs, check = SVC[key]
+    row = next(x[2] for x in WORK if x[0] == key)
+    work = w[row]
+    h1 = f'{nm} {n} в Гомеле'
+    chain = [('Главная', '/'), ('Телефоны', T), (BR[r['b']], T + r['b'] + '/'), (n, path(r)), (nm, spath(r, key))]
+    crumbs = ' › '.join(f'<a href="{DOMAIN}{u}">{E(a)}</a>' for a, u in chain[:-1]) + f' › {E(nm)}'
+    price = rng(v['lo'], v['hi'])
+    lead = f'{nm} на {n}: деталь {price}, работа {work}. Точную сумму согласуем до начала ремонта.'
+    opts = ''
+    if key == 'screen':
+        opts = '<h2>Варианты экранов</h2><div class="kpm-w">' + ''.join(
+            f'<div>{IMG(p, f"{a} дисплей для {n}", 84) if p else ico("screen")}<div><h3>{E(a)}</h3><p>{E(QUAL[a])}</p><dl><dt>Деталь</dt><dd>{rng(x, y)}</dd><dt>Работа</dt><dd>{work}</dd></dl></div></div>' for a, x, y, p in v['q']) + '</div>'
+    facts = []
+    if key == 'battery':
+        if v.get('m'): facts.append(('Маркировка аккумулятора', v['m']))
+        if v.get('a'): facts.append(('Ёмкость батарей в продаже', f'{v["a"][0]} мА·ч' if len(v['a']) == 1 else f'{v["a"][0]}–{v["a"][-1]} мА·ч'))
+    if key == 'cover' and v.get('col'): facts.append(('Цвета крышек', ', '.join(v['col'])))
+    if r['codes']: facts.append(('Коды модели', ', '.join(r['codes'])))
+    ft = '<table>' + ''.join(f'<tr><td>{a}</td><td style="white-space:normal">{E(str(b))}</td></tr>' for a, b in facts) + '</table>' if facts else ''
+    faq = [(f'{nm} {n}: сколько это стоит?', f'Деталь — {price}, работа — {work}. Итоговую сумму назовём до начала ремонта.')]
+    faq.append(('Сохранятся ли мои данные?', 'При этой работе память телефона не трогаем. Копию важных данных всё равно лучше сделать заранее.'))
+    others = ''.join(f'<a class="kpm-qa" href="{DOMAIN}{spath(r, o)}">{ico(o)}<span>{SVC[o][1]}<b>{rng(k[o]["lo"], k[o]["hi"])}</b><small>деталь, работа отдельно</small></span></a>' for o in SVC if o in k and o != key)
+    pic = IMG(v['p'], f'{nm} {n}: деталь').replace(' loading="lazy"', '') if v['p'] else IMG(r['img'], n).replace(' loading="lazy"', '')
+    html = f'''<div class="kpc" role="main"><nav class="kpc-c" aria-label="Путь">{crumbs}</nav>
+<div class="kpc-h"><div><h1>{E(h1)}</h1><p>{E(lead)}</p><div class="kpc-b"><a class="kpc-a" href="{POPUP}">Заказать ремонт</a><a class="kpc-a o" href="tel:{TEL}">{PH}</a></div></div><div class="kpm-h">{pic}</div></div>
+<div class="kpm-q"><div class="kpm-qa">{ico(key)}<span>Деталь<b>{price}</b><small>цены на {'.'.join(DB['date'].split('-')[::-1])}</small></span></div><div class="kpm-qa">{ico('work')}<span>Работа<b>{work}</b><small>{nm.lower()}</small></span></div></div>
+<h2>Когда это нужно</h2><ul>{''.join(f'<li>{E(x)}</li>' for x in signs)}</ul>
+{opts}{ft}
+<h2>Что проверяем перед выдачей</h2><p>После ремонта проверяем {check}. Гарантия до 2 лет, срок зависит от вида работ. {E(NOTE[r['b']]) if key in ('screen', 'battery') else ''}</p>
+<h2>Вопросы и ответы</h2>{''.join(f'<details><summary>{E(a)}</summary><p>{E(b)}</p></details>' for a, b in faq)}
+<h2>Другие работы для {E(n)}</h2><div class="kpm-q">{others}</div><p><a href="{DOMAIN}{path(r)}">Все цены на {E(n)}</a></p></div>'''
+    title = next(t for t in (f'{nm} {n} в Гомеле — цена | Kepler', f'{nm} {n} в Гомеле | Kepler', f'{nm} {n} | Kepler') if len(t) <= 66 or t.endswith(f'{n} | Kepler'))
+    desc = f'{nm} {n} в Гомеле: деталь {price}, работа {work}. Диагностика при заказе ремонта бесплатна, ул. Рогачёвская, 13.'
     return h1, title, desc, html, chain

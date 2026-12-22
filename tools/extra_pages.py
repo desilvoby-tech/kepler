@@ -282,6 +282,10 @@ def pages(read):
     for r in M.DB['items']:
         h1, title, desc, body, chain = M.body(r, rows, ART['phone'], POPUP, TEL, PH, DOMAIN)
         out.append((M.path(r), make(tpl, a, b, M.path(r), h1, title, desc, CSS + M.CSS + body, chain, r['n'])))
+        for k in M.SVC:
+            if k in r['k']:
+                h1, title, desc, body, chain = M.service(r, k, rows, POPUP, TEL, PH, DOMAIN)
+                out.append((M.spath(r, k), make(tpl, a, b, M.spath(r, k), h1, title, desc, CSS + M.CSS + body, chain, r['n'])))
     return out
 
 

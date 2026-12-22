@@ -84,8 +84,8 @@ for cat, least in CATS:
             v['p'] = next((p for x in sorted(L, key=lambda x: x[3]) for p in [photo(x[4], x[5])] if p), '')
             if key == 'screen':
                 q = collections.defaultdict(list)
-                for x in L: q[screen(x[1])].append(x[2])
-                v['q'] = sorted([[a, min(z), max(z)] for a, z in q.items()], key=lambda x: x[1])
+                for x in L: q[screen(x[1])].append(x)
+                v['q'] = sorted([[a, min(y[2] for y in z), max(y[2] for y in z), next((p for y in sorted(z, key=lambda y: y[3]) for p in [photo(y[4], y[5])] if p), '')] for a, z in q.items()], key=lambda x: x[1])
             if key == 'battery':
                 mk = collections.Counter(m[0] for x in L if x[3] <= 6 for m in [re.match(r'(?=[^ ]*\d)[A-Z][A-Za-z0-9-]{3,17}\b', x[1])] if m).most_common(2)
                 v['m'] = mk[0][0] if mk and (len(mk) == 1 or mk[0][1] > mk[1][1]) else ''
