@@ -97,8 +97,25 @@ for cat, least in CATS:
         rec['codes'] = [('SM-' + c if b == 'samsung' else c) for c, z in codes.most_common(4) if z >= 2]
         rec['img'] = next((rec['k'][k]['p'] for k in ('cover', 'case', 'screen', 'battery') if rec['k'].get(k, {}).get('p')), '')
         if {'screen', 'battery'} <= set(rec['k']) and rec['img']: out.append(rec)
+# все остальные модели из магазина (отдельной страницы нет): для поиска и списков «все модели»
+more = {}
+for cat, _ in CATS:
+    d = json.load(open(f'{SHOP}/c/{cat}/items.json', encoding='utf-8'))
+    for mi in sorted({m for i in d['i'] for m in i[3]}):
+        b, name, slug = brand(d['m'][mi])
+        if '"' in name: name = re.sub(r' *[0-9.]+"', '', name)
+        lo = {}
+        for i in d['i']:
+            if mi not in i[3]: continue
+            t = d['t'][i[5]] if i[5] >= 0 else ''
+            for key, sec, pat in KIND[:3:2]:
+                if re.search(sec, t) and re.search(pat, i[1], re.I) and not re.search(r'упаковк|\d+ ?шт|защитн|ячейка|скотч|плата', i[1], re.I):
+                    x = float(i[2].replace(',', '.')); lo[key] = min(x, lo.get(key, x))
+        if lo: more.setdefault((b, slug), dict(b=b, n=name, lo=lo))
 seen = {}
 for r in sorted(out, key=lambda r: -r['cnt']): seen.setdefault((r['b'], r['s']), r)
 out = sorted(seen.values(), key=lambda r: (r['b'], -r['cnt'], r['n']))
-json.dump(dict(date=datetime.date.today().isoformat(), items=out), open(HERE + '/content/models.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0, separators=(',', ':'))
+more = [v for k, v in sorted(more.items()) if k not in {(r['b'], r['s']) for r in out}]
+json.dump(dict(date=datetime.date.today().isoformat(), items=out, more=more), open(HERE + '/content/models.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0, separators=(',', ':'))
+print('в списках ещё', len(more), collections.Counter(r['b'] for r in more))
 print('моделей', len(out), collections.Counter(r['b'] for r in out), 'фото', len(saved), 'КБ', sum(os.path.getsize(f) for f in glob.glob(OUTDIR + '/*.webp')) // 1024)

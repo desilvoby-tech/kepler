@@ -207,6 +207,48 @@ def cards(gi, skip=''):
     return M.CSS + '<div class="kpm-g">' + ''.join(f'<a class="kpm" href="{DOMAIN}{u}">{pic(u)}<b>{E(n)}</b></a>' for n, u in links(gi, skip)) + '</div>'
 
 
+# списки моделей для остальной техники: (серия, названия через «;»)
+_IPAD = [('iPad', ';'.join(f'iPad {n} ({y})' for n, y in ((11, 2025), (10, 2022), (9, 2021), (8, 2020), (7, 2019), (6, 2018), (5, 2017)))),
+         ('iPad Air', 'iPad Air 11 (M2, M3);iPad Air 13 (M2, M3);iPad Air 5;iPad Air 4;iPad Air 3;iPad Air 2;iPad Air'),
+         ('iPad mini', 'iPad mini 7;iPad mini 6;iPad mini 5;iPad mini 4;iPad mini 3;iPad mini 2'),
+         ('iPad Pro', 'iPad Pro 13;iPad Pro 12,9;iPad Pro 11;iPad Pro 10,5;iPad Pro 9,7')]
+_LENOVO = 'Lenovo Tab M8;Lenovo Tab M9;Lenovo Tab M10;Lenovo Tab M11;Lenovo Tab P11;Lenovo Tab P12;Lenovo Yoga Tab'
+LAPTOPS = {
+    'macbook': [('MacBook Air', 'MacBook Air 11;MacBook Air 13 (Intel);MacBook Air 13 (M1);MacBook Air 13 (M2–M4);MacBook Air 15'),
+                ('MacBook Pro', 'MacBook Pro 13 (Intel);MacBook Pro 13 (M1, M2);MacBook Pro 14;MacBook Pro 15;MacBook Pro 16')],
+    'asus': [('Asus', 'Asus VivoBook;Asus ZenBook;Asus X-серия;Asus K-серия;Asus ExpertBook;Asus TUF Gaming;Asus ROG Strix;Asus ROG Zephyrus')],
+    'hp': [('HP', 'HP 14, 15, 17;HP 250 и 255;HP Pavilion;HP Envy;HP Spectre;HP ProBook;HP EliteBook;HP ZBook;HP Omen;HP Victus')],
+    'lenovo': [('Lenovo', 'Lenovo IdeaPad 1 и 3;Lenovo IdeaPad 5;Lenovo V14 и V15;Lenovo G и B серии;Lenovo ThinkPad E;Lenovo ThinkPad L;Lenovo ThinkPad T и X;Lenovo Legion;Lenovo LOQ;Lenovo Yoga')],
+    'acer-dell-msi': [('Acer', 'Acer Aspire;Acer Extensa;Acer Nitro;Acer Swift;Acer Predator'), ('Dell', 'Dell Inspiron;Dell Vostro;Dell Latitude;Dell XPS;Dell G-серия'),
+                      ('MSI', 'MSI GF;MSI Katana;MSI Modern;MSI Prestige'), ('Другие', 'Samsung;Sony Vaio;Toshiba;Huawei MateBook;Xiaomi RedmiBook;Honor MagicBook')]}
+OTHER = {(3, 'imac-monobloki'): [('iMac', 'iMac 21,5;iMac 24;iMac 27'), ('Моноблоки', 'Моноблок HP;Моноблок Lenovo;Моноблок Asus;Моноблок Acer;Моноблок MSI')],
+         (4, '/remont-igrovyh-pristavok/'): [('PlayStation', 'PlayStation 5 Pro;PlayStation 5 Slim;PlayStation 5;PlayStation 4 Pro;PlayStation 4 Slim;PlayStation 4'),
+                                              ('Xbox', 'Xbox Series X;Xbox Series S;Xbox One X;Xbox One S;Xbox One'),
+                                              ('Nintendo', 'Nintendo Switch 2;Nintendo Switch OLED;Nintendo Switch Lite;Nintendo Switch'), ('Steam Deck', 'Steam Deck OLED;Steam Deck')],
+         (4, '/remont-gejmpadov/'): [('PlayStation', 'DualSense;DualSense Edge;DualShock 4'), ('Xbox', 'Геймпад Xbox Series;Геймпад Xbox One'), ('Nintendo', 'Joy-Con;Switch Pro Controller')],
+         (4, '/remont-yandeks-stancij/'): [('Яндекс', 'Яндекс Станция;Станция 2;Станция Макс;Станция Миди;Станция Дуо Макс;Станция Мини;Станция Мини 3;Станция Лайт;Станция Лайт 2;Станция Стрит')]}
+
+
+def lists(gi, slug):
+    """Поиск по моделям на страницах планшетов, ноутбуков и гаджетов (у телефонов — M.grid)."""
+    def plain(groups):
+        return [(n, s, False, M.card(n, POPUP)) for s, t in groups for n in t.split(';')]
+    def shop(pat, s):
+        L = sorted((r for r in M.TABS if re.match(pat, r['n'])), key=lambda r: M.nat(r['n']), reverse=True)
+        return [(r['n'], s, False, M.extra(r, POPUP)) for r in L]
+    items = []
+    if gi == 1:
+        ipad, sam = plain(_IPAD), shop('Samsung', 'Samsung')
+        rest = shop('Huawei|Honor', 'Huawei и Honor') + shop('Xiaomi|Redmi|Poco', 'Xiaomi') + shop('(?!Samsung|Huawei|Honor|Xiaomi|Redmi|Poco)', 'Другие') + plain([('Lenovo', _LENOVO)])
+        if slug == 'ipad': items = ipad
+        elif slug == 'samsung': items = [(n, 'Samsung', p, h) for n, _, p, h in sam]
+        elif slug == 'lenovo-huawei': items = rest
+        else: items = [(n, 'iPad', p, h) for n, _, p, h in ipad] + sam + rest
+    elif gi == 2 and slug in LAPTOPS: items = plain(LAPTOPS[slug])
+    elif (gi, slug) in OTHER: items = plain(OTHER[gi, slug])
+    return ('<h2>Выберите модель</h2>' + M.CSS + M.picker(items)) if items else ''
+
+
 def inject(path, h):
     """Ссылки на бренды внизу старых страниц «Телефоны», «Ноутбуки», «Компьютеры»."""
     if path == '/remont-telefonov/remont-aifonov-v-gomele/':  # 22.12.2026: смарт-часы не ремонтируем
@@ -218,7 +260,7 @@ def inject(path, h):
     if b in M.by:                                        # страница бренда: выбор модели с фото, перед «Частыми поломками»
         i = h.index('Частые поломки')
         i = [m.start() for m in re.finditer(r'<(?:section|div) class="elementor-(?:section elementor-top-section|element [^"]*e-parent)', h[:i])][-1]
-        h = h[:i] + f'{CSS}{M.CSS}<div class="kpc"><h2>Выберите модель</h2>{M.grid(b)}</div>' + h[i:]
+        h = h[:i] + f'{CSS}{M.CSS}<div class="kpc"><h2>Выберите модель</h2>{M.grid(b, popup=POPUP)}</div>' + h[i:]
     for gi, g in enumerate(GROUPS):
         if g[3] and path == g[1]:
             m = re.search(r'<footer\s[^>]*data-elementor-type="footer"', h)
@@ -269,7 +311,8 @@ def pages(read):
             '<p>Цена зависит от модели и поломки. Диагностика бесплатна при заказе ремонта: мастер найдёт причину и назовёт сумму до начала работ. Ориентир можно узнать по телефону.</p>'
         body = f'''{CSS}<div class="kpc" role="main"><nav class="kpc-c" aria-label="Путь">{crumbs}</nav>
 <div class="kpc-h"><div><h1>{E(h1)}</h1><p>{E(lead)}</p><div class="kpc-b"><a class="kpc-a" href="{POPUP}">Заказать ремонт</a><a class="kpc-a o" href="tel:{TEL}">{PH}</a></div></div><svg viewBox="0 0 220 190" aria-hidden="true">{ART[art or g[2]]}</svg></div>
-{('<h2>Выберите модель</h2>' + M.CSS + M.grid(p[1])) if gi == 0 and p[1] in M.by else ''}
+{('<h2>Выберите модель</h2>' + M.CSS + M.grid(p[1], popup=POPUP)) if gi == 0 and p[1] in M.by else ''}
+{lists(gi, p[1])}
 <h2>Частые поломки</h2><div class="kpc-g">{''.join(f'<div><h3>{E(x)}</h3><p>{E(y)}</p></div>' for x, y in faults)}</div>
 <h2>Какие модели ремонтируем</h2><p>{E(models)}.</p><p>{E(note)}</p>
 <h2>Сколько стоит</h2>{pr}

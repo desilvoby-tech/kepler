@@ -93,16 +93,78 @@ def tile(r):
     return f'<a class="kpm kpm-m" href="{path(r)}">{TH(r, "", 160)}<span><b>{name}</b>{f"<small>Деталь: {pr} BYN</small>" if pr else ""}</span></a>'
 
 
-def grid(b, skip=None, n=None):
+TABLET = re.compile(r'(?i)\bpad\b|mediapad|matepad|\btab\b|^samsung galaxy [tpx]\d{3}')
+MORE = [r for r in DB.get('more', []) if not TABLET.search(r['n'])]
+_tabs = {}
+for r in DB.get('more', []) + DB['items']:
+    if not TABLET.search(r['n']): continue
+    name = re.sub(r'^Samsung Galaxy (?=[TPX]\d)', 'Samsung ', r['n'])     # одно имя — одна строка, цена минимальная
+    t = _tabs.setdefault(name.lower(), dict(b=r['b'], n=name, lo={}))
+    for key, x in (r.get('lo') or {k: v['lo'] for k, v in r['k'].items() if k in ('screen', 'battery')}).items():
+        t['lo'][key] = min(x, t['lo'].get(key, x))
+TABS = list(_tabs.values())
+_PHONE = '<svg class="kpm-ph" viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 9h6M21 39h6"/></svg>'
+
+
+def series(b, n):
+    """Кнопка серии на странице бренда."""
+    s = n.replace('Samsung Galaxy ', '')
+    if b == 'samsung':
+        for pat, nm in (('Note', 'Galaxy Note'), ('S\\d', 'Galaxy S'), ('Z |F\\d', 'Galaxy Z'), ('A\\d', 'Galaxy A'), ('M\\d', 'Galaxy M'), ('J\\d', 'Galaxy J'), ('C\\d', 'Galaxy C'), ('E\\d', 'Galaxy E')):
+            if re.match(pat, s): return nm
+    elif b == 'remont-aifonov-v-gomele':
+        m = re.match(r'iPhone (\d+|SE|X)', n)
+        if m: return 'iPhone ' + m[1] if m[1] in ('SE', 'X') or int(m[1]) >= 11 else 'iPhone 5–8'
+    elif b == 'realme': return n.split()[0].capitalize()
+    else:
+        for pat, nm in {'xiaomi': (('Redmi Note', 'Redmi Note'), ('Redmi', 'Redmi'), ('Mi ', 'Xiaomi Mi'), (r'(Xiaomi )?\d', 'Xiaomi 11–15')),
+                        'roso': (('Poco X', 'Poco X'), ('Poco M', 'Poco M'), ('Poco F', 'Poco F'), ('Poco C', 'Poco C')),
+                        'huawei': (('Huawei P Smart', 'P Smart'), (r'Huawei P\d', 'Huawei P'), ('Huawei Nova', 'Nova'), ('Huawei Mate', 'Mate'), ('Huawei Y', 'Huawei Y')),
+                        'honor': (('Honor X', 'Honor X'), (r'Honor \d[ACS]', 'Honor A, C, S'), (r'Honor [A-Z]', 'Другие'), (r'Honor \d', 'Honor с номером'))}.get(b, ()):
+            if re.match(pat, n.replace('Xiaomi Redmi', 'Redmi').replace('Xiaomi Mi ', 'Mi ')): return nm
+    return 'Другие'
+
+
+ORDER = ['Galaxy S', 'Galaxy Z', 'Galaxy A', 'Galaxy M', 'Galaxy J', 'Galaxy Note', 'Galaxy C', 'Galaxy E', 'Redmi Note', 'Redmi', 'Xiaomi Mi', 'Xiaomi 11–15',
+         'iPad', 'Samsung', 'Huawei и Honor', 'Xiaomi', 'Lenovo']
+LAST = {'iPhone X': 100, 'iPhone SE': 101, 'iPhone 5–8': 102, 'Другие': 200}
+JS = """<script>(function(r){var q=r.querySelector('input'),b=r.querySelectorAll('.kpf-c button'),t=r.querySelectorAll('[data-s]'),z=r.querySelector('.kpf-0'),cur=b[0].dataset.f;
+function norm(x){return x.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9+]/g,'')}
+function show(){var v=norm(q.value),n=0;t.forEach(function(e){var ok=v?norm(e.dataset.n).indexOf(v)>-1:cur=='*'||(cur=='+'?e.hasAttribute('data-p'):e.dataset.s==cur);e.style.display=ok?'':'none';n+=ok});z.hidden=n>0;
+b.forEach(function(x){x.setAttribute('aria-pressed',!v&&x.dataset.f==cur)})}
+b.forEach(function(x){x.onclick=function(){cur=x.dataset.f;q.value='';show()}});q.oninput=show;show()})(document.currentScript.parentElement)</script>"""
+
+
+def picker(items, label='Найти модель'):
+    """Поиск и кнопки серий. items: [(название, серия, популярная, html плитки с {a} на месте атрибутов)]"""
+    ser = sorted({x[1] for x in items}, key=lambda s: (LAST.get(s, ORDER.index(s) if s in ORDER else 99), [-v if isinstance(v, int) else 0 for v in nat(s)], s))
+    chips = ([('+', 'Популярные')] if any(x[2] for x in items) else []) + ([(s, s) for s in ser] if len(ser) > 1 else []) + [('*', f'Все · {len(items)}')]
+    tiles = ''.join(h.replace('{a}', f' data-n="{E(n)}" data-s="{E(s)}"' + (' data-p' if p else '')) for n, s, p, h in items)
+    return (f'<div class="kpf"><input type="search" placeholder="{label}" aria-label="{label}"><div class="kpf-c">'
+            + ''.join(f'<button type="button" data-f="{E(f)}">{E(t)}</button>' for f, t in chips)
+            + f'</div><div class="kpm-g">{tiles}</div><p class="kpf-0" hidden>Такой модели в списке нет. Позвоните или оставьте заявку: проверим.</p>{JS}</div>')
+
+
+def card(name, href, small=''):
+    return f'<a class="kpm kpm-m"{{a}} href="{href}">{_PHONE}<span><b>{E(name)}</b>{f"<small>{small}</small>" if small else ""}</span></a>'
+
+
+def extra(r, popup):
+    pr = ' · '.join(f'{t} от {p2(r["lo"][k])}' for k, t in (('screen', 'Экран'), ('battery', 'АКБ')) if k in r.get('lo', {}))
+    return card(r['n'].replace('Samsung Galaxy ', 'Galaxy '), popup, f'Деталь: {pr} BYN' if pr else '')
+
+
+def grid(b, skip=None, n=None, popup='#online-zapis'):
     L = [r for r in by.get(b, []) if r is not skip]
     if n: return '<div class="kpm-g">' + ''.join(map(tile, L[:n])) + '</div>'
-    top, more = L[:18], sorted(L[18:], key=lambda r: nat(r['n']), reverse=True)          # сначала ходовые: для них больше всего деталей
-    h = '<div class="kpm-g">' + ''.join(map(tile, top)) + '</div>'
-    return h + (f'<details class="kpm-d"><summary>Показать ещё {len(more)}</summary><div class="kpm-g">{"".join(map(tile, more))}</div></details>' if more else '')
+    items = [(r['n'], series(b, r['n']), i < 18, tile(r).replace('<a ', '<a{a} ', 1)) for i, r in enumerate(L)]
+    items.sort(key=lambda x: (not x[2], [-v if isinstance(v, int) else 0 for v in nat(x[0])]) if not x[2] else (False, []))
+    rest = sorted((r for r in MORE if r['b'] == b), key=lambda r: [(-v, '') if isinstance(v, int) else (0, v) for v in nat(r['n'])])
+    return picker(items + [(r['n'], series(b, r['n']), False, extra(r, popup)) for r in rest])
 
 
 CSS = '''<style id="kpm-css">.kpm-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.kpc a.kpm{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:12px 10px;color:#1f2230;text-decoration:none;box-shadow:none;font-size:15px;line-height:1.35}.kpc a.kpm:hover{border-color:#088023}.kpc a.kpm-m{flex-direction:row;text-align:left;gap:12px;background:#f3f5f8;border-color:transparent;padding:10px 12px}.kpm-m img{width:96px;height:96px;flex:none}.kpm-m b{display:block}.kpm-m small{display:block;font-size:13px;color:#08791f;margin-top:4px}.kpm-g:has(.kpm-m){grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.kpm img,.kpm svg{width:110px;height:110px;object-fit:contain}.kpm svg{fill:none;stroke:#1f2230;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.kpm svg .g{stroke:#088023}
-.kpc details.kpm-d{max-width:none;border:0;padding:0;margin:14px 0 0}.kpm-d summary{display:inline-block;padding:12px 20px;border:1px solid #088023;border-radius:10px;color:#08791f;margin-bottom:12px}.kpc .kpm-h{background:#fff;border-radius:20px;padding:14px}.kpm-h img{display:block;width:100%;height:auto}
+.kpf input{width:100%;max-width:520px;min-height:48px;padding:10px 16px;font-size:16px;border:1px solid #c9d0da;border-radius:12px;margin:0 0 12px;background:#fff}.kpf-c{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.kpc .kpf-c button{min-height:40px;padding:6px 16px;border:1px solid #c9d0da;border-radius:999px;background:#fff;color:#1f2230;font-size:15px;font-weight:700;cursor:pointer;line-height:1.3}.kpc .kpf-c button[aria-pressed=true]{background:#088023;border-color:#088023;color:#fff}.kpc svg.kpm-ph{width:48px;height:64px;flex:none;fill:none;stroke:#9aa3b2;stroke-width:2.4;stroke-linecap:round}.kpc details.kpm-d{max-width:none;border:0;padding:0;margin:14px 0 0}.kpm-d summary{display:inline-block;padding:12px 20px;border:1px solid #088023;border-radius:10px;color:#08791f;margin-bottom:12px}.kpc .kpm-h{background:#fff;border-radius:20px;padding:14px}.kpm-h img{display:block;width:100%;height:auto}
 .kpc .kpm-w{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}.kpm-w>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;border:1px solid #e3e7ee;border-radius:14px;padding:14px;align-items:start}.kpm-w img,.kpm-w svg{width:84px;height:84px;object-fit:contain}.kpm-w svg{fill:none;stroke:#1f2230;stroke-width:6;stroke-linecap:round;background:#f3f5f8;border-radius:10px;padding:12px}.kpm-w svg .g{stroke:#088023}.kpm-w p{font-size:15px;margin:0 0 8px}.kpm-w dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:15px}.kpm-w dt{color:#5b6472}.kpm-w dd{margin:0;font-weight:700}
 .kpc svg.kpi{width:40px;height:40px;flex:none;fill:none;stroke:#1f2230;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.kpc svg.kpi .g{stroke:#088023}.kpc .kpm-q{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:18px 0}.kpc .kpm-qa{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:12px 14px;color:#1f2230;text-decoration:none;box-shadow:none;line-height:1.35}.kpc a.kpm-qa:hover{border-color:#088023}.kpm-qa b{display:block;font-size:18px;color:#08791f}.kpm-qa small{display:block;font-size:14px;color:#5b6472}.kpm-w h3 a{color:inherit}.kpm-w .kpm-t{display:flex;gap:8px;align-items:center;margin:0 0 4px}.kpm-w .kpm-t svg{width:28px;height:28px;background:none;padding:0;stroke-width:2.8}.kpm-w .kpm-t h3{margin:0}
 @media(max-width:760px){.kpc .kpm-q{grid-template-columns:1fr 1fr;gap:8px}.kpc .kpm-qa{flex-direction:column;align-items:flex-start;gap:6px;padding:10px}.kpm-qa b{font-size:16px}.kpm-g{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.kpm img,.kpm svg{width:84px;height:84px}.kpc a.kpm{font-size:14px;padding:10px 6px}.kpc .kpm-h{max-width:200px;margin:0 auto}}@media(max-width:760px){.kpc a.kpm-m{padding:8px 12px}.kpm-m img{width:84px;height:84px}}</style>'''
