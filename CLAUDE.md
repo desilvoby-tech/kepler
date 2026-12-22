@@ -31,7 +31,7 @@
 - Разделы «Телефоны, Планшеты, Ноутбуки, Компьютеры, Гаджеты и приставки» и страницы по брендам — `tools/extra_pages.py`:
   тексты, рисунки, пункты меню. `mirror.py` собирает из него страницы, sitemap и меню. Цены берутся из таблиц старых страниц.
 - Меню под ☰ и строка разделов в шапке — `assets/kepler-extra.js` (общий с kandix, ветки `KX` не ломать). После правки поднять `?v=` в `mirror.py`.
-- Страницы моделей телефонов `/remont-telefonov/<бренд>/<модель>/` — `tools/model_pages.py`, данные `content/models.json`, фото `assets/models/`.
+- Страницы моделей телефонов `/remont-telefonov/<бренд>/<модель>/` — `tools/model_pages.py`, данные `content/models.json`, фото `assets/models/`; миниатюры телефонов `assets/thumbs/` — `python3 tools/model_thumbs.py` (вырезаются из наших фото крышек/экранов).
   У каждой модели есть страницы услуг `…/<модель>/zamena-ekrana/` и т. п. (`SVC` в `model_pages.py`), только где в магазине есть деталь. Значки — свои (`ICON`).
   Обновить цены деталей и фото из магазина: `python3 tools/models_from_shop.py ../kandix-shop`, затем проверить `python3 tools/mirror.py`.
   Цена работы берётся из таблицы на `/remont-telefonov/`, цена детали — из магазина shop.kandix.by.

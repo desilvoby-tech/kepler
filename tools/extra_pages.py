@@ -203,7 +203,7 @@ def cards(gi, skip=''):
     art = {url(p): p[4] for p in P}
     def pic(u):
         r = M.by.get(u.rstrip('/').rsplit('/', 1)[1]) if gi == 0 else None
-        return M.IMG(r[0]['img'], '', 160) if r else f'<svg viewBox="0 0 220 190" aria-hidden="true">{ART[art.get(u) or GROUPS[gi][2]]}</svg>'
+        return M.TH(r[0], '', 160) if r else f'<svg viewBox="0 0 220 190" aria-hidden="true">{ART[art.get(u) or GROUPS[gi][2]]}</svg>'
     return M.CSS + '<div class="kpm-g">' + ''.join(f'<a class="kpm" href="{DOMAIN}{u}">{pic(u)}<b>{E(n)}</b></a>' for n, u in links(gi, skip)) + '</div>'
 
 

@@ -15,6 +15,11 @@ nat = lambda s: [int(x) if x.isdigit() else x.lower() for x in re.split(r'(\d+)'
 by = {}
 for r in DB['items']: by.setdefault(r['b'], []).append(r)
 IMG = lambda k, alt='', n=320: f'<img src="/assets/models/{k}.webp" width="{n}" height="{n}" loading="lazy" alt="{E(alt)}">'
+# миниатюра телефона (tools/model_thumbs.py); нет файла — фото детали из магазина
+def TH(r, alt='', n=320):
+    if os.path.exists(os.path.join(os.path.dirname(__file__), '..', 'assets', 'thumbs', r['s'] + '.webp')):
+        return f'<img src="/assets/thumbs/{r["s"]}.webp" width="{n}" height="{n}" loading="lazy" alt="{E(alt)}">'
+    return IMG(r['img'], alt, n)
 
 # (ключ, работа, строка в таблице цен, подпись)
 WORK = [('screen', 'Замена экрана', 'Замена модуля дисплея / LCD (ЖК) экрана', 'Полосы, пятна, не работает сенсор'),
@@ -84,7 +89,7 @@ def spath(r, k): return path(r) + SVC[k][0] + "/"
 
 def tile(r):
     lo = r['k']['screen']['lo']
-    return f'<a class="kpm" href="{path(r)}">{IMG(r["img"], "", 160)}<b>{E(r["n"].replace("Samsung ", "").replace("Xiaomi ", ""))}</b></a>'
+    return f'<a class="kpm" href="{path(r)}">{TH(r, "", 160)}<b>{E(r["n"].replace("Samsung ", "").replace("Xiaomi ", ""))}</b></a>'
 
 
 def grid(b, skip=None, n=None):
@@ -138,7 +143,7 @@ def body(r, rows, art, POPUP, TEL, PH, DOMAIN):
     faq.append((f'Сколько стоит аккумулятор для {n}?', f'Батарея стоит {rng(ba["lo"], ba["hi"])}, замена {w["Замена аккумулятора"]}.' + (f' Маркировка подходящей батареи: {ba["m"]}.' if ba.get('m') else '')))
     faq.append(('Сохранятся ли мои данные?', 'При замене экрана, батареи и разъёма память не трогаем. Копию важных данных всё равно лучше сделать заранее.'))
     html = f'''<div class="kpc" role="main"><nav class="kpc-c" aria-label="Путь">{crumbs}</nav>
-<div class="kpc-h"><div><h1>{E(h1)}</h1><p>{E(lead)}</p><div class="kpc-b"><a class="kpc-a" href="{POPUP}">Заказать ремонт</a><a class="kpc-a o" href="tel:{TEL}">{PH}</a></div></div><div class="kpm-h">{IMG(r["img"], n).replace(' loading="lazy"', '')}</div></div>
+<div class="kpc-h"><div><h1>{E(h1)}</h1><p>{E(lead)}</p><div class="kpc-b"><a class="kpc-a" href="{POPUP}">Заказать ремонт</a><a class="kpc-a o" href="tel:{TEL}">{PH}</a></div></div><div class="kpm-h">{TH(r, n).replace(' loading="lazy"', '')}</div></div>
 <div class="kpm-q">{quick}</div>
 <h2>Что чиним и сколько стоит</h2><div class="kpm-w">{work}</div>
 <p style="margin-top:14px">Цены на детали на {'.'.join(DB['date'].split('-')[::-1])}. Наличие подтвердим по телефону. Диагностика при заказе ремонта бесплатна, итоговую сумму согласуем до начала работ.</p>
@@ -178,7 +183,7 @@ def service(r, key, rows, POPUP, TEL, PH, DOMAIN):
     faq = [(f'{nm} {n}: сколько это стоит?', f'Деталь — {price}, работа — {work}. Итоговую сумму назовём до начала ремонта.')]
     faq.append(('Сохранятся ли мои данные?', 'При этой работе память телефона не трогаем. Копию важных данных всё равно лучше сделать заранее.'))
     others = ''.join(f'<a class="kpm-qa" href="{DOMAIN}{spath(r, o)}">{ico(o)}<span>{SVC[o][1]}<b>{rng(k[o]["lo"], k[o]["hi"])}</b><small>деталь, работа отдельно</small></span></a>' for o in SVC if o in k and o != key)
-    pic = IMG(v['p'], f'{nm} {n}: деталь').replace(' loading="lazy"', '') if v['p'] else IMG(r['img'], n).replace(' loading="lazy"', '')
+    pic = IMG(v['p'], f'{nm} {n}: деталь').replace(' loading="lazy"', '') if v['p'] else TH(r, n).replace(' loading="lazy"', '')
     html = f'''<div class="kpc" role="main"><nav class="kpc-c" aria-label="Путь">{crumbs}</nav>
 <div class="kpc-h"><div><h1>{E(h1)}</h1><p>{E(lead)}</p><div class="kpc-b"><a class="kpc-a" href="{POPUP}">Заказать ремонт</a><a class="kpc-a o" href="tel:{TEL}">{PH}</a></div></div><div class="kpm-h">{pic}</div></div>
 <div class="kpm-q"><div class="kpm-qa">{ico(key)}<span>Деталь<b>{price}</b><small>цены на {'.'.join(DB['date'].split('-')[::-1])}</small></span></div><div class="kpm-qa">{ico('work')}<span>Работа<b>{work}</b><small>{nm.lower()}</small></span></div></div>
