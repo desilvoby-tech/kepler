@@ -181,6 +181,11 @@
         [].forEach.call(src.children, function (li) { var k = (li.firstElementChild || li).textContent.trim(); if (!k || seen[k]) return; seen[k] = 1; ul.appendChild(li.cloneNode(true)); });
       });
       if (!ul.children.length) return;
+      if (/(^|\.)kandix\.by$/i.test(location.hostname)) { /* 22.12.2026: «Запчасти» — магазин shop.kandix.by */
+        var shop = el('li', {}, '<a href="https://shop.kandix.by/">Запчасти</a>');
+        var at = [].filter.call(ul.children, function (li) { return /^Ремонт техники/i.test(li.firstElementChild ? li.firstElementChild.textContent.trim() : ''); })[0];
+        ul.insertBefore(shop, at ? at.nextSibling : null);
+      }
     } else { if (!navs.length) return; ul = keplerMenu(navs); }
     var menu = el('nav', { 'class': 'kplx-menu', 'aria-label': 'Меню сайта' });
     [].forEach.call(ul.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
