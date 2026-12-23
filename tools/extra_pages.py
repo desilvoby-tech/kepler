@@ -334,8 +334,51 @@ HAVE = [('iPhone', 'remont-aifonov-v-gomele'), ('Samsung', 'samsung'), ('Xiaomi 
         ('Lenovo', 'lenovo'), ('Meizu', 'meizu'), ('Sony', 'sony'), ('ZTE', 'zte')]
 
 
+COOL=[
+('holodilnikov','Холодильники','холодильников','Уточните, какая камера стала теплее и продолжает ли работать морозилка.','Код модели обычно указан на наклейке внутри камеры рядом с ящиками.','M65 15h90v160H65zM65 110h90M78 40v30m0 55v20',
+{'ATLANT':['ХМ 4012-060','ХМ 5007'],'Samsung':['RB33','RB34']},
+[('Нет холода','Сравним температуру в обеих камерах, проверим датчики и запуск компрессора.'),('Намерзает лёд','Проверим прилегание двери и работу системы оттайки.'),('Вода под ящиками','Осмотрим слив, дренажный канал и поддон для конденсата.'),('Щелчки при запуске','Проверим пусковое устройство, питание и состояние компрессора.')]),
+('refrizheratorov','Рефрижераторы','транспортных рефрижераторов','Сообщите объём кузова, заданную температуру и показания контроллера во время рейса.','Нужна маркировка холодильной установки, а также тип привода и код ошибки на пульте.','M15 50h125v90H15zM140 85h38l27 30v25h-65M40 50V25h80v25M40 141a15 15 0 1 0 30 0a15 15 0 1 0-30 0M155 141a15 15 0 1 0 30 0a15 15 0 1 0-30 0',
+{'Thermo King':['V-200','V-300'],'Carrier Transicold':['Xarios 350','Xarios 500']},
+[('Кузов не охлаждается','Проверим циркуляцию воздуха, работу испарителя и температурные датчики кузова.'),('Остановка в рейсе','Сверим журнал ошибок с режимом работы двигателя и проверим питание установки.'),('Ошибка контроллера','Сопоставим код аварии с показаниями датчиков и состоянием проводки.'),('Обмерзает испаритель','Проверим цикл оттайки и обдув при закрытых дверях кузова.')]),
+('kondicionerov','Кондиционеры','кондиционеров','Расскажите, как работает внутренний блок и запускается ли наружный.','Для сплит-системы пригодятся обозначения обоих блоков из паспорта и код ошибки на дисплее.','M20 35h180v68H20zM32 91h156M150 52h26M60 116q12 18 0 38M110 116q12 18 0 38M160 116q12 18 0 38',
+{'Daikin':['Sensira','Perfera'],'Gree':['Pular','Fairy']},
+[('Дует тёплым воздухом','Проверим режим охлаждения, состояние теплообменников и работу наружного блока.'),('Течёт внутренний блок','Осмотрим дренажный поддон и отвод конденсата, проверим слив воды.'),('Шум и вибрация','Проверим крыльчатку, крепления и привод вентилятора.'),('Не реагирует на пульт','Проверим приёмник сигнала и питание платы управления.')]),
+('promyshlennyh-holodilnikov','Промышленные холодильники','промышленных холодильников','Укажите тип оборудования, рабочий диапазон температур и режим загрузки.','Подготовьте обозначения шкафа или камеры, агрегата и контроллера. Для нескольких секций укажите, где изменилась температура.','M30 15h160v160H30zM30 48h160M110 48v127M93 88v27M127 88v27M55 32h25M135 32h30',
+{'Polair':['CM105-S','CM107-S'],'Liebherr':['FRFCvg 4001','FRFV']},
+[('Температура выше нормы','Сопоставим показания контроллера с температурой в рабочем объёме. Проверим уплотнения и воздушный поток.'),('Компрессор не отключается','Оценим нагрузку, состояние конденсатора и сигнал от терморегулятора.'),('Сбой оттайки','Проверим расписание циклов, нагреватели и датчик окончания оттайки.'),('Аварийный сигнал','Разберём историю тревог, проверим датчики двери и температуры.')])]
+def cooling_pages(render):
+    for slug,name,what,intro,tip,icon,brands,issues in COOL:
+        root='/remont-'+slug+'/'
+        base=[('Главная','/'),GROUPS[5][:2],(name,root)]
+        def grid(items):
+            return '<div class="ke-exchange">'+''.join(f'<a href="{url}"><b>{text}</b></a>' for text,url in items)+'</div>'
+        brandlinks=[(b,root+b.lower().replace(' ','-')+'/') for b in brands]
+        faults=[(v[0],root+k+'/') for v,k in zip(issues,{'holodilnikov':['net-holoda','led','voda','shchelchki'],'refrizheratorov':['ne-ohlazhdaet','ostanovka','kontroller','isparitel'],'kondicionerov':['ne-ohlazhdaet','tech','shum','pult'],'promyshlennyh-holodilnikov':['temperatura','kompressor','ottayka','avariya']}[slug])]
+        nav='<h2>Частые поломки</h2>'+grid(faults)
+        def output(chain,detail,content):
+            path=chain[-1][1]
+            title='Ремонт '+what+detail+' в Гомеле'
+            desc=title+'. '+intro+' Запись в Kepler.'
+            crumbs=' › '.join(f'<a href="{u}">{n}</a>' for n,u in chain[:-1])+' › '+chain[-1][0]
+            body=f'''{EX_STYLE}<main class="kpc"><nav class="kpc-c">{crumbs}</nav><div class="kpc-h"><div><h1>{title}</h1><p>{intro}</p><div class="kpc-b"><a class="kpc-a" href="{POPUP}">Узнать стоимость ремонта</a><a class="kpc-a o" href="tel:{TEL}">Позвонить</a></div></div><svg viewBox="0 0 220 190" aria-hidden="true"><path d="{icon}"/></svg></div>
+{content}<h2>Сколько стоит ремонт?</h2><p>Стоимость зависит от причины поломки и цены деталей. Уточните модель при записи. Работы, запчасти и срок согласуем после диагностики.</p>
+<h2>Что подготовить к обращению?</h2><p>{tip}</p><a class="kpc-a" href="{POPUP}">Записаться на ремонт</a>
+<h2>Другие направления</h2>{grid([(n,'/remont-'+s+'/') for s,n,*_ in COOL if s!=slug])}</main>'''
+            return path,render(path,title,title+' | Kepler',desc,body,chain,what+detail)
+        yield output(base,'','<h2>Ремонт '+what+' по брендам</h2>'+grid(brandlinks)+nav)
+        for brand,url in brandlinks:
+            models=[(m,url+m.replace('ХМ','xm').replace(' ','-').lower()+'/') for m in brands[brand]]
+            chain=base+[(brand,url)]
+            yield output(chain,' '+brand,'<h2>Выберите модель или серию</h2>'+grid(models)+'<p>Если вашей модели нет в списке, укажите её при записи.</p>'+nav)
+            for m,link in models:
+                yield output(chain+[(m,link)],' '+brand+' '+m,'<h2>Диагностика '+brand+' '+m+'</h2>'+''.join(f'<details><summary>{n}</summary><p>{v}</p></details>' for n,v in issues)+nav)
+        for (label,url),(_,check) in zip(faults,issues):
+            yield output(base+[(label,url)],' — '+label.lower(),'<h2>Что проверит мастер</h2><p>'+check+'</p><h2>Выберите бренд</h2>'+grid(brandlinks)+'<h2>Другие неисправности</h2>'+grid([pair for pair in faults if pair[1]!=url]))
+
 def links(gi, skip=''):
     old = [(n, GROUPS[0][1] + u + '/') for n, u in HAVE] if gi == 0 else []
+    if gi==5:old=[(n,'/remont-'+s+'/') for s,n,*_ in COOL]
     old += [(n, path) for path,(n,photo,exists) in DC.brands.items() if not exists and path.startswith(GROUPS[gi][1])]
     return [x for x in old + [(p[2], url(p)) for p in P if p[0] == gi] if x[1] not in (skip, GROUPS[gi][1])]
 
@@ -384,6 +427,8 @@ def cards(gi, skip=''):
     """Плитки с картинкой: фото выбирается по разделу и адресу категории."""
     art = {url(p): p[4] for p in P}
     def pic(u):
+        for s,n,w,intro,tip,icon,brands,issues in COOL:
+            if u=='/remont-'+s+'/':return f'<svg viewBox="0 0 220 190" aria-hidden="true"><path d="{icon}" fill="none" stroke="#086325" stroke-width="6" stroke-linejoin="round"/></svg>'
         r = M.by.get(u.rstrip('/').rsplit('/', 1)[1]) if gi == 0 else None
         k = u.rstrip('/').rsplit('/', 1)[1]
         ph = (APPLIANCE_PHOTO if gi == 5 else CATEGORY_PHOTO.get(gi, {})).get(k)
@@ -724,7 +769,7 @@ def pages(read):
     def render(path, h1, title, desc, body, chain, name):
         return make(tpl, a, b, path, h1, title, desc, CSS + M.CSS + body, chain, name)
     pages_all = out + list(DC.generate(out, render, POPUP, TEL, PH))
-    return [(path, compact_call(offers(path,RU.enhance(path, h, POPUP)))) for path, h in pages_all+list(exchange_pages(render))+list(fault_pages(render))]
+    return [(path, compact_call(offers(path,RU.enhance(path, h, POPUP)))) for path, h in pages_all+list(exchange_pages(render))+list(fault_pages(render))+list(cooling_pages(render))]
 
 
 def menu():
