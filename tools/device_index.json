@@ -45,7 +45,7 @@
   [
    "/remont-telefonov/asus/",
    "ASUS",
-   "",
+   "asus-zenfone-10.png",
    false
   ],
   [
@@ -6232,7 +6232,7 @@
   "/remont-telefonov/asus/asus-zenfone-10/": [
    "/remont-telefonov/asus/",
    "ASUS Zenfone 10",
-   "",
+   "asus-zenfone-10.png",
    false,
    "asuszenfone10"
   ],

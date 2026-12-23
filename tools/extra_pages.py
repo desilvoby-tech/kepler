@@ -461,11 +461,11 @@ def lists(gi, slug):
 
 
 PHONE_BRAND_STYLE = """<style id="phone-brand-style">
-#phone-brands{background:#1f2230;border-radius:22px;padding:28px 20px;box-sizing:border-box}
-#phone-brands h2,#phone-brands p,#phone-brands a.kpm b{color:#d8dce2}
+#phone-brands{background:#fff;border-radius:22px;padding:28px 20px;box-sizing:border-box}
+#phone-brands h2,#phone-brands p,#phone-brands a.kpm b{color:#394151}
 #phone-brands .kpm-g{grid-template-columns:repeat(7,minmax(0,1fr))}
-#phone-brands a.kpm{padding:0 0 10px;background:#303545;overflow:hidden}
-#phone-brands a.kpm>img{width:100%;height:166px;object-fit:contain;box-sizing:border-box;background:#f3f5f8!important;mix-blend-mode:normal}
+#phone-brands a.kpm{padding:0 0 10px;background:#fff;overflow:hidden}
+#phone-brands a.kpm>img{width:100%;height:166px;object-fit:contain;box-sizing:border-box;background:#fff!important;mix-blend-mode:normal}
 #phone-brands p{margin:18px 0 0}
 @media(max-width:1000px){#phone-brands .kpm-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:650px){#phone-brands{padding:18px 12px}#phone-brands .kpm-g{grid-template-columns:repeat(2,minmax(0,1fr))}#phone-brands a.kpm>img{height:136px}}
