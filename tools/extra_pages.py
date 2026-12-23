@@ -362,8 +362,13 @@ CSS = '''<style id="kpc-css">.kpc{max-width:1200px;margin:0 auto;padding:24px 16
 
 
 # фото устройств для плиток разделов — из медиатеки самого сайта
-BRAND_PHOTO = {'remont-aifonov-v-gomele': 'iphone-12-pro', 'samsung': 'galaxy-s25', 'xiaomi': 'xiaomi', 'huawei': 'huawei', 'honor': 'honor-90-lite',
-               'asus': 'asus', 'acer-dell-msi': 'dell', 'igrovye-pk': 'pc', 'imac-monobloki': 'monoblock'}
+CATEGORY_PHOTO = {
+    0: {"remont-aifonov-v-gomele":"cat-apple","samsung":"cat-samsung","xiaomi":"cat-xiaomi","roso":"cat-poco","huawei":"cat-huawei","honor":"cat-honor","lenovo":"cat-lenovo","meizu":"cat-meizu","sony":"cat-sony","zte":"cat-zte","realme":"cat-realme","tecno":"cat-tecno","infinix":"cat-infinix","oppo":"cat-oppo"},
+    1: {'ipad': 'ipad', 'samsung': 'samsung-tab', 'lenovo-huawei': 'lenovo-tab'},
+    2: {'macbook': 'cat-macbook', 'asus': 'asus', 'hp': 'hp-laptop', 'lenovo': 'lenovo-laptop', 'acer-dell-msi': 'dell'},
+    3: {'igrovye-pk': 'pc', 'imac-monobloki': 'monoblock'},
+    4: {'remont-igrovyh-pristavok': 'ps5', 'remont-gejmpadov': 'ps-pad', 'remont-yandeks-stancij': 'yandex-station'},
+}
 # фото категорий бытовой техники — из catalog.onliner.by (22.12.2026, владелец: без фото запчастей)
 APPLIANCE_PHOTO = {'remont-myasorubok': 'myasorubka', 'remont-pylesosov': 'pylesos', 'remont-plit': 'plita',
                     'remont-boylerov': 'boyler', 'remont-mikrovolnovok': 'mikrovolnovka', 'remont-vytyazhek': 'vytyazhka',
@@ -373,12 +378,12 @@ APPLIANCE_PHOTO = {'remont-myasorubok': 'myasorubka', 'remont-pylesosov': 'pyles
 
 
 def cards(gi, skip=''):
-    """Плитки с картинкой: у брендов телефонов — фото модели, у остальных — рисунок раздела."""
+    """Плитки с картинкой: фото выбирается по разделу и адресу категории."""
     art = {url(p): p[4] for p in P}
     def pic(u):
         r = M.by.get(u.rstrip('/').rsplit('/', 1)[1]) if gi == 0 else None
         k = u.rstrip('/').rsplit('/', 1)[1]
-        ph = BRAND_PHOTO.get(k) if gi in (0, 2, 3) else (APPLIANCE_PHOTO.get(k) if gi == 5 else None)
+        ph = (APPLIANCE_PHOTO if gi == 5 else CATEGORY_PHOTO.get(gi, {})).get(k)
         if ph: return f'<img src="/assets/dev/{ph}.webp?v=eg3" width="160" height="160" loading="lazy" alt="">'
         if gi == 0 and os.path.exists(os.path.join(M.ROOT, 'assets', 'dev', f'd-{k}.svg')): return M.dev(k, k, '', 160)
         return M.TH(r[0], '', 160) if r else f'<svg viewBox="0 0 220 190" aria-hidden="true">{ART[art.get(u) or GROUPS[gi][2]]}</svg>'
