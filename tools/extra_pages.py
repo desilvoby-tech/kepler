@@ -432,11 +432,11 @@ def lists(gi, slug):
         art = art or {1: 'tablet', 2: 'laptop', 3: 'pc'}.get(gi) or {'/remont-gejmpadov/': 'pad', '/remont-yandeks-stancij/': 'speaker'}.get(slug, 'console')
         icon = f'<svg class="kpm-ph" viewBox="0 0 220 190" aria-hidden="true" style="width:64px;stroke-width:8">{ART[art]}</svg>'
         def pic(s): return _photo((photos or {}).get(s)) or icon
-        return [(n, s, False, M.card(n, POPUP, pic=pic(s))) for s, t in groups for n in t.split(';')]
+        return [(n, s, False, M.card(n, POPUP, pic=_photo(M.REAL.get(n.lower()), 160) or pic(s))) for s, t in groups for n in t.split(';')]
     def shop(pat, s, photo=None):
         L = sorted((r for r in M.TABS if re.match(pat, r['n'])), key=lambda r: M.nat(r['n']), reverse=True)
         pic = _photo(photo, 160)
-        return [(r['n'], s, False, M.extra(r, POPUP, pic or None)) for r in L]
+        return [(r['n'], s, False, M.extra(r, POPUP, _photo(M.REAL.get(r['n'].lower().replace('samsung ', 'galaxy ', 1).replace('galaxy galaxy ', 'galaxy ')), 160) or pic or None)) for r in L]
     items = []
     if gi == 1:
         ipad, sam = plain(_IPAD, photos=_IPAD_PHOTO), shop('Samsung', 'Samsung', TAB_SHOP_PHOTO['Samsung'])
