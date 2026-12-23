@@ -427,6 +427,10 @@ def cards(gi, skip=''):
     """Плитки с картинкой: фото выбирается по разделу и адресу категории."""
     art = {url(p): p[4] for p in P}
     def pic(u):
+        keys=list(APPLIANCE_PHOTO)+['remont-holodilnikov','remont-kondicionerov']
+        if gi==5 and u.strip('/') in keys:
+            i=keys.index(u.strip('/'))
+            return f'<span aria-hidden="true" style="display:block;width:min(100%,160px);aspect-ratio:1;margin:auto;background:white url(/assets/dev/kepler-appliances.png) {100*(i%4)/3:.5f}% {100*(i//4)/3:.5f}%/400% 400% no-repeat"></span>'
         for s,n,w,intro,tip,icon,brands,issues in COOL:
             if u=='/remont-'+s+'/':return f'<svg viewBox="0 0 220 190" aria-hidden="true"><path d="{icon}" fill="none" stroke="#086325" stroke-width="6" stroke-linejoin="round"/></svg>'
         r = M.by.get(u.rstrip('/').rsplit('/', 1)[1]) if gi == 0 else None
@@ -531,25 +535,128 @@ def fault_nav(gi,skip=''):
     if not links:return ''
     return EX_STYLE+f'<h2>{"Другие частые поломки" if skip else "Выберите услугу"}</h2><nav class="ke-exchange" aria-label="Частые поломки">{links}</nav>'
 
-def fault_pages(render):
+SERVICE_TARGET={'Замена экрана':'zamena-ekrana','Замена аккумулятора':'zamena-akkumulyatora','Разъём зарядки':'razem-zaryadki','Установка Windows':'ustanovka-windows','Чистка от пыли':'chistka','Восстановление данных':'vosstanovlenie-dannyh'}
+def service_choices(gi,root,slug,existing):
+    labels={u:n for n,u in links(gi)}
+    names={'razem-zaryadki':['remont-razema-zaryadki'],'remont-kamery':['zamena-kamery','remont-kamery']}.get(slug,[slug])
+    options={}
+    if gi in (0,1):
+        for dest in sorted(existing):
+            if dest.count('/')!=5 or not dest.startswith(root) or dest.split('/')[-2] not in names or dest not in RU.pages:continue
+            parent='/'.join(dest.split('/')[:3])+'/'
+            brand=labels.get(parent,parent.split('/')[-2].title())
+            device=dest.rsplit('/',2)[0]+'/'
+            model=DC.devices.get(device,[None,None])[1] or dest.split('/')[-3].replace('-',' ').title().replace('Iphone','iPhone').replace('Ipad','iPad')
+            prices=[RU.rates[i][3] for i in RU.pages[dest] if 'BYN' in RU.rates[i][3]]
+            value=(' · '+('от ' if len(prices)>1 and prices[0][0].isdigit() else '')+prices[0]) if prices else ''
+            options.setdefault(brand,[]).append(f'<a href="{dest}">{E(model+value)}</a>')
+    block=''
+    if options:
+        block='<h2>Цены по моделям</h2>'+''.join(f'<details><summary>{E(n)} ({len(items)})</summary><div class="ke-exchange">{"".join(items)}</div></details>' for n,items in sorted(options.items()))
+    if labels:
+        block+='<h2>Выберите бренд или устройство</h2><div class="ke-exchange">'+''.join(f'<a href="{url}">{E(n)}</a>' for url,n in labels.items())+'</div>'
+    return block
+
+def fault_pages(render,existing):
     for i,slug,label,service,lead,check,tip in FAULTS:
         gi=int(i)
         group,root=GROUPS[gi][:2]
         path=root+slug+'/'
         heading=service+' в Гомеле'
+        estimate=next((v for n,v in QUICK.get(root,[]) if SERVICE_TARGET.get(n)==slug),'')
+        if gi==0 and slug in ('remont-kamery','proshivka'):
+            estimate=RU.rates[RU.pages[root][6 if slug=='remont-kamery' else 10]][3]
+        if slug=='zamena-akkumulyatora' and gi in (0,1):estimate+=' · от 15 минут'
+        if slug=='zamena-ekrana':estimate+=' · от 30 минут'
+        if gi!=2 and not estimate:estimate='Стоимость после диагностики'
+        rate=f'<p><strong style="color:#064428">{E(estimate)}</strong></p>' if estimate else ''
+        extra=''
+        if slug=='zamena-akkumulyatora':
+            extra='<h2>Когда нужна замена батареи?</h2><p>Если устройство выключается при остатке заряда или работает только от сети, проверим износ аккумулятора и цепь питания. Когда причина в разъёме или адаптере, замена батареи не решит проблему.</p><details><summary>Что проверят после замены?</summary><p>Мастер проверит запуск без кабеля, набор заряда и работу под нагрузкой.</p></details><details><summary>Нужно ли удалять данные?</summary><p>Для замены батареи сброс обычно не требуется. Перед ремонтом сохраните копию важных файлов.</p></details>'
         desc=heading+'. '+lead+' Узнайте стоимость и сроки в Kepler.'
         body=f"""<main class="kpc"><nav class="kpc-c"><a href="/">Главная</a> › <a href="{root}">{group}</a> › {label}</nav>
-<h1>{heading}</h1><p>{lead}</p>
+<h1>{heading}</h1><p>{lead}</p>{rate}
 <div class="kpc-b"><a class="kpc-a" href="{POPUP}">Узнать стоимость ремонта</a><a class="kpc-a o" href="tel:{TEL}">Позвонить</a></div>
 <h2>Что проверит мастер</h2><p>{check}</p>
 <h2>Стоимость и сроки</h2><p>{tip} Мастер уточнит объём работ, стоимость деталей и срок до начала ремонта.</p>
+{extra}{service_choices(gi,root,slug,existing)}
 <p><a href="{root}">Выбрать устройство в разделе «{group}»</a></p>
 {fault_nav(gi,slug)}{EXCHANGE}</main>"""
         page=render(path,heading,heading+' | Kepler',desc,body,[('Главная','/'),(group,root),(label,path)],service)
         yield path,page.replace('"serviceType": "Ремонт '+service+'"','"serviceType": "'+service+'"')
 
+NB='/remont-noutbukov/'
+def adjust_mac():
+    key=NB+'macbook/'
+    ids=[]
+    for i in RU.pages[key]:
+        r=list(RU.rates[i])
+        for start,price in [('Замена экрана',735),('Замена аккумулятора',260),('Замена клавиатуры',305),('Чистка macbook',110),('Ремонт macbook после',165)]:
+            if r[1].startswith(start):
+                r[3]=f'от {price} BYN'
+                i=len(RU.rates)
+                RU.rates.append(r)
+                break
+        ids.append(i)
+    RU.pages[key]=ids
+adjust_mac()
+
+def laptop(h,path):
+    if not path.startswith(NB):return h
+    sub=path[len(NB):]
+    if sub=='acer-dell-msi/':RU.pages[path]=RU.pages[NB]
+    rows=[list(RU.rates[i]) for i in RU.pages.get(path,[])]
+    if not rows:
+        key={'chistka/':'чистка системы охлаждения,','zamena-matritsy/':'замена матрицы','zamena-klaviatury/':'замена клавиатуры (без','zamena-akkumulyatora/':'замена аккумулятора','ne-vklyuchaetsya/':'диагностика'}.get(sub)
+        if not key:return h
+        row=next(RU.rates[i] for i in RU.pages[NB] if RU.rates[i][1].lower().startswith(key))
+        label={'chistka/':'Чистка и термопаста','ne-vklyuchaetsya/':'Диагностика'}.get(sub,row[1])
+        rate=f'<p class="ke-rate"><strong style="color:#064428">{E(label)} — {E(row[3])}</strong> · {E(row[2])}</p>'
+        return h.replace('<div class="kpc-b">',rate+'<div class="kpc-b">',1)
+    if '<table' in h:
+        tbl='<table class="ke-laptop"><thead><tr><th>Работа</th><th>Стоимость</th></tr></thead><tbody>'+''.join(f'<tr><td>{E(n)}</td><td>{E(v)}</td></tr>' for _,n,t,v in rows if 'BYN' in v)+'</tbody></table>'
+        h=re.sub('<table.*?</table>',lambda m:tbl,h,count=1,flags=re.S)
+        h=h.replace('</head>','<style>.ke-laptop{width:100%;background:#fff;color:#183827;border-collapse:collapse}.ke-laptop td,.ke-laptop th{text-align:left;padding:10px;border-bottom:1px solid #dae7dc}.ke-laptop td:last-child{min-width:105px;font-weight:bold}</style></head>',1)
+    return h
+
+def laptop_cards(path,rows):
+    mac=path.startswith(NB+'macbook/')
+    if mac:
+        keys=[('чистка системы охлаждения','Чистка'),('чистка macbook','Чистка'),('замена аккумулятора','Аккумулятор'),('замена клавиатуры','Клавиатура'),('замена матрицы','Экран'),('замена экрана','Экран')]
+    elif path[len(NB):].count('/')>=2:
+        keys=[('замена матрицы','Матрица'),('замена клавиатуры','Клавиатура'),('замена аккумулятора','Аккумулятор'),('чистка системы охлаждения','Чистка')]
+    else:return {}
+    result={}
+    for prefix,title in keys:
+        for _,name,t,v in rows:
+            if name.lower().startswith(prefix) and 'BYN' in v:
+                result[title]=(title,t,v)
+                break
+    return result
+
+QUICK={"/remont-telefonov/":[["Замена экрана","от 120 BYN"],["Замена аккумулятора","от 120 BYN"],["Разъём зарядки","от 45 BYN"],["Залили телефон","от 40 BYN"]],"/remont-kompyuterov/":[["Установка Windows","120 BYN"],["Чистка от пыли","от 155 BYN"],["Восстановление данных","от 110 BYN"]],"/remont-planshetov/":[["Замена экрана","от 200 BYN"],["Замена стекла","от 150 BYN"],["Замена аккумулятора","от 120 BYN"],["Разъём зарядки","от 120 BYN"]],"/remont-telefonov/remont-aifonov-v-gomele/":[["Замена экрана","от 120 BYN"],["Замена аккумулятора","от 120 BYN"],["Замена стекла","от 120 BYN"],["Стекло камеры","от 120 BYN"]],"/remont-telefonov/honor/":[["Замена экрана","от 150 BYN"],["Замена аккумулятора","от 120 BYN"]],"/remont-telefonov/huawei/":[["Замена экрана","от 120 BYN"]],"/remont-telefonov/samsung/":[["Замена экрана","от 165 BYN"],["Замена аккумулятора","от 120 BYN"],["Замена стекла","от 140 BYN"]],"/remont-telefonov/xiaomi/":[["Замена экрана","от 130 BYN"],["Замена аккумулятора","от 120 BYN"]],"/remont-planshetov/ipad/":[["Замена аккумулятора","от 195 BYN"],["Замена экрана","от 405 BYN"],["Замена стекла","от 180 BYN"]]}
+def quick_rates():
+    for path,items in QUICK.items():
+        ids=list(RU.pages[path])
+        for title,price in items:
+            prefixes={'Замена экрана':('замена дисплея','замена экрана','замена дисплейного модуля'),'Разъём зарядки':('замена разъема зарядки','ремонт разъема зарядки'),'Залили телефон':('чистка от влаги',),'Стекло камеры':('замена стекла камеры',),'Установка Windows':('установка операционной системы windows',),'Чистка от пыли':('чистка системного блока',)}.get(title,(title.lower(),))
+            for j,i in enumerate(ids):
+                row=list(RU.rates[i])
+                if row[1].lower().replace('ё','е').startswith(prefixes) and ('среднем' in row[3] or row[3]==price):
+                    row[3]=price
+                    ids[j]=len(RU.rates)
+                    RU.rates.append(row)
+                    break
+            else:
+                ids.append(len(RU.rates))
+                RU.rates.append(['Частые работы',title,'Срок уточним',price])
+        RU.pages[path]=ids
+quick_rates()
+
 def offers(path,h):
     if 'id="repair-prices"' not in h or path not in RU.pages:return h
+    if path.startswith(NB):
+        h=h.replace(RU.panel([RU.rates[i] for i in RU.pages[path]],POPUP,True),RU.panel([RU.rates[i] for i in RU.pages[path]],POPUP,False))
     rows=[RU.rates[i] for i in RU.pages[path]]
     priorities=[('замена разъема питания (без','Замена разъёма без пайки'),('чистка системы охлаждения,','Чистка и термопаста'),('установка операционной системы windows','Установка Windows')] if path.startswith('/remont-noutbukov/') else []
     picked={}
@@ -559,14 +666,28 @@ def offers(path,h):
             if group in picked or not name.lower().startswith(prefix) or 'BYN' not in value or len(name)>85 and not title:continue
             picked[group]=(title or name,term,value)
             if title:break
+    if path.startswith(NB):
+        picked=laptop_cards(path,rows) or picked
+    if path in QUICK:
+        picked={n:(n,'',v) for n,v in QUICK[path]}
     if not picked:return h
     cards=''.join(f'<a href="#repair-prices"><span>{E(n)}</span><strong>{E(v)}</strong><small>{E(t)}</small></a>' for n,t,v in picked.values())
+    if path in [GROUPS[i][1] for i in (0,1,3)]:
+        for name,slug in SERVICE_TARGET.items():
+            cards=cards.replace(f'href="#repair-prices"><span>{name}</span>',f'href="{path}{slug}/"><span>{name}</span>')
     lead='Уточните стоимость работы и запчастей до ремонта.'
     if priorities and len(picked)==3 and list(picked.values())[0][0]==priorities[0][1] and list(picked.values())[1][0]==priorities[1][1] and all(t=='от 1 часа' for n,t,v in list(picked.values())[:2]):
         lead='Чистка и замена разъёма питания занимают от часа каждая. Стоимость запчастей согласуем до ремонта.'
+    if path.startswith(NB) and not lead.startswith('Чистка'):
+        lead='Согласуем стоимость и сроки до начала ремонта. Для подбора деталей уточним точную модель.'
     box=f'<div class="ko-top"><p>{lead}</p><div>{cards}<a href="{POPUP}"><span>Другая неисправность</span><strong>Уточнить стоимость</strong><small>После диагностики</small></a></div><nav><a href="{POPUP}">Узнать стоимость ремонта</a><a href="#repair-prices">Смотреть цены</a></nav></div>'
     css="""<style>.ko-top{margin:16px 0;max-width:100%;text-align:left;color:#1f2937;line-height:1.35;font-size:16px;container-type:inline-size}.ko-top>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ko-top>div>a{display:flex;flex-direction:column;background:#f3f8f4;border:1px solid #dceade;border-radius:12px;padding:12px;color:#153729!important;font-size:15px;overflow-wrap:anywhere;text-decoration:none}.ko-top strong{margin-top:auto;padding-top:6px;color:#064428;font-size:17px}.ko-top small{font-size:14px;color:#44574d}.ko-top nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ko-top nav a{padding:12px 16px;border:1px solid #088023;border-radius:10px;background:#088023;color:white!important;font-size:16px;font-weight:700;text-align:center;text-decoration:none}.ko-top nav a+a{background:white;color:#086325!important}.ko-top a:hover{box-shadow:0 0 0 2px #088023}@container(min-width:780px){.ko-top>div{grid-template-columns:repeat(4,minmax(0,1fr))}}@container(max-width:460px){.ko-top nav a{width:100%}.ko-top>div>a{padding:9px;font-size:14px}.ko-top strong{font-size:15px}}#repair-prices{scroll-margin-top:100px}</style>"""
-    box+=EXCHANGE
+    if len(picked)>=4:
+        box=box[:box.index('<a href="'+POPUP+'"><span>Другая')]+box[box.index('</div><nav>'):]
+    if path=='/remont-telefonov/':
+        box=box.replace(lead,'Аккумулятор меняем от 15 минут, экран — от 30 минут. Цену согласуем до ремонта.')
+    box+='<div class="ke-short"><a href="/trade-in/">Trade-in</a> · <a href="/skupka/">Скупка техники</a></div>'
+    css+="""<style>.ko-top{margin:8px 0}.ko-top p{margin:0 0 8px;font-size:15px;line-height:1.35}.ko-top>div{gap:5px}.ko-top>div>a{padding:7px 10px;font-size:14px;line-height:1.22}.ko-top strong{font-size:15px;padding-top:3px}.ko-top small{font-size:12px}.ko-top nav{margin-top:8px}.ko-top nav a{padding:9px 12px;font-size:14px}.ke-short{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;font-size:14px}.ke-short a{color:inherit!important;text-decoration:underline}.kpc-h .ke-short,.kpc-h .ko-top p{color:white}.elementor-element-597fd65,.elementor-element-9dc0abd,.elementor-element-a6e6359,.elementor-element-f51dbea{display:none!important}@container(min-width:580px){.ko-top>div{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}}@container(max-width:460px){.ko-top nav a{width:auto;flex:1;padding:8px 5px;font-size:13px}}.ko-top nav a{display:flex;align-items:center;justify-content:center}</style>"""
     h=h.replace('</head>',EX_STYLE+css+'</head>',1)
     i=h.find('</h1>')+5
     m=re.search('<div class="kpc-b">.*?</div>',h[i:i+1300],re.S)
@@ -662,16 +783,16 @@ PHONE_BRAND_STYLE = """<style id="phone-brand-style">
 #phone-brands{background:#fff;border-radius:22px;padding:28px 20px;box-sizing:border-box}
 #phone-brands h2,#phone-brands p,#phone-brands a.kpm b{color:#394151}
 #phone-brands .kpm-g{grid-template-columns:repeat(7,minmax(0,1fr))}
-#phone-brands a.kpm{padding:0 0 10px;background:#fff;overflow:hidden}
-#phone-brands a.kpm>img{width:100%;height:166px;object-fit:contain;box-sizing:border-box;background:#fff!important;mix-blend-mode:normal}
+#phone-brands a.kpm{min-height:0;padding:0 0 6px;background:#fff;overflow:hidden}
+#phone-brands a.kpm>img{width:100%;height:104px;object-fit:contain;box-sizing:border-box;background:#fff!important;mix-blend-mode:normal}
 #phone-brands p{margin:18px 0 0}
 @media(max-width:1000px){#phone-brands .kpm-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:650px){#phone-brands{padding:18px 12px}#phone-brands .kpm-g{grid-template-columns:repeat(2,minmax(0,1fr))}#phone-brands a.kpm>img{height:136px}}
+@media(max-width:650px){#phone-brands{padding:18px 12px}#phone-brands .kpm-g{grid-template-columns:repeat(2,minmax(0,1fr))}#phone-brands a.kpm>img{height:84px}}
 </style>"""
 
 
 def inject(path, h):
-    return compact_call(offers(path,RU.enhance(path, DC.upgrade(path, _inject(path, h), CSS + M.CSS), POPUP)))
+    return compact_call(offers(path,RU.enhance(path, laptop(DC.upgrade(path, _inject(path, h), CSS + M.CSS),path), POPUP)))
 
 
 def _inject(path, h):
@@ -769,7 +890,7 @@ def pages(read):
     def render(path, h1, title, desc, body, chain, name):
         return make(tpl, a, b, path, h1, title, desc, CSS + M.CSS + body, chain, name)
     pages_all = out + list(DC.generate(out, render, POPUP, TEL, PH))
-    return [(path, compact_call(offers(path,RU.enhance(path, h, POPUP)))) for path, h in pages_all+list(exchange_pages(render))+list(fault_pages(render))+list(cooling_pages(render))]
+    return [(path, compact_call(offers(path,RU.enhance(path, laptop(h,path), POPUP)))) for path, h in pages_all+list(exchange_pages(render))+list(fault_pages(render,{p for p,h in pages_all}))+list(cooling_pages(render))]
 
 
 def menu():
