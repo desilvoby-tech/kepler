@@ -7,6 +7,7 @@ import os, html as H, json, re
 
 import model_pages as M
 import device_catalog as DC
+import repair_ui as RU
 
 DOMAIN = 'https://kepler.by'
 TEL, PH = '+375293213333', '+375 (29) 321-33-33'
@@ -473,7 +474,7 @@ PHONE_BRAND_STYLE = """<style id="phone-brand-style">
 
 
 def inject(path, h):
-    return DC.upgrade(path, _inject(path, h), CSS + M.CSS)
+    return RU.enhance(path, DC.upgrade(path, _inject(path, h), CSS + M.CSS), POPUP)
 
 
 def _inject(path, h):
@@ -568,7 +569,8 @@ def pages(read):
     out = [(path, DC.upgrade(path, page, CSS + M.CSS)) for path,page in out]
     def render(path, h1, title, desc, body, chain, name):
         return make(tpl, a, b, path, h1, title, desc, CSS + M.CSS + body, chain, name)
-    return out + list(DC.generate(out, render, POPUP, TEL, PH))
+    pages_all = out + list(DC.generate(out, render, POPUP, TEL, PH))
+    return [(path, RU.enhance(path, h, POPUP)) for path, h in pages_all]
 
 
 def menu():
