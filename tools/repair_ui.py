@@ -32,7 +32,14 @@ css = """<style id="kr-rates">
 .kr-row{display:grid;grid-template-columns:minmax(0,1fr) 126px 170px 123px;align-items:center;gap:12px;padding:15px 22px;border-bottom:1px solid #edf0f7}
 .kr-row:last-child{border:0}.kr-row small{color:#585f7c;font-size:14px}.kr-row strong{text-align:right;font-size:17px}
 .kr-rates .kr-book{font-size:14px;line-height:1.25;text-align:center;padding:11px 10px;border-radius:12px;text-decoration:none;font-weight:bold}
-.kr-rates .kr-level{color:#3325bb;font-weight:600}.kr-level:before{content:"";display:inline-block;width:9px;height:9px;background:#786ef7;border-radius:50%;margin-right:9px}
+.kr-rates .kr-label{display:flex;align-items:center;gap:12px;min-width:0;line-height:1.45;overflow-wrap:anywhere;white-space:normal}
+.kr-rates .kr-icon{flex:0 0 34px;width:34px;height:34px;padding:6px;border-radius:10px;background:#e9f6ec;color:#003d24;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kr-rates .kr-level{display:block;color:#003d24;font-size:17px;font-weight:700}
+.kr-rates .kr-note{display:block;margin-top:3px;color:#51655c;font-size:14px}
+#repair-prices h3,#repair-prices h4,#repair-prices .kr-row{height:auto;max-height:none;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.5}
+#repair-prices h4{display:flex;align-items:center;min-height:64px;padding:18px 22px 14px;font-size:18px;color:#003d24}
+#repair-prices .kr-row{min-height:76px}
+@media(max-width:760px){#repair-prices h4{min-height:62px;padding:16px 14px;font-size:17px}}
 .kr-rates [hidden]{display:none!important}.kr-rates .kr-book:hover,.kr-scope .kpc-h .kpc-a:not(.o):hover{background:#06651c}
 @media(max-width:760px){.kr-scope .kpc-h:has(.kpm-h img){grid-template-columns:1fr;padding:20px;gap:12px}.kr-scope .kpc-h .kpm-h img{height:170px}.kr-rates{padding:0 4px}.kr-row{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:14px}.kr-row>span{grid-column:1/-1}.kr-row strong{grid-row:2;grid-column:1;text-align:left}.kr-row small{grid-row:3;grid-column:1}.kr-row .kr-book{grid-row:2/4;grid-column:2;align-self:center}.kr-rates h3,.kr-rates h4{padding-left:14px}.kr-rates button{padding:9px 12px}}
 </style>"""
@@ -40,6 +47,32 @@ script = """<script>(function(){const box=document.getElementById('repair-prices
 
 def clean(s):
     return ' '.join(html.unescape(re.sub('<[^>]+>', ' ', s)).split())
+
+LEVELS={
+    'Эконом':('M5 18V12M12 18V8M19 18V4','Бюджетный вариант'),
+    'Стандарт':('M4 4H20V20H4ZM8 12L11 15L16 9','Баланс цены и качества'),
+    'Улучшенный':('M5 12L12 5L19 12M5 19L12 12L19 19','Уровень выше стандартного'),
+    'Премиум':('M3 9L7 4H17L21 9L12 20ZM3 9H21M9 9L12 20L15 9M9 9L12 4L15 9','Высшая категория в линейке'),
+    'Аналог':('M4 4H15V15H4ZM9 15V20H20V9H15','Совместимая запчасть'),
+    'Оригинал':('M12 2L21 6V12Q20 19 12 22Q4 19 3 12V6ZM8 12L11 15L16 9','Деталь производителя')
+}
+
+def rate_label(name,level):
+    if level:
+        path,note=LEVELS[level]
+        text=f'<span><span class="kr-level">{E(level)}</span><span class="kr-note">{E(note)}</span></span>'
+    else:
+        text='<span>'+E(name)+'</span>'
+        path=next((p for pattern,p in (
+            ('стекл|экран|диспле|матриц','M5 2H19V22H5ZM9 18H15M9 2L12 8L10 11L14 14'),
+            ('заряд|аккум|питани','M3 6H19V18H3ZM22 10V14M12 8L9 12H13L10 16'),
+            ('камер','M2 7H7L9 4H15L17 7H22V20H2ZM16 13A4 4 0 1 1 8 13A4 4 0 1 1 16 13'),
+            ('микрофон|динамик|звук','M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18'),
+            ('диагност','M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21'),
+            ('кнопк|корпус|крышк','M6 2H18V22H6ZM9 5H11V7H9ZM20 8V12'),
+            ('данных|настроек|программ','M8 6L2 12L8 18M16 6L22 12L16 18M14 4L10 20')
+        ) if re.search(pattern,name,re.I)), 'M14 6A5 5 0 0 0 7 12L2 17L6 21L11 16A5 5 0 0 0 18 9L15 12L11 8Z')
+    return f'<span class="kr-label"><svg class="kr-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="{path}"/></svg>{text}</span>'
 
 def panel(rows,popup,local=False):
     groups=defaultdict(list)
@@ -64,7 +97,7 @@ def panel(rows,popup,local=False):
             if tier and base!=previous:
                 out.append('<h4>'+E(base)+'</h4>')
             previous=base if tier else ''
-            label='<span class="kr-level">'+E(level)+'</span>' if tier else '<span>'+E(name)+'</span>'
+            label=rate_label(name,level if tier else None)
             out.append(f'<div class="kr-row">{label}<small>{E(term)}</small><strong>{E(value)}</strong><a class="kr-book" aria-label="Уточнить: {E(name)}" href="{E(popup)}">Уточнить</a></div>')
         out.append('</section>')
     return ''.join(out)+ '</div></section>'+script
