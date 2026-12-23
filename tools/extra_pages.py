@@ -436,6 +436,164 @@ def _photo(key, n=96):
     return ''
 
 
+
+EXCHANGE = """<div class="ke-exchange"><a href="/trade-in/"><b>Trade-in</b>Сдайте старое устройство и уменьшите стоимость ремонта.</a><a href="/skupka/"><b>Скупка техники</b>Продайте телефон, планшет или ноутбук с выплатой в день обращения.</a></div>"""
+EX_STYLE = """<style>.ke-exchange{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:18px 0}.ke-exchange a{background:#fff;border:1px solid #c9dfce;border-radius:12px;padding:14px;color:#304338!important;text-decoration:none;font-size:15px;line-height:1.45}.ke-exchange a:hover{border-color:#088023}.ke-exchange b{display:block;color:#053920;font-size:19px;margin-bottom:4px}</style>"""
+
+def exchange_pages(render):
+    for trade in (True,False):
+        path,label,heading,desc,action,detail=(
+            ('/trade-in/','Trade-in','Trade-in в Гомеле — скидка на ремонт за старую технику','Сдайте телефон, планшет или ноутбук в Kepler. Вычтем согласованную стоимость устройства из цены ремонта.','Оценить устройство','Если ремонт стоит 200 BYN, а старый телефон оценили в 70 BYN, к оплате останется 130 BYN. Это пример расчёта. Точную сумму назовём после осмотра.') if trade else
+            ('/skupka/','Скупка техники','Скупка телефонов, планшетов и ноутбуков в Гомеле','Продайте ненужную технику в Kepler без заказа ремонта. После осмотра и согласования цены выплатим деньги в день обращения.','Узнать цену выкупа','На цену влияют модель, объём памяти, состояние экрана и корпуса, работа аккумулятора и комплектация. Если устройство не включается, скажите об этом при обращении.'))
+        step='Вычтем стоимость принятого устройства из суммы за ремонт.' if trade else 'Если цена вас устроит, оформим выкуп и выплатим деньги в тот же день.'
+        body=f"""<main class="kpc"><nav class="kpc-c"><a href="/">Главная</a> › {label}</nav>
+<h1>{heading}</h1><p>{desc}</p><div class="kpc-b"><a class="kpc-a" href="{POPUP}">{action}</a><a class="kpc-a o" href="tel:+375293213333">Позвонить</a></div>
+<h2>Как проходит оценка</h2><ol><li>Назовите модель, объём памяти и известные неисправности.</li><li>Принесите устройство в Kepler по адресу Гомель, ул. Рогачёвская, 13. Мастер проверит технику и предложит цену.</li><li>{step}</li></ol>
+<h2>{'Как рассчитать доплату' if trade else 'От чего зависит цена'}</h2><p>{detail}</p>
+<h2>Как подготовить технику</h2><p>Сохраните фотографии, контакты и документы. После согласования цены выйдите из личных аккаунтов, удалите свои данные и извлеките SIM-карту и карту памяти. Пароли мастеру передавать не нужно.</p>
+<a href="{'/skupka/' if trade else '/trade-in/'}">{'Продать технику без ремонта' if trade else 'Зачесть стоимость техники в счёт ремонта'}</a></main>"""
+        page=render(path,heading,heading+' | Kepler',desc,body,[('Главная','/'),(label,path)],label)
+        yield path,page.replace('"serviceType": "Ремонт '+label+'"','"serviceType": "'+label+'"')
+
+FAULTS=[line.split('|') for line in """0|zamena-ekrana|Замена экрана|Замена экрана телефона|После падения появились полосы, трещины или пропали касания.|Проверим изображение и сенсор по всей площади. Если матрица цела, уточним возможность замены только стекла.|Тип дисплея и состояние рамки влияют на выбор модуля.
+0|zamena-akkumulyatora|Замена аккумулятора|Замена аккумулятора телефона|Заряд резко падает, телефон выключается на холоде или работает только с кабелем.|Проверим состояние батареи и потребление тока в режиме ожидания. После замены проверим зарядку.|Назовите модель и примерное время работы от полного заряда.
+0|razem-zaryadki|Ремонт разъёма зарядки|Ремонт разъёма зарядки телефона|Кабель выпадает или зарядка прерывается при движении штекера.|Проверим гнездо, контакты и нижнюю плату. Уточним, достаточно ли чистки или нужна пайка.|Возьмите с собой кабель, с которым возникает проблема.
+0|remont-kamery|Ремонт камеры|Ремонт камеры смартфона|Фото получаются мутными, фокус прыгает или при запуске камеры виден чёрный экран.|Проверим защитное стекло, автофокус и каждый модуль отдельно. После ремонта протестируем фото и видео.|Укажите, при каком увеличении появляется дефект и работает ли фронтальная камера.
+0|ne-vklyuchaetsya|Не включается|Ремонт телефона, который не включается|Телефон не реагирует на кнопку или вибрирует, но экран остаётся чёрным.|Проверим питание, кнопку запуска и вывод изображения. Если устройство зависает на логотипе, проверим загрузку системы.|Если важно сохранить фотографии, сообщите об этом перед диагностикой.
+0|proshivka|Прошивка телефонов|Прошивка телефонов|Смартфон перезагружается по кругу или завис после обновления.|Уточним версию устройства и проверим, можно ли восстановить систему без сброса. До переустановки обсудим риск потери данных.|Сообщите код модели и последнюю версию системы, если она известна.
+1|zamena-ekrana|Замена экрана|Замена экрана планшета|Стекло треснуло, часть изображения потемнела или сенсор срабатывает сам.|Проверим матрицу, сенсорный слой и геометрию корпуса. Определим, меняются ли стекло и дисплей отдельно.|Для подбора экрана нужен код модели с задней крышки.
+1|zamena-akkumulyatora|Замена аккумулятора|Замена аккумулятора планшета|Планшет отключается во время видео или быстро разряжается даже в ожидании.|Проверим ёмкость батареи и цепь зарядки. После установки проверим работу под нагрузкой.|Уточните диагональ и версию планшета с Wi-Fi или SIM-картой.
+1|razem-zaryadki|Ремонт разъёма зарядки|Ремонт разъёма зарядки планшета|Планшет не видит зарядное устройство или заряжается только под углом.|Осмотрим разъём, шлейф и крепления на плате. Проверим ток зарядки с совместимым адаптером.|Возьмите блок питания, чтобы проверить его вместе с планшетом.
+1|ne-vklyuchaetsya|Не включается|Ремонт планшета, который не включается|Планшет погас и не показывает индикатор зарядки.|Проверим аккумулятор, контроллер питания, подсветку и запуск платы. Согласуем ремонт по результатам измерений.|Уточните, был ли планшет долго разряжен или повреждён при падении.
+2|chistka|Чистка и замена термопасты|Чистка ноутбука и замена термопасты|Вентилятор шумит даже при работе в браузере, а в играх падает частота процессора.|Очистим радиатор и вентилятор, обновим термопасту и сравним температуры под нагрузкой.|Стоимость зависит от сложности разборки и состояния термопрокладок.
+2|zamena-matritsy|Замена матрицы|Замена матрицы ноутбука|На экране видны пятна, полосы или трещины.|Сравним изображение на встроенном и внешнем дисплеях, проверим шлейф. Подберём панель по разъёму, разрешению и частоте.|Уточните, есть ли сенсорный экран и какая частота обновления нужна.
+2|zamena-klaviatury|Замена клавиатуры|Замена клавиатуры ноутбука|Клавиши залипают, печатают дважды или не работает целый ряд.|Проверим шлейф и разъём. Уточним, можно ли заменить клавиатуру отдельно от верхней панели корпуса.|Укажите раскладку, цвет клавиш и наличие подсветки.
+2|zamena-akkumulyatora|Замена аккумулятора|Замена аккумулятора ноутбука|Ноутбук сразу выключается после отключения адаптера.|Сравним расчётную и фактическую ёмкость батареи, проверим адаптер и зарядную цепь.|Для подбора батареи нужна полная маркировка ноутбука с нижней крышки.
+2|ne-vklyuchaetsya|Не включается|Ремонт ноутбука, который не включается|Индикатор питания мигает или вентилятор останавливается сразу после запуска.|Проверим адаптер, входной разъём, линии питания платы и запуск оперативной памяти.|Принесите зарядное устройство и сообщите, как ведут себя индикаторы.
+3|ne-vklyuchaetsya|Не включается|Ремонт компьютера, который не включается|Системный блок не реагирует на кнопку или запускается без изображения.|Проверим кнопку корпуса, блок питания, память и видеовыход. Поочерёдно протестируем компоненты.|Расскажите, меняли ли комплектующие перед поломкой.
+3|chistka|Чистка от пыли|Чистка компьютера от пыли|Системный блок стал шумнее, а при нагрузке компьютер замедляется.|Очистим фильтры, вентиляторы и радиаторы. Проверим воздушный поток и нагрев процессора.|Уточните тип охлаждения и нужна ли отдельная чистка видеокарты.
+3|zamena-videokarty|Замена видеокарты|Замена видеокарты компьютера|На мониторе появляются артефакты или нужна более мощная графика для игр.|Проверим совместимость карты с корпусом, платой и блоком питания. Установим драйвер и проверим изображение под нагрузкой.|Укажите модели старой и новой карт, мощность блока питания.
+3|ustanovka-windows|Установка Windows|Установка Windows на стационарный компьютер|Собрали новый ПК или хотите перенести систему на SSD.|Проверим совместимость оборудования, согласуем раздел для установки, установим систему и драйверы устройств.|Заранее укажите, какие файлы сохранить и какая редакция Windows нужна.
+3|vosstanovlenie-dannyh|Восстановление данных|Восстановление данных с дисков компьютера|Пропали папки, раздел стал недоступен или компьютер перестал видеть накопитель.|Оценим состояние диска и возможность чтения. Согласуем список приоритетных файлов и носитель для копии.|Не записывайте новые файлы на исходный диск. Возможность восстановления зависит от состояния носителя.
+4|yandeks-stanciya-ne-rabotaet|Не работает Яндекс Станция|Ремонт Яндекс Станции|Колонка не запускается, теряет сеть или не слышит голос.|Проверим блок питания, подключение к Wi-Fi, микрофоны и динамики. Отделим сбой настройки от аппаратной неисправности.|Назовите версию Станции и цвет светового индикатора.
+4|drift-stikov|Дрифт стиков геймпада|Устранение дрифта стиков геймпада|Персонаж движется или камера поворачивается без касания стика.|Измерим отклонение от центра и диапазон движения. После ремонта проверим калибровку обеих осей.|Укажите модель контроллера и какой стик уводит в сторону.
+4|chistka-playstation-xbox|Чистка PlayStation и Xbox|Чистка PlayStation и Xbox|В вентиляционных отверстиях видна пыль, приставка громче работает во время игры.|Очистим канал охлаждения, радиатор и вентилятор. Проверим работу приставки после сборки.|Укажите поколение и ревизию консоли. От них зависят разборка и выбор термоинтерфейса.
+4|ekran-steam-deck|Замена экрана Steam Deck|Замена экрана Steam Deck|После удара на дисплее появились тёмные участки или пропала реакция на касания.|Проверим шлейф и сенсор. Подберём совместимый дисплей и протестируем яркость, изображение и касания.|Уточните версию LCD или OLED и тип покрытия экрана.
+4|peregrev-i-shum|Перегрев и шум|Диагностика перегрева и шума игровых приставок|Консоль выдаёт предупреждение о перегреве, выключается или слышен скрежет.|Проверим обороты вентилятора, люфт подшипника и контакт радиатора. Определим, поможет ли обслуживание или нужна замена вентилятора.|Сообщите, через сколько минут возникает шум и в каких играх он заметнее.""".splitlines()]
+
+def fault_nav(gi,skip=''):
+    links=''.join(f'<a href="{GROUPS[gi][1]}{slug}/">{label}</a>' for i,slug,label,*_ in FAULTS if int(i)==gi and slug!=skip)
+    if not links:return ''
+    return EX_STYLE+f'<h2>{"Другие частые поломки" if skip else "Выберите услугу"}</h2><nav class="ke-exchange" aria-label="Частые поломки">{links}</nav>'
+
+def fault_pages(render):
+    for i,slug,label,service,lead,check,tip in FAULTS:
+        gi=int(i)
+        group,root=GROUPS[gi][:2]
+        path=root+slug+'/'
+        heading=service+' в Гомеле'
+        desc=heading+'. '+lead+' Узнайте стоимость и сроки в Kepler.'
+        body=f"""<main class="kpc"><nav class="kpc-c"><a href="/">Главная</a> › <a href="{root}">{group}</a> › {label}</nav>
+<h1>{heading}</h1><p>{lead}</p>
+<div class="kpc-b"><a class="kpc-a" href="{POPUP}">Узнать стоимость ремонта</a><a class="kpc-a o" href="tel:{TEL}">Позвонить</a></div>
+<h2>Что проверит мастер</h2><p>{check}</p>
+<h2>Стоимость и сроки</h2><p>{tip} Мастер уточнит объём работ, стоимость деталей и срок до начала ремонта.</p>
+<p><a href="{root}">Выбрать устройство в разделе «{group}»</a></p>
+{fault_nav(gi,slug)}{EXCHANGE}</main>"""
+        page=render(path,heading,heading+' | Kepler',desc,body,[('Главная','/'),(group,root),(label,path)],service)
+        yield path,page.replace('"serviceType": "Ремонт '+service+'"','"serviceType": "'+service+'"')
+
+def offers(path,h):
+    if 'id="repair-prices"' not in h or path not in RU.pages:return h
+    rows=[RU.rates[i] for i in RU.pages[path]]
+    priorities=[('замена разъема питания (без','Замена разъёма без пайки'),('чистка системы охлаждения,','Чистка и термопаста'),('установка операционной системы windows','Установка Windows')] if path.startswith('/remont-noutbukov/') else []
+    picked={}
+    for prefix,title in priorities+[('',None)]:
+        for group,name,term,value in rows:
+            if len(picked)>=3:break
+            if group in picked or not name.lower().startswith(prefix) or 'BYN' not in value or len(name)>85 and not title:continue
+            picked[group]=(title or name,term,value)
+            if title:break
+    if not picked:return h
+    cards=''.join(f'<a href="#repair-prices"><span>{E(n)}</span><strong>{E(v)}</strong><small>{E(t)}</small></a>' for n,t,v in picked.values())
+    lead='Уточните стоимость работы и запчастей до ремонта.'
+    if priorities and len(picked)==3 and list(picked.values())[0][0]==priorities[0][1] and list(picked.values())[1][0]==priorities[1][1] and all(t=='от 1 часа' for n,t,v in list(picked.values())[:2]):
+        lead='Чистка и замена разъёма питания занимают от часа каждая. Стоимость запчастей согласуем до ремонта.'
+    box=f'<div class="ko-top"><p>{lead}</p><div>{cards}<a href="{POPUP}"><span>Другая неисправность</span><strong>Уточнить стоимость</strong><small>После диагностики</small></a></div><nav><a href="{POPUP}">Узнать стоимость ремонта</a><a href="#repair-prices">Смотреть цены</a></nav></div>'
+    css="""<style>.ko-top{margin:16px 0;max-width:100%;text-align:left;color:#1f2937;line-height:1.35;font-size:16px;container-type:inline-size}.ko-top>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ko-top>div>a{display:flex;flex-direction:column;background:#f3f8f4;border:1px solid #dceade;border-radius:12px;padding:12px;color:#153729!important;font-size:15px;overflow-wrap:anywhere;text-decoration:none}.ko-top strong{margin-top:auto;padding-top:6px;color:#064428;font-size:17px}.ko-top small{font-size:14px;color:#44574d}.ko-top nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ko-top nav a{padding:12px 16px;border:1px solid #088023;border-radius:10px;background:#088023;color:white!important;font-size:16px;font-weight:700;text-align:center;text-decoration:none}.ko-top nav a+a{background:white;color:#086325!important}.ko-top a:hover{box-shadow:0 0 0 2px #088023}@container(min-width:780px){.ko-top>div{grid-template-columns:repeat(4,minmax(0,1fr))}}@container(max-width:460px){.ko-top nav a{width:100%}.ko-top>div>a{padding:9px;font-size:14px}.ko-top strong{font-size:15px}}#repair-prices{scroll-margin-top:100px}</style>"""
+    box+=EXCHANGE
+    h=h.replace('</head>',EX_STYLE+css+'</head>',1)
+    i=h.find('</h1>')+5
+    m=re.search('<div class="kpc-b">.*?</div>',h[i:i+1300],re.S)
+    if m:return h[:i+m.start()]+box+h[i+m.end():]
+    return h[:i]+box+h[i:]
+
+def compact_call(h):
+    button = ('<div class="kepler-call" style="text-align:center;padding:12px 0">'
+              '<a href="tel:+375293213333" style="display:inline-flex;align-items:center;gap:8px;'
+              'background:#088023;color:white;font:600 16px/1.3 Arial,sans-serif;'
+              'padding:12px 24px;border-radius:12px;text-decoration:none">'
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+              'stroke-width="2" aria-hidden="true"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-3 1Q4 19 3 6q0-3 1-3Z"/></svg>'
+              'Позвонить</a></div>')
+    return re.sub(r'<footer\b[^>]*elementor-element-344852d6[^>]*>.*?</footer>',lambda _:button,h,count=1,flags=re.S)
+
+TAB_ROOT = '/remont-planshetov/'
+def tablet_index():
+    aliases = {'ipad112025':'ipad11a162025','ipadmini7':'ipadminia17pro2024',
+               'ipadpro105':'ipadpro1052017','ipadpro97':'ipadpro972016',
+               'x210':'galaxytaba9plussmx210',
+               'honorpadx7wifi':'honorpadx7','honorpadx9':'honorpadx9elnw09',
+               'huaweimediapadt3':'mediapadt3','huaweimatepadse11wifilte':'huaweimatepadse11',
+               'xiaomiredmipadsewifi':'xiaomiredmipadse','xiaomiredmipadprowifi5g':'xiaomiredmipadpro',
+               'realmepadminiwifilte':'realmepadmini'}
+    for dest,(parent,n,photo,exists,key) in list(DC.devices.items()):
+        if parent.startswith(TAB_ROOT) and re.fullmatch(r'iPad (?:Air|mini) \d \(\d{4}\)',n):
+            aliases[DC.norm(n.split(' (')[0])] = key
+    parts = {}
+    names = [r['n'] for r in M.TABS] + _LENOVO.split(';') + [n for _,group in _IPAD for n in group.split(';')]
+    shop = {r['n']:r for r in M.TABS}
+    for n in names:
+        if n.startswith(('iPad Air 11 (M2','iPad Air 13 (M2')):
+            continue  # M2 and M3 have individual pages
+        brand = n.split()[0].lower()
+        if brand=='poco':brand='xiaomi'
+        parent=TAB_ROOT+brand+'/'
+        if parent not in DC.brands:continue
+        key=DC.norm(n)
+        dest=DC.by_name.get(('remont-planshetov',aliases.get(key,key)))
+        if not dest:
+            slug=re.sub('[^a-z0-9]+','-',n.lower().replace('+','-plus-')).strip('-')
+            dest=parent+slug+'/'
+            if dest not in DC.devices:
+                k=M.REAL.get(n.lower().replace('samsung ','galaxy ',1).replace('galaxy galaxy ','galaxy '))
+                file=k+'.webp' if k and _photo(k) else ''
+                DC.devices[dest]=[parent,n,file,False,key]
+                DC.by_parent[parent].append(dest)
+        DC.by_name['remont-planshetov',key]=dest
+        if n in shop:parts[dest]=shop[n]
+    return parts
+
+TAB_PARTS=tablet_index()
+
+def tablet_picker(slug):
+    items=[]
+    for path,(parent,name,photo,_,_) in DC.devices.items():
+        if not parent.startswith(TAB_ROOT):continue
+        b=parent.split('/')[2]
+        if slug=='lenovo-huawei' and b in ('ipad','samsung'):continue
+        if slug not in ('','lenovo-huawei') and b!=slug:continue
+        pic=DC.image(photo,name) or f'<svg class="kpm-ph" viewBox="0 0 220 190" aria-hidden="true">{ART["tablet"]}</svg>'
+        part=TAB_PARTS.get(path)
+        small=''
+        if part:
+            small=' · '.join(f'{t} от {M.p2(part["lo"][key])} BYN' for key,t in [('screen','Экран'),('battery','АКБ')] if key in part.get('lo',{}))
+            if small:small='Деталь: '+small
+        tile=M.card(name,path,small,pic)
+        items.append((name,DC.brands[parent][0],False,tile))
+    items.sort(key=lambda i:(i[1],M.nat(i[0])))
+    return '<h2>Выберите модель планшета</h2>'+M.CSS+M.picker(items,'Поиск по модели или коду планшета')
+
 def lists(gi, slug):
     """Поиск по моделям на страницах планшетов, ноутбуков и гаджетов (у телефонов — M.grid)."""
     def plain(groups, art=None, photos=None):
@@ -449,13 +607,7 @@ def lists(gi, slug):
         return [(r['n'], s, False, M.extra(r, POPUP, _photo(M.REAL.get(r['n'].lower().replace('samsung ', 'galaxy ', 1).replace('galaxy galaxy ', 'galaxy ')), 160) or pic or None)) for r in L]
     items = []
     if gi == 1:
-        ipad, sam = plain(_IPAD, photos=_IPAD_PHOTO), shop('Samsung', 'Samsung', TAB_SHOP_PHOTO['Samsung'])
-        rest = (shop('Huawei|Honor', 'Huawei и Honor', TAB_SHOP_PHOTO['Huawei и Honor']) + shop('Xiaomi|Redmi|Poco', 'Xiaomi', TAB_SHOP_PHOTO['Xiaomi'])
-                + shop('(?!Samsung|Huawei|Honor|Xiaomi|Redmi|Poco)', 'Другие', TAB_SHOP_PHOTO['Другие']) + plain([('Lenovo', _LENOVO)], photos=_LENOVO_TAB_PHOTO))
-        if slug == 'ipad': items = ipad
-        elif slug == 'samsung': items = [(n, 'Samsung', p, h) for n, _, p, h in sam]
-        elif slug == 'lenovo-huawei': items = rest
-        else: items = [(n, 'iPad', p, h) for n, _, p, h in ipad] + sam + rest
+        return tablet_picker(slug)
     elif gi == 2 and slug in LAPTOPS: items = plain(LAPTOPS[slug], photos=LAPTOP_PHOTO.get(slug))
     elif (gi, slug) in OTHER: items = plain(OTHER[gi, slug], photos=OTHER_PHOTO.get((gi, slug)))
     return ('<h2>Выберите модель</h2>' + M.CSS + M.picker(items)) if items else ''
@@ -474,7 +626,7 @@ PHONE_BRAND_STYLE = """<style id="phone-brand-style">
 
 
 def inject(path, h):
-    return RU.enhance(path, DC.upgrade(path, _inject(path, h), CSS + M.CSS), POPUP)
+    return compact_call(offers(path,RU.enhance(path, DC.upgrade(path, _inject(path, h), CSS + M.CSS), POPUP)))
 
 
 def _inject(path, h):
@@ -492,17 +644,18 @@ def _inject(path, h):
     for gi, g in enumerate(GROUPS):
         if g[3] and path == g[1]:
             m = re.search(r'<footer\s[^>]*data-elementor-type="footer"', h)
-            t = {0: 'Ремонт телефонов по брендам', 2: 'Ремонт ноутбуков по брендам', 3: 'Что ещё ремонтируем'}[gi]
+            t = {0: 'Ремонт телефонов по брендам', 2: 'Ремонт ноутбуков по брендам', 3: 'Выберите тип компьютера или устройство'}[gi]
             if gi == 0:
                 sections = list(re.finditer(r'<section class="elementor-section elementor-top-section', h))
                 start = next((x.start() for x in reversed(sections) if x.start() < h.find('Бренд телефона')), None)
                 stop = next((x.start() for x in reversed(sections) if x.start() < h.find('Частые поломки телефонов')), None)
-                grid = f'{CSS}{PHONE_BRAND_STYLE}<div class="kpc" id="phone-brands"><h2>{t}</h2>{cards(gi)}'
+                grid = f'{CSS}{PHONE_BRAND_STYLE}<div class="kpc" id="phone-brands"><h2>{t}</h2>{cards(gi)}{fault_nav(gi)}'
                 if start is not None and stop is not None and h.find('<h1') < start < stop and 'Blackview' in h[start:stop] and 'Samsung' in h[start:stop]:
                     return h[:start] + grid + '</div>' + h[stop:]
                 first = next((x for x in sections if x.start() > h.find('<h1')), m)
                 return h[:first.start()] + grid + '</div>' + h[first.start():]
-            return h[:m.start()] + f'{CSS}<div class="kpc"><h2>{t}</h2>{cards(gi)}</div>' + h[m.start():]
+            pos=next((x.start() for x in re.finditer('<section class="elementor-section elementor-top-section',h) if x.start()>h.index('</h1>')),m.start())
+            return h[:pos]+f'{CSS}<div class="kpc"><h2>{t}</h2>{cards(gi)}{fault_nav(gi)}</div>'+h[pos:]
     return h
 
 
@@ -549,13 +702,14 @@ def pages(read):
         body = f'''{CSS}<div class="kpc" role="main"><nav class="kpc-c" aria-label="Путь">{crumbs}</nav>
 <div class="kpc-h"><div><h1>{E(h1)}</h1><p>{E(lead)}</p><div class="kpc-b"><a class="kpc-a" href="{POPUP}">Заказать ремонт</a><a class="kpc-a o" href="tel:{TEL}">{PH}</a></div></div><svg viewBox="0 0 220 190" aria-hidden="true">{ART[art or g[2]]}</svg></div>
 {('<h2>Выберите модель</h2>' + M.CSS + M.grid(p[1], popup=POPUP)) if gi == 0 and (p[1] in M.by or any(r['b'] == p[1] for r in M.MORE)) else ''}
+{('<h2>Выберите устройство</h2>'+cards(gi,u)+fault_nav(gi)) if u==g[1] else ''}
 {lists(gi, p[1])}
 <h2>Частые поломки</h2><div class="kpc-g">{''.join(f'<div><h3>{E(x)}</h3><p>{E(y)}</p></div>' for x, y in faults)}</div>
 <h2>Какие модели ремонтируем</h2><p>{E(models)}.</p><p>{E(note)}</p>
 <h2>Сколько стоит</h2>{pr}
 <h2>Как проходит ремонт</h2><p>1. Позвоните или <a href="#online-zapis">запишитесь онлайн</a>. 2. Привезите устройство на ул. Рогачёвскую, 13 (Пн–Пт 10:00–18:30, Сб–Вс 10:00–16:00) или вызовите курьера. 3. Мастер находит причину, вы согласуете цену. 4. Ремонтируем, проверяем и выдаём с гарантией до 2 лет, срок зависит от вида работ.</p>
 <h2>Вопросы и ответы</h2>{''.join(f'<details><summary>{E(q)}</summary><p>{E(x)}</p></details>' for q, x in faq)}
-<h2>{'Выберите устройство' if u == g[1] else 'Другие разделы'}</h2>{cards(gi, u)}</div>'''
+{('<h2>Другие разделы</h2>'+cards(gi,u)) if u!=g[1] else ''}</div>'''
         h = make(tpl, a, b, u, h1, title, desc, body, chain, what)
         out.append((u, h))
     rows = prices(read, 'remont-telefonov')
@@ -570,7 +724,7 @@ def pages(read):
     def render(path, h1, title, desc, body, chain, name):
         return make(tpl, a, b, path, h1, title, desc, CSS + M.CSS + body, chain, name)
     pages_all = out + list(DC.generate(out, render, POPUP, TEL, PH))
-    return [(path, RU.enhance(path, h, POPUP)) for path, h in pages_all]
+    return [(path, compact_call(offers(path,RU.enhance(path, h, POPUP)))) for path, h in pages_all+list(exchange_pages(render))+list(fault_pages(render))]
 
 
 def menu():
