@@ -399,6 +399,10 @@ APPLIANCE_PHOTO = {'remont-myasorubok': 'myasorubka', 'remont-pylesosov': 'pyles
                     'remont-medtehniki': 'tonometr', 'remont-torgovogo-oborudovaniya': 'torgovoe-oborudovanie', 'remont-elektrotransporta': 'elektrosamokat'}
 
 
+# плитки, где вместо значка-заглушки стоит логотип бренда (assets/dev/logo-<бренд>.svg)
+LOGO_TILE = {'lenovo', 'meizu', 'sony', 'oppo', 'oneplus', 'google'}
+
+
 def cards(gi, skip=''):
     """Плитки с картинкой: у брендов телефонов — фото модели, у остальных — рисунок раздела."""
     art = {url(p): p[4] for p in P}
@@ -407,6 +411,7 @@ def cards(gi, skip=''):
         k = u.rstrip('/').rsplit('/', 1)[1]
         ph = BRAND_PHOTO.get(k) if gi in (0, 2, 3) else (APPLIANCE_PHOTO.get(k) if gi == 5 else None)
         if ph: return f'<img src="/assets/dev/{ph}.webp" width="160" height="160" alt="">'
+        if gi == 0 and k in LOGO_TILE: return f'<img src="/assets/dev/logo-{k}.svg" width="160" height="160" alt="">'   # логотип бренда с e-group.by, 23.12.2026
         if gi == 0 and os.path.exists(os.path.join(M.ROOT, 'assets', 'dev', f'd-{k}.svg')): return M.dev(k, k, '', 160).replace(' loading="lazy"', '')
         return M.TH(r[0], '', 160) if r else f'<svg viewBox="0 0 220 190" aria-hidden="true">{ART[art.get(u) or GROUPS[gi][2]]}</svg>'
     return M.CSS + '<div class="kpm-g">' + ''.join(f'<a class="kpm" href="{DOMAIN}{u}">{pic(u)}<b>{E(n)}</b></a>' for n, u in links(gi, skip)) + '</div>'
