@@ -6,6 +6,7 @@
 import os, html as H, json, re
 
 import model_pages as M
+import device_catalog as DC
 
 DOMAIN = 'https://kepler.by'
 TEL, PH = '+375293213333', '+375 (29) 321-33-33'
@@ -334,6 +335,7 @@ HAVE = [('iPhone', 'remont-aifonov-v-gomele'), ('Samsung', 'samsung'), ('Xiaomi 
 
 def links(gi, skip=''):
     old = [(n, GROUPS[0][1] + u + '/') for n, u in HAVE] if gi == 0 else []
+    old += [(n, path) for path,(n,photo,exists) in DC.brands.items() if not exists and path.startswith(GROUPS[gi][1])]
     return [x for x in old + [(p[2], url(p)) for p in P if p[0] == gi] if x[1] not in (skip, GROUPS[gi][1])]
 
 
@@ -384,6 +386,8 @@ def cards(gi, skip=''):
         r = M.by.get(u.rstrip('/').rsplit('/', 1)[1]) if gi == 0 else None
         k = u.rstrip('/').rsplit('/', 1)[1]
         ph = (APPLIANCE_PHOTO if gi == 5 else CATEGORY_PHOTO.get(gi, {})).get(k)
+        if u in DC.brands and DC.brands[u][1]:
+            return DC.image(DC.brands[u][1], DC.brands[u][0])
         if ph: return f'<img src="/assets/dev/{ph}.webp?v=eg3" width="160" height="160" loading="lazy" alt="">'
         if gi == 0 and os.path.exists(os.path.join(M.ROOT, 'assets', 'dev', f'd-{k}.svg')): return M.dev(k, k, '', 160)
         return M.TH(r[0], '', 160) if r else f'<svg viewBox="0 0 220 190" aria-hidden="true">{ART[art.get(u) or GROUPS[gi][2]]}</svg>'
@@ -469,6 +473,10 @@ PHONE_BRAND_STYLE = """<style id="phone-brand-style">
 
 
 def inject(path, h):
+    return DC.upgrade(path, _inject(path, h), CSS + M.CSS)
+
+
+def _inject(path, h):
     """Ссылки на бренды внизу старых страниц «Телефоны», «Ноутбуки», «Компьютеры»."""
     if path == '/remont-telefonov/remont-aifonov-v-gomele/':  # 22.12.2026: смарт-часы не ремонтируем
         h, n = re.subn(r'<li><strong>Ремонт Apple Watch:</strong>.{0,3}Восстановление работоспособности умных часов\.</li>', '', h)
@@ -490,7 +498,7 @@ def inject(path, h):
                 stop = next((x.start() for x in reversed(sections) if x.start() < h.find('Частые поломки телефонов')), None)
                 grid = f'{CSS}{PHONE_BRAND_STYLE}<div class="kpc" id="phone-brands"><h2>{t}</h2>{cards(gi)}'
                 if start is not None and stop is not None and h.find('<h1') < start < stop and 'Blackview' in h[start:stop] and 'Samsung' in h[start:stop]:
-                    return h[:start] + grid + '<p>Другие бренды: Vivo, OnePlus, TCL, Blackview, Google, Wiko.</p></div>' + h[stop:]
+                    return h[:start] + grid + '</div>' + h[stop:]
                 first = next((x for x in sections if x.start() > h.find('<h1')), m)
                 return h[:first.start()] + grid + '</div>' + h[first.start():]
             return h[:m.start()] + f'{CSS}<div class="kpc"><h2>{t}</h2>{cards(gi)}</div>' + h[m.start():]
@@ -557,7 +565,10 @@ def pages(read):
             if k in r['k']:
                 h1, title, desc, body, chain = M.service(r, k, rows, POPUP, TEL, PH, DOMAIN)
                 out.append((M.spath(r, k), make(tpl, a, b, M.spath(r, k), h1, title, desc, CSS + M.CSS + body, chain, r['n'])))
-    return out
+    out = [(path, DC.upgrade(path, page, CSS + M.CSS)) for path,page in out]
+    def render(path, h1, title, desc, body, chain, name):
+        return make(tpl, a, b, path, h1, title, desc, CSS + M.CSS + body, chain, name)
+    return out + list(DC.generate(out, render, POPUP, TEL, PH))
 
 
 def menu():
