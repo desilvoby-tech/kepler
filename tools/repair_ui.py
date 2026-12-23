@@ -17,14 +17,14 @@ css = """<style id="kr-rates">
 .kr-scope .kpc-h h1{font-size:clamp(26px,3vw,38px);line-height:1.13;color:#111536!important}
 .kr-scope .kpc-h:has(.kpm-h img) p{color:#4b5270!important}
 .kr-scope .kpc-h:not(:has(.kpm-h img)) h1{color:white!important}
-.kr-scope .kpc-h .kpc-a:not(.o),.kr-rates .kr-book{background:#3022ca;color:white;border:0}
+.kr-scope .kpc-h .kpc-a:not(.o),.kr-rates .kr-book{background:#088023;color:white;border:0}
 .kr-rates{box-sizing:border-box;max-width:1168px;margin:32px auto;padding:0 12px;color:#121740;font:16px/1.45 Arial,sans-serif;scroll-margin-top:96px}
 .kr-rates *{box-sizing:border-box}
 .kr-rates h2{color:#101337;font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
 .kr-rates p{color:#545974;margin:8px 0 20px;font-size:16px;max-width:850px}
 .kr-rates .kr-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}
-.kr-rates button{font:600 14px/1.25 Arial,sans-serif;color:#25295a;background:#f1f3fc;border:1px solid #e4e6f4;border-radius:24px;padding:11px 16px;cursor:pointer;min-height:42px}
-.kr-rates button:hover,.kr-rates button[aria-pressed=true],.kr-rates .kr-book:hover{background:#3022ca;color:#fff}
+.kr-rates button{font:600 14px/1.25 Arial,sans-serif;color:#07651d;background:#f1faf3;border:1px solid #cce5d1;border-radius:24px;padding:11px 16px;cursor:pointer;min-height:42px}
+.kr-rates button:hover,.kr-rates button[aria-pressed=true],.kr-rates .kr-book:hover{background:#088023;color:#fff}
 .kr-rates :focus-visible{outline:3px solid #00776a;outline-offset:3px}
 .kr-list{border:1px solid #dfe3ef;border-radius:22px;overflow:hidden;background:white}
 .kr-rates h3{background:#f3f5ff;color:#181d4a;font-size:19px;line-height:1.25;margin:0;padding:16px 22px}
@@ -33,7 +33,7 @@ css = """<style id="kr-rates">
 .kr-row:last-child{border:0}.kr-row small{color:#585f7c;font-size:14px}.kr-row strong{text-align:right;font-size:17px}
 .kr-rates .kr-book{font-size:14px;line-height:1.25;text-align:center;padding:11px 10px;border-radius:12px;text-decoration:none;font-weight:bold}
 .kr-rates .kr-level{color:#3325bb;font-weight:600}.kr-level:before{content:"";display:inline-block;width:9px;height:9px;background:#786ef7;border-radius:50%;margin-right:9px}
-.kr-rates [hidden]{display:none!important}.kr-rates .kr-book:hover{background:#17105d}
+.kr-rates [hidden]{display:none!important}.kr-rates .kr-book:hover,.kr-scope .kpc-h .kpc-a:not(.o):hover{background:#06651c}
 @media(max-width:760px){.kr-scope .kpc-h:has(.kpm-h img){grid-template-columns:1fr;padding:20px;gap:12px}.kr-scope .kpc-h .kpm-h img{height:170px}.kr-rates{padding:0 4px}.kr-row{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:14px}.kr-row>span{grid-column:1/-1}.kr-row strong{grid-row:2;grid-column:1;text-align:left}.kr-row small{grid-row:3;grid-column:1}.kr-row .kr-book{grid-row:2/4;grid-column:2;align-self:center}.kr-rates h3,.kr-rates h4{padding-left:14px}.kr-rates button{padding:9px 12px}}
 </style>"""
 script = """<script>(function(){const box=document.getElementById('repair-prices');if(!box)return;const nav=box.querySelector('.kr-tabs');if(!nav)return;nav.hidden=false;nav.addEventListener('click',function(e){const btn=e.target.closest('button[data-tab]');if(!btn)return;nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));box.querySelectorAll('[data-group]').forEach(s=>s.hidden=btn.dataset.tab!=='all'&&s.dataset.group!==btn.dataset.tab)})})();</script>"""
