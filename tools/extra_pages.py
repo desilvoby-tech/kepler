@@ -379,7 +379,7 @@ def cards(gi, skip=''):
         r = M.by.get(u.rstrip('/').rsplit('/', 1)[1]) if gi == 0 else None
         k = u.rstrip('/').rsplit('/', 1)[1]
         ph = BRAND_PHOTO.get(k) if gi in (0, 2, 3) else (APPLIANCE_PHOTO.get(k) if gi == 5 else None)
-        if ph: return f'<img src="/assets/dev/{ph}.webp" width="160" height="160" loading="lazy" alt="">'
+        if ph: return f'<img src="/assets/dev/{ph}.webp?v=eg3" width="160" height="160" loading="lazy" alt="">'
         if gi == 0 and os.path.exists(os.path.join(M.ROOT, 'assets', 'dev', f'd-{k}.svg')): return M.dev(k, k, '', 160)
         return M.TH(r[0], '', 160) if r else f'<svg viewBox="0 0 220 190" aria-hidden="true">{ART[art.get(u) or GROUPS[gi][2]]}</svg>'
     return M.CSS + '<div class="kpm-g">' + ''.join(f'<a class="kpm" href="{DOMAIN}{u}">{pic(u)}<b>{E(n)}</b></a>' for n, u in links(gi, skip)) + '</div>'
@@ -422,7 +422,7 @@ OTHER_PHOTO = {(3, 'imac-monobloki'): {'iMac': 'imac', 'Моноблоки': 'mo
 def _photo(key, n=96):
     """<img> реальным фото серии (assets/dev/<key>.webp), если файл существует, иначе пусто."""
     if key and os.path.exists(os.path.join(M.ROOT, 'assets', 'dev', f'{key}.webp')):
-        return f'<img src="/assets/dev/{key}.webp" width="{n}" height="{n}" loading="lazy" alt="">'
+        return f'<img src="/assets/dev/{key}.webp?v=eg3" width="{n}" height="{n}" loading="lazy" alt="">'
     return ''
 
 
