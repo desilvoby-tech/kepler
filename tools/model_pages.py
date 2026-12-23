@@ -134,6 +134,20 @@ REAL.update({
     "honor magicbook": "eg-honormagicbook"
 })
 
+# Дополнительные фото (Onliner/e-group, 23.12.2026): только для моделей, которых нет выше.
+REAL.update({
+    "honor x9 5g": "honor-x9-5g",
+    "honor x9d 5g": "honor-x9d-5g",
+    "infinix note 40 pro 4g": "infinix-note-40-pro-4g",
+    "realme 11 4g": "realme-11-4g",
+    "tecno pova 6 4g": "tecno-pova-6-4g",
+    "tecno spark 30c 4g": "tecno-spark-30c-4g",
+    "poco m6 4g": "poco-m6-4g",
+    "xiaomi redmi a2": "xiaomi-redmi-a2",
+    "xiaomi redmi note 11 pro 4g": "xiaomi-redmi-note-11-pro-4g"
+})
+
+
 def dev(name, b, alt='', n=320):
     k = REAL.get(re.sub(r'^(apple|samsung) ', '', name.lower().strip()))
     if not k: k = 'd-' + (b if os.path.exists(os.path.join(os.path.dirname(__file__), '..', 'assets', 'dev', f'd-{b}.svg')) else 'phone')
