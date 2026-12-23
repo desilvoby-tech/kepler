@@ -472,6 +472,15 @@ def inject(path, h):
         if g[3] and path == g[1]:
             m = re.search(r'<footer\s[^>]*data-elementor-type="footer"', h)
             t = {0: 'Ремонт телефонов по брендам', 2: 'Ремонт ноутбуков по брендам', 3: 'Что ещё ремонтируем'}[gi]
+            if gi == 0:
+                sections = list(re.finditer(r'<section class="elementor-section elementor-top-section', h))
+                start = next((x.start() for x in reversed(sections) if x.start() < h.find('Бренд телефона')), None)
+                stop = next((x.start() for x in reversed(sections) if x.start() < h.find('Частые поломки телефонов')), None)
+                grid = f'{CSS}<div class="kpc" id="phone-brands"><h2>{t}</h2>{cards(gi)}'
+                if start is not None and stop is not None and h.find('<h1') < start < stop and 'Blackview' in h[start:stop] and 'Samsung' in h[start:stop]:
+                    return h[:start] + grid + '<p>Другие бренды: Vivo, OnePlus, TCL, Blackview, Google, Wiko.</p></div>' + h[stop:]
+                first = next((x for x in sections if x.start() > h.find('<h1')), m)
+                return h[:first.start()] + grid + '</div>' + h[first.start():]
             return h[:m.start()] + f'{CSS}<div class="kpc"><h2>{t}</h2>{cards(gi)}</div>' + h[m.start():]
     return h
 
