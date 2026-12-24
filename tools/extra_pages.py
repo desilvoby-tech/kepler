@@ -416,7 +416,7 @@ def prices(read, src):
         td = [re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', x))).strip() for x in re.findall(r'<td[^>]*>(.*?)</td>', tr, re.S)]
         if len(td) >= 2 and re.search(r'\d+ BYN|Бесплатно', td[1]):
             out.append((td[0], re.search(r'(от )?\d+ BYN|Бесплатно', td[1])[0]))
-    return list(dict.fromkeys(out))
+    return [(label,starting_price(value)) for label,value in dict.fromkeys(out)]
 
 
 CSS = '''<style id="kpc-css">.kpc{max-width:1200px;margin:0 auto;padding:24px 16px 48px;color:#1f2230;font-size:17px;line-height:1.6}.kpc *{box-sizing:border-box}.kpc h2{font-size:28px;font-weight:800;margin:44px 0 16px;color:#1f2230;padding:0}.kpc h3{font-size:18px;font-weight:700;margin:0 0 6px;padding:0;color:#1f2230}.kpc p{margin:0 0 12px;max-width:75ch}.kpc a{color:#08791f}
@@ -860,7 +860,24 @@ PHONE_BRAND_STYLE = """<style id="phone-brand-style">
 </style>"""
 
 
+LEGACY_MONEY = re.compile(r'(?<![\d.,])(?:от\s+)?(\d+(?:[.,]\d{1,2})?)\s*(?:BYN\b|руб(?:лей|ля|ль)?\b)',re.I)
+def legacy_rates(path,h):
+    # Only the original WordPress source. Product components and generated
+    # E-Group prices are added later and must never pass through this function.
+    if path.startswith(('/otzyvy/', '/vse-stati/', '/category/')):return h
+    if not (path in ('/','/o-nas/','/ceny-na-remont/','/ustanovka-windows/') or path.startswith(('/remont-','/kompyuternaya-pomoshh/'))):return h
+    def replace(m):
+        context=m.string[max(0,m.start()-80):m.start()]
+        if re.search(r'Стоимость услуги:\s*\Z',context,re.I):return m[0]
+        return starting_price(m[1]+' BYN')
+    h=h.replace('обойдется всего в 30 рублей','обойдётся от 30 BYN')
+    h=LEGACY_MONEY.sub(replace,h)
+    if path.startswith('/remont-telefonov/'):
+        h=re.sub(r'(<table\b[^>]*>)(?=[\s\S]{0,4500}Диагностика телефона)',r'\1<caption>Стоимость работы без запчастей</caption>',h)
+    return h
+
 def inject(path, h):
+    h=legacy_rates(path,h)
     return compact_call(add_picker(path,offers(path,RU.enhance(path, laptop(DC.upgrade(path, _inject(path, h), CSS + M.CSS),path), POPUP))))
 
 
@@ -932,7 +949,7 @@ def pages(read):
             rows = [r for r in rows if 'MacBook' not in r[0]]
         if name == 'MacBook':
             rows = [r for r in rows if r[0] != 'Чистка ноутбука от пыли']
-        pr = ('<table>' + ''.join(f'<tr><td>{E(x)}</td><td>{E(y)}</td></tr>' for x, y in rows) + '</table><p>Это базовые цены. Итог зависит от модели и запчасти, его согласуем до начала работ.</p>') if rows else \
+        pr = ('<table>' + ''.join(f'<tr><td>{E(x)}</td><td>{E(y)}</td></tr>' for x, y in rows) + '</table><p>Здесь указана стоимость работы без запчастей. Итоговую сумму согласуем до начала ремонта.</p>') if rows else \
             '<p>Цена зависит от модели и поломки. Диагностика бесплатна при заказе ремонта: мастер найдёт причину и назовёт сумму до начала работ. Ориентир можно узнать по телефону.</p>'
         body = f'''{CSS}<div class="kpc" role="main"><nav class="kpc-c" aria-label="Путь">{crumbs}</nav>
 <div class="kpc-h"><div><h1>{E(h1)}</h1><p>{E(lead)}</p><div class="kpc-b"><a class="kpc-a" href="{POPUP}">Заказать ремонт</a><a class="kpc-a o" href="tel:{TEL}">{PH}</a></div></div><svg viewBox="0 0 220 190" aria-hidden="true">{ART[art or g[2]]}</svg></div>
