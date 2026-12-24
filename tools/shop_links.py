@@ -66,6 +66,7 @@ def name(path):
 
 
 def block(path):
+    path = re.sub(r'^/remont-tehniki/(?=.)', '/', path)          # адреса kandix.com
     u = lambda x: SHOP + (x if x.startswith('/') else f'/c/{x}/')
     links = next((l for p, l in RULES if path.startswith(p)), HOME)
     mid = model(path)
