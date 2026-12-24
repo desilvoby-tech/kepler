@@ -774,6 +774,17 @@ def compact_call(h):
     return re.sub(r'<footer\b[^>]*elementor-element-344852d6[^>]*>.*?</footer>',lambda _:button,h,count=1,flags=re.S)
 
 TAB_ROOT = '/remont-planshetov/'
+# Фото e-group для планшетов из магазина без своей фотографии: только то же устройство под другим названием/кодом.
+# Ключ — DC.norm(название), значение — страница-источник фото в device_index.json.
+TAB_SAME = {'huaweimatepad':'huawei/huawei-matepad-10-4-bah3-l09/','huaweimatepad11wifi':'huawei/huawei-matepad-11-2023-dbr-w09/',
+            'huaweimatepad1152023lte':'huawei/huawei-matepad-11-5-btk-al09/','huaweimatepad1152023wifi':'huawei/huawei-matepad-11-5-btk-al09/',
+            'huaweimatepadlte2022':'huawei/huawei-matepad-10-4-bah4-w09/','huaweimatepadwifi2022':'huawei/huawei-matepad-10-4-bah4-w09/',
+            'huaweimatepadselte':'huawei/huawei-matepad-se-10-4-ags5-l09/','huaweimatepadt10s':'huawei/huawei-matepad-t10s-ags3-l09/',
+            'lenovotabp11':'lenovo/lenovo-tab-p11-tb-j606l/','redmipadprowifi5g':'xiaomi/xiaomi-redmi-pad-pro/',
+            'p610':'samsung/samsung-galaxy-tab-s6-lite/','p615':'samsung/samsung-galaxy-tab-s6-lite/','t515':'samsung/samsung-galaxy-tab-a10-1/',
+            't560':'samsung/samsung-galaxy-tab-e/','t561':'samsung/samsung-galaxy-tab-e/',
+            'x215':'samsung/samsung-galaxy-tab-a9-sm-x210/','x216':'samsung/samsung-galaxy-tab-a9-sm-x210/',
+            'ipadpro11':'ipad/ipad-pro-11-2022-4-pokoleniya/','ipadpro129':'ipad/ipad-pro-12-9-2022-6-pokoleniya/','ipadpro13':'ipad/ipad-pro-13-m4/'}
 def tablet_index():
     aliases = {'ipad112025':'ipad11a162025','ipadmini7':'ipadminia17pro2024',
                'ipadpro105':'ipadpro1052017','ipadpro97':'ipadpro972016',
@@ -803,6 +814,7 @@ def tablet_index():
             if dest not in DC.devices:
                 k=M.REAL.get(n.lower().replace('samsung ','galaxy ',1).replace('galaxy galaxy ','galaxy '))
                 file=k+'.webp' if k and _photo(k) else ''
+                if not file and key in TAB_SAME:file=DC.devices[TAB_ROOT+TAB_SAME[key]][2]
                 DC.devices[dest]=[parent,n,file,False,key]
                 DC.by_parent[parent].append(dest)
         DC.by_name['remont-planshetov',key]=dest
