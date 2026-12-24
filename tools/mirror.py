@@ -86,6 +86,11 @@ def process(h):
     for sid in DROP_SCRIPTS:
         h = re.sub(r'<script[^>]*id="' + re.escape(sid) + r'"[^>]*>.*?</script>\s*', '', h, flags=re.S)
     h = re.sub(r'<div[^>]*class="[^"]*cf-turnstile[^"]*"[^>]*>\s*</div>', '', h)
+    # 24.12.2026: виджет «таблица данных» Royal Elementor ждёт PerfectScrollbar, а библиотека на странице не подключена
+    # (на главной 10 ошибок «PerfectScrollbar is not defined»). Подключаем её перед скриптом плагина.
+    if 'perfect-scrollbar.min.js' not in h:
+        h = re.sub(r'(<script[^>]*royal-elementor-addons/assets/js/frontend\.min\.js)',
+                   '<script src="https://kepler.by/wp-content/plugins/royal-elementor-addons/assets/js/lib/perfect-scrollbar/perfect-scrollbar.min.js"></script>\n\\1', h, count=1)
     # постраничная навигация рубрики: WordPress отдал её от запроса ?category_name=…
     h = re.sub(r'https://kepler\.by/page/(\d+)/\?category_name=vse-stati', r'https://kepler.by/category/vse-stati/page/\1/', h)
     h = h.replace('https://kepler.by/?category_name=vse-stati', 'https://kepler.by/category/vse-stati/')
