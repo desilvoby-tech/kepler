@@ -4,12 +4,24 @@ if(!box)return;
 const input=box.querySelector('input'),brand=box.querySelector('select'),grid=box.querySelector('.km-grid'),count=box.querySelector('output'),more=box.querySelector('button'),detail=box.querySelector('details');
 const norm=s=>s.toLowerCase().replace(/[^a-zа-яё0-9]/gi,'');
 const el=(tag,txt)=>{const a=document.createElement(tag);a.textContent=txt;return a};
-const photo=r=>{const im=new Image();im.loading='lazy';im.alt=r[1];im.referrerPolicy='no-referrer';im.src='https://imgproxy.onliner.by/'+r[3];im.onerror=()=>im.hidden=true;return im};
+const cache=new Map();
+const payload=box.dataset.keModels;
+const loadPhoto=async(r,im)=>{
+ let path=r[3];
+ if(typeof path==='number'){
+  const n=Math.floor(path/800);
+  if(!cache.has(n))cache.set(n,fetch('/assets/dev/'+payload.slice(0,-5)+'.'+n+'.json?v=2').then(r=>r.json()));
+  path=(await cache.get(n))[path%800];
+ }
+ if(typeof path==='string'&&path)im.src='https://imgproxy.onliner.by/'+path;
+ else im.hidden=true;
+};
+const photo=r=>{const im=new Image();im.loading='lazy';im.alt=r[1];im.referrerPolicy='no-referrer';loadPhoto(r,im).catch(()=>im.hidden=true);im.onerror=()=>im.hidden=true;return im};
 let all=[],filtered=[],limit=12;
 function choose(r){
  detail.querySelector('summary').textContent='Ремонт '+r[1]+' в Гомеле';
  detail.querySelector('.km-view').replaceChildren(photo(r));
- detail.open=true;detail.scrollIntoView({block:'center'});
+ detail.open=true;const u=new URL(location.href);u.searchParams.set('model',r[2]);history.replaceState(null,'',u);detail.scrollIntoView({block:'center'});
 }
 function show(){
  const q=norm(input.value);
@@ -22,9 +34,9 @@ function show(){
  more.hidden=filtered.length<=limit;
 }
 more.onclick=()=>{limit+=12;show()};
-brand.onchange=input.oninput=()=>{limit=12;detail.open=false;show()};
-fetch('/assets/dev/'+box.dataset.keModels).then(r=>r.json()).then(data=>{
+brand.onchange=input.oninput=()=>{limit=12;detail.open=false;const u=new URL(location.href);u.searchParams.delete('model');history.replaceState(null,'',u);show()};
+fetch('/assets/dev/'+box.dataset.keModels+'?v=2').then(r=>r.json()).then(data=>{
  all=data;for(const b of [...new Set(all.map(r=>r[0]))].sort())brand.add(new Option(b,b));
- show();box.hidden=false;
+ show();box.hidden=false;const id=new URL(location.href).searchParams.get('model');const active=id&&all.find(r=>r[2]===id);if(active)choose(active);
 }).catch(()=>{box.hidden=true})
 })();
