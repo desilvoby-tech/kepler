@@ -745,6 +745,23 @@ def offers(path,h):
     if m:return h[:i+m.start()]+box+h[i+m.end():]
     return h[:i]+box+h[i:]
 
+MODEL_INDEX={"/remont-hlebopechek/":"models-hlebopechek.json","/remont-torgovogo-oborudovaniya/":"models-torgovogo-oborudovaniya.json","/remont-kofemashin/":"models-kofemashin.json","/remont-kondicionerov/":"models-kondicionerov.json","/remont-igrovyh-pristavok/":"models-igrovyh-pristavok.json","/remont-gejmpadov/":"models-gejmpadov.json","/remont-plit/":"models-plit.json","/remont-kompyuterov/":"models-kompyuterov.json","/remont-posudomoechnyh-mashin/":"models-posudomoechnyh-mashin.json","/remont-monitorov/":"models-monitorov.json","/remont-elektrotransporta/":"models-elektrotransporta.json","/remont-kuhonnyh-kombajnov/":"models-kuhonnyh-kombajnov.json","/remont-varochnyh-panelej/":"models-varochnyh-panelej.json","/remont-vytyazhek-v-gomele/":"models-vytyazhek-v-gomele.json","/remont-myasorubok/":"models-myasorubok.json","/remont-mikrovolnovok-v-gomele/":"models-mikrovolnovok-v-gomele.json","/remont-telefonov/":"models-telefonov.json","/remont-kompyuterov/imac-monobloki/":"models-kompyuterov-imac-monobloki.json","/remont-noutbukov/":"models-noutbukov.json","/remont-duhovyh-shkafov/":"models-duhovyh-shkafov.json","/remont-printerov/":"models-printerov.json","/remont-holodilnikov/":"models-holodilnikov.json","/remont-pylesosov-v-gomele/":"models-pylesosov-v-gomele.json","/remont-planshetov/":"models-planshetov.json","/remont-televizorov/":"models-televizorov.json","/remont-ibp/":"models-ibp.json","/remont-stiralnyh-mashin/":"models-stiralnyh-mashin.json","/remont-sushilnyh-mashin-v-gomele/":"models-sushilnyh-mashin-v-gomele.json","/remont-boylerov/":"models-boylerov.json","/remont-yandeks-stancij/":"models-yandeks-stancij.json"}
+def add_picker(path,h):
+    if path not in MODEL_INDEX:return h
+    panel=f'''<section class="kpc km-select" data-ke-models="{MODEL_INDEX[path]}" hidden>
+<h2>Поиск по марке и модели</h2><div class="km-fields"><select aria-label="Марка"><option value="">Все марки</option></select><input type="search" aria-label="Модель" placeholder="Название или код модели"></div>
+<output aria-live="polite"></output><details><summary>Выбранная модель</summary><div class="km-view"></div><p>Укажите модель и опишите поломку при записи. Уточним доступность деталей, стоимость и срок ремонта.</p><div class="kpc-b"><a class="kpc-a" href="{POPUP}">Записаться на ремонт</a><a class="kpc-a o" href="tel:{TEL}">Позвонить</a></div></details>
+<div class="km-grid"></div><button type="button" class="kpc-a" hidden>Показать ещё</button><p>Модели и фотографии из каталога Onlíner</p></section>
+<script defer src="/assets/dev/kepler-models.js"></script>'''
+    style="""<style>.km-select[hidden],.km-select [hidden]{display:none!important}.km-select{background:white;color:#183827;margin:20px auto;max-width:1180px;padding:18px}.km-fields,.km-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px;margin:12px 0}.km-fields input,.km-fields select,.km-grid button{width:100%;min-width:0;background:#fff;color:#123920;border:1px solid #d5e4d7;border-radius:12px;padding:12px;font:inherit;white-space:normal;overflow-wrap:anywhere}.km-grid button:hover{border-color:#087829;color:#09401a}.km-select img{display:block;width:100%;height:130px;object-fit:contain;margin:0 auto 10px}.km-select details:not([open]){display:none}.km-select details{background:#f1f8f2;padding:16px}.km-select summary{font-weight:bold}.km-select .km-view img{height:210px}@media(max-width:520px){.km-grid{grid-template-columns:1fr 1fr}.km-grid button{font-size:14px;padding:7px}}</style>"""
+    h=h.replace('</head>',style+'</head>',1)
+    pos=h.find('<h2>Частые поломки')
+    if pos<0:
+        first=h.find('</h1>')
+        m=re.search('<section class="elementor-section elementor-top-section',h[first:])
+        pos=first+m.start() if m else h.find('<footer')
+    return h[:pos]+panel+h[pos:] if pos>=0 else h
+
 def compact_call(h):
     h=h.replace('</head>','<style id="ke-footer-flow">body footer.elementor-4324 .elementor-element.elementor-element-31a898d6{margin-top:0!important;padding-top:36px!important}body footer.elementor-4324{clear:both;position:relative;margin-top:24px!important}body footer .kepler-call{position:relative;z-index:2}</style></head>',1)
     button = ('<div class="kepler-call" style="text-align:center;padding:12px 0">'
@@ -844,7 +861,7 @@ PHONE_BRAND_STYLE = """<style id="phone-brand-style">
 
 
 def inject(path, h):
-    return compact_call(offers(path,RU.enhance(path, laptop(DC.upgrade(path, _inject(path, h), CSS + M.CSS),path), POPUP)))
+    return compact_call(add_picker(path,offers(path,RU.enhance(path, laptop(DC.upgrade(path, _inject(path, h), CSS + M.CSS),path), POPUP))))
 
 
 def _inject(path, h):
@@ -942,7 +959,7 @@ def pages(read):
     def render(path, h1, title, desc, body, chain, name):
         return make(tpl, a, b, path, h1, title, desc, CSS + M.CSS + body, chain, name)
     pages_all = out + list(DC.generate(out, render, POPUP, TEL, PH))
-    return [(path, compact_call(offers(path,RU.enhance(path, laptop(phone_details(path,h),path), POPUP)))) for path, h in pages_all+list(exchange_pages(render))+list(fault_pages(render,{p for p,h in pages_all}))+list(cooling_pages(render))]
+    return [(path, compact_call(add_picker(path,offers(path,RU.enhance(path, laptop(phone_details(path,h),path), POPUP))))) for path, h in pages_all+list(exchange_pages(render))+list(fault_pages(render,{p for p,h in pages_all}))+list(cooling_pages(render))]
 
 
 def menu():
