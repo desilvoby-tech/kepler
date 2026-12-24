@@ -680,6 +680,22 @@ def quick_rates():
         RU.pages[path]=ids
 quick_rates()
 
+# Apply the Kepler price rule once after all E-Group overrides, before rendering.
+from decimal import Decimal, ROUND_HALF_UP
+
+def starting_price(raw):
+    if 'BYN' not in raw:
+        return raw
+    match=re.fullmatch(r'(?:от |≈ )?(\d+(?:[.,]\d+)?) BYN(?: в среднем)?',raw)
+    if not match:
+        raise ValueError(f'Unsupported E-Group price: {raw}')
+    amount=(Decimal(match[1].replace(',','.'))*Decimal('0.60')).quantize(Decimal('0.01'),rounding=ROUND_HALF_UP)
+    display=format(amount,'f').removesuffix('.00').replace('.',',')
+    return f'от {display} BYN'
+
+RU.rates=[[*row[:3],starting_price(row[3])] for row in RU.rates]
+QUICK={path:[(name,starting_price(value)) for name,value in items] for path,items in QUICK.items()}
+
 def offers(path,h):
     if 'id="repair-prices"' not in h or path not in RU.pages:return h
     if path.startswith(NB):
