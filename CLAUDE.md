@@ -35,3 +35,7 @@
   У каждой модели есть страницы услуг `…/<модель>/zamena-ekrana/` и т. п. (`SVC` в `model_pages.py`), только где в магазине есть деталь. Значки — свои (`ICON`).
   Обновить цены деталей и фото из магазина: `python3 tools/models_from_shop.py ../kandix-shop`, затем проверить `python3 tools/mirror.py`.
   Цена работы берётся из таблицы на `/remont-telefonov/`, цена детали — из магазина shop.kandix.by.
+
+## Ссылки на магазин запчастей (24.12.2026)
+- Блок перед подвалом со ссылками на shop.kandix.by — `tools/shop_links.py` (`RULES`: адрес страницы → разделы магазина; страница модели → та же модель в магазине).
+  Список моделей магазина: `python3 tools/shop_links.py ../kandix-shop` → `content/shop_models.json`.

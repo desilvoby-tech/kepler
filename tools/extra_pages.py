@@ -988,7 +988,8 @@ def pages(read):
     def render(path, h1, title, desc, body, chain, name):
         return make(tpl, a, b, path, h1, title, desc, CSS + M.CSS + body, chain, name)
     pages_all = out + list(DC.generate(out, render, POPUP, TEL, PH))
-    return [(path, compact_call(add_picker(path,offers(path,RU.enhance(path, laptop(phone_details(path,h),path), POPUP))))) for path, h in pages_all+list(exchange_pages(render))+list(fault_pages(render,{p for p,h in pages_all}))+list(cooling_pages(render))]
+    # генератор, а не список: страниц тысячи, вторая копия в памяти не нужна (24.12.2026)
+    return ((path, compact_call(add_picker(path,offers(path,RU.enhance(path, laptop(phone_details(path,h),path), POPUP))))) for path, h in pages_all+list(exchange_pages(render))+list(fault_pages(render,{p for p,h in pages_all}))+list(cooling_pages(render)))
 
 
 def menu():

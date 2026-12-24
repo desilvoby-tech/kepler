@@ -15,6 +15,7 @@ import json, os, re, shutil, sys, datetime, html as H
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chat_frame
 import extra_pages
+import shop_links
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -166,14 +167,14 @@ def main():
     for p in pages:
         h = open(os.path.join(SRC, 'html', p['path'].strip('/'), 'index.html'), encoding='utf-8').read()
         out = process(extra_pages.inject(p['path'], h))
-        write(p['path'], out)
+        write(p['path'], shop_links.inject(p['path'], out))  # ссылки на магазин запчастей
         if not re.search(r"<meta name='robots' content='noindex", h) and '/page/' not in p['path']:
             sm.append((p['path'], (p.get('modified') or '')[:10] or datetime.date.today().isoformat()))
     # разделы «Планшеты», «Гаджеты и приставки» и страницы по брендам — tools/extra_pages.py
     read = lambda slug: open(os.path.join(SRC, 'html', slug, 'index.html'), encoding='utf-8').read()
     for path, h in extra_pages.pages(read):
         assert not os.path.exists(os.path.join(DIST, path.strip('/'), 'index.html')), 'страница уже есть: ' + path
-        write(path, process(h))
+        write(path, shop_links.inject(path, process(h)))
         sm.append((path, extra_pages.DATE))
     write('/chat-frame/', chat_frame.page())                  # чат для shop.kandix.by (в sitemap не нужен)
     shutil.copytree(os.path.join(ROOT, 'assets', 'models'), os.path.join(DIST, 'assets', 'models'), dirs_exist_ok=True)  # фото для страниц моделей
