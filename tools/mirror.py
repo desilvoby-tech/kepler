@@ -15,6 +15,7 @@ import json, os, re, shutil, sys, datetime, html as H
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chat_frame
 import extra_pages
+import shop_links
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -86,6 +87,11 @@ def process(h):
     for sid in DROP_SCRIPTS:
         h = re.sub(r'<script[^>]*id="' + re.escape(sid) + r'"[^>]*>.*?</script>\s*', '', h, flags=re.S)
     h = re.sub(r'<div[^>]*class="[^"]*cf-turnstile[^"]*"[^>]*>\s*</div>', '', h)
+    # 24.12.2026: виджет «таблица данных» Royal Elementor ждёт PerfectScrollbar, а библиотека на странице не подключена
+    # (на главной 10 ошибок «PerfectScrollbar is not defined»). Подключаем её перед скриптом плагина.
+    if 'perfect-scrollbar.min.js' not in h:
+        h = re.sub(r'(<script[^>]*royal-elementor-addons/assets/js/frontend\.min\.js)',
+                   '<script src="https://kepler.by/wp-content/plugins/royal-elementor-addons/assets/js/lib/perfect-scrollbar/perfect-scrollbar.min.js"></script>\n\\1', h, count=1)
     # постраничная навигация рубрики: WordPress отдал её от запроса ?category_name=…
     h = re.sub(r'https://kepler\.by/page/(\d+)/\?category_name=vse-stati', r'https://kepler.by/category/vse-stati/page/\1/', h)
     h = h.replace('https://kepler.by/?category_name=vse-stati', 'https://kepler.by/category/vse-stati/')
@@ -95,7 +101,10 @@ def process(h):
         h = re.sub(r"<meta name='robots' content='[^']*' />", '', h)
         h = h.replace('<meta charset="UTF-8">', '<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">', 1)
     b = urlpath(BASE) if TEST else ''
-    tail = CHAT_TAGS.format(b=b) + f'<script src="{b}/assets/kepler-forms.js?v=4" defer></script>' + f'<script src="{b}/assets/kepler-extra.js?v=24" defer></script>'  # 23.12.2026: полоса — только на главной; меню ☰ — маленький список под значком
+    h = re.sub(r"""<link\b[^>]*\srel\s*=\s*['"](?:shortcut\s+)?icon['"][^>]*>""", '', h, flags=re.I)
+    icon = f'<link rel="icon" type="image/png" sizes="64x64" href="{b}/assets/favicon-sk.png">'
+    h = re.sub(r'</head>', lambda _: icon + '\n</head>', h, count=1, flags=re.I)
+    tail = CHAT_TAGS.format(b=b) + f'<script src="{b}/assets/kepler-forms.js?v=4" defer></script>' + f'<script src="{b}/assets/kepler-extra.js?v=24" defer></script>'  # 23.12.2026: плитки «Что мы ремонтируем?» — кликабельны
     assert h.count('</body>') == 1, 'нет </body>'
     h = h.replace('</body>', tail + '\n</body>')
     return rel_host(h)
@@ -151,21 +160,21 @@ def main():
                         open(fp, 'w', encoding='utf-8', errors='surrogateescape').write(s2)
     os.makedirs(os.path.join(DIST, 'assets'), exist_ok=True)
     for fn in os.listdir(os.path.join(ROOT, 'assets')):
-        if fn.startswith(('kplc-mobile', 'kepler-forms', 'kepler-extra')) or fn == 'logo.png':
+        if fn.startswith(('kplc-mobile', 'kepler-forms', 'kepler-extra')) or fn in ('logo.png', 'favicon-sk.png'):
             shutil.copy(os.path.join(ROOT, 'assets', fn), os.path.join(DIST, 'assets', fn))
     pages = json.load(open(os.path.join(SRC, 'pages.json'), encoding='utf-8'))
     sm = []
     for p in pages:
         h = open(os.path.join(SRC, 'html', p['path'].strip('/'), 'index.html'), encoding='utf-8').read()
         out = process(extra_pages.inject(p['path'], h))
-        write(p['path'], out)
+        write(p['path'], shop_links.inject(p['path'], out))  # ссылки на магазин запчастей
         if not re.search(r"<meta name='robots' content='noindex", h) and '/page/' not in p['path']:
             sm.append((p['path'], (p.get('modified') or '')[:10] or datetime.date.today().isoformat()))
     # разделы «Планшеты», «Гаджеты и приставки» и страницы по брендам — tools/extra_pages.py
     read = lambda slug: open(os.path.join(SRC, 'html', slug, 'index.html'), encoding='utf-8').read()
     for path, h in extra_pages.pages(read):
         assert not os.path.exists(os.path.join(DIST, path.strip('/'), 'index.html')), 'страница уже есть: ' + path
-        write(path, process(h))
+        write(path, shop_links.inject(path, process(h)))
         sm.append((path, extra_pages.DATE))
     write('/chat-frame/', chat_frame.page())                  # чат для shop.kandix.by (в sitemap не нужен)
     shutil.copytree(os.path.join(ROOT, 'assets', 'models'), os.path.join(DIST, 'assets', 'models'), dirs_exist_ok=True)  # фото для страниц моделей
