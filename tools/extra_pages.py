@@ -68,6 +68,33 @@ P = [
   'У Oppo одно название может носить версия 4G и 5G с разными деталями. Сверяем код модели из настроек до заказа.',
   [('Есть ли запчасти на редкие модели?', 'На ходовые обычно есть. На редкие привозим под заказ и заранее называем срок.'), ('Можно узнать цену по телефону?', 'Да, ориентир назовём по модели и описанию поломки. Точную сумму — после бесплатной диагностики при заказе ремонта.')]),
 
+ (0, 'oneplus', 'OnePlus', 'телефонов OnePlus', '', 'Ремонтируем OnePlus Nord и серии с цифрами: экраны, батареи, разъёмы. Деталь подбираем под точную модель.',
+  'OnePlus Nord, Nord CE, серии 8, 9, 10 и 11',
+  [('Разбит экран', 'Уточняем код модели, проверяем наличие дисплея и называем срок до начала ремонта.'),
+   ('Плохо держит заряд', 'Меняем аккумулятор и проверяем, нет ли утечки тока на плате.'),
+   ('Не заряжается, шатается кабель', 'Меняем нижнюю плату с разъёмом, вместе с ней обновляется и микрофон.'),
+   ('Не ловит сеть', 'Проверяем антенный кабель и межплатный шлейф: после падения они часто отходят.')],
+  'У OnePlus одна модель выходит в нескольких версиях для разных рынков, и детали у них бывают разные. Код модели есть в настройках в разделе «О телефоне», по нему мы заказываем деталь.',
+  [('Есть ли запчасти на редкие модели?', 'На ходовые обычно есть. На редкие привозим под заказ и заранее называем срок.'), ('Можно узнать цену по телефону?', 'Да, ориентир назовём по модели и описанию поломки. Точную сумму — после бесплатной диагностики при заказе ремонта.')]),
+
+ (0, 'google', 'Google Pixel', 'телефонов Google Pixel', '', 'Ремонтируем Google Pixel: экраны, аккумуляторы и разъёмы зарядки. Деталь подбираем под точную модель.',
+  'Google Pixel 3–8, в том числе версии a и Pro',
+  [('Разбит экран', 'Уточняем код модели, проверяем наличие дисплея и называем срок до начала ремонта.'),
+   ('Плохо держит заряд', 'Меняем аккумулятор и проверяем, нет ли утечки тока на плате.'),
+   ('Не заряжается, шатается кабель', 'Меняем нижнюю плату с разъёмом, вместе с ней обновляется и микрофон.'),
+   ('Не ловит сеть', 'Проверяем антенный кабель и межплатный шлейф: после падения они часто отходят.')],
+  'У Pixel версии a, XL и Pro отличаются размером экрана и деталями. Код модели есть в настройках в разделе «О телефоне», по нему мы подбираем запчасть.',
+  [('Есть ли запчасти на редкие модели?', 'На ходовые обычно есть. На редкие привозим под заказ и заранее называем срок.'), ('Можно узнать цену по телефону?', 'Да, ориентир назовём по модели и описанию поломки. Точную сумму — после бесплатной диагностики при заказе ремонта.')]),
+
+ (0, 'tcl-blackview-wiko', 'TCL, Blackview, Wiko', 'телефонов TCL, Blackview и Wiko', '', 'Ремонтируем TCL, Blackview и Wiko: экраны, батареи, разъёмы. Детали на эти модели чаще везём под заказ.',
+  'TCL серий 10, 20, 30 и 40; Blackview BV и A; Wiko Y, T и View',
+  [('Разбит экран', 'Уточняем код модели, проверяем наличие дисплея и называем срок до начала ремонта.'),
+   ('Плохо держит заряд', 'Меняем аккумулятор и проверяем, нет ли утечки тока на плате.'),
+   ('Не заряжается, шатается кабель', 'Меняем нижнюю плату с разъёмом, вместе с ней обновляется и микрофон.'),
+   ('Не ловит сеть', 'Проверяем антенный кабель и межплатный шлейф: после падения они часто отходят.')],
+  'У TCL, Blackview и Wiko названия серий повторяются из года в год, а детали у них разные. Сверяем код модели из настроек до заказа запчасти.',
+  [('Есть ли запчасти на редкие модели?', 'На ходовые обычно есть. На редкие привозим под заказ и заранее называем срок.'), ('Можно узнать цену по телефону?', 'Да, ориентир назовём по модели и описанию поломки. Точную сумму — после бесплатной диагностики при заказе ремонта.')]),
+
  (1, '', 'Все планшеты', 'планшетов', 'tablet', 'Чиним планшеты с разбитым стеклом, севшей батареей и сломанным разъёмом. Работаем с iPad и планшетами на Android.',
   'Apple iPad, Samsung Galaxy Tab, Lenovo Tab, Huawei MatePad и MediaPad, Xiaomi Pad',
   [('Стекло треснуло, но картинка есть', 'На многих планшетах стекло и матрица раздельные: меняем только стекло с сенсором.'),
@@ -443,6 +470,10 @@ APPLIANCE_PHOTO = {'remont-myasorubok': 'myasorubka', 'remont-pylesosov-v-gomele
                     'remont-medtehniki': 'tonometr', 'remont-torgovogo-oborudovaniya': 'torgovoe-oborudovanie', 'remont-elektrotransporta': 'elektrosamokat'}
 
 
+# плитки, где вместо значка-заглушки стоит логотип бренда (assets/dev/logo-<бренд>.svg)
+LOGO_TILE = {'lenovo', 'meizu', 'sony', 'oppo', 'oneplus', 'google'}
+
+
 def cards(gi, skip=''):
     """Плитки с картинкой: фото выбирается по разделу и адресу категории."""
     art = {url(p): p[4] for p in P}
@@ -457,9 +488,10 @@ def cards(gi, skip=''):
         k = u.rstrip('/').rsplit('/', 1)[1]
         ph = (APPLIANCE_PHOTO if gi == 5 else CATEGORY_PHOTO.get(gi, {})).get(k)
         if u in DC.brands and DC.brands[u][1]:
-            return DC.image(DC.brands[u][1], DC.brands[u][0])
-        if ph: return f'<img src="/assets/dev/{ph}.webp?v=eg3" width="160" height="160" loading="lazy" alt="">'
-        if gi == 0 and os.path.exists(os.path.join(M.ROOT, 'assets', 'dev', f'd-{k}.svg')): return M.dev(k, k, '', 160)
+            return DC.image(DC.brands[u][1], DC.brands[u][0]).replace(' loading="lazy"', '')
+        if ph: return f'<img src="/assets/dev/{ph}.webp?v=eg3" width="160" height="160" alt="">'
+        if gi == 0 and k in LOGO_TILE: return f'<img src="/assets/dev/logo-{k}.svg" width="160" height="160" alt="">'   # логотип бренда с e-group.by, 23.12.2026
+        if gi == 0 and os.path.exists(os.path.join(M.ROOT, 'assets', 'dev', f'd-{k}.svg')): return M.dev(k, k, '', 160).replace(' loading="lazy"', '')
         return M.TH(r[0], '', 160) if r else f'<svg viewBox="0 0 220 190" aria-hidden="true">{ART[art.get(u) or GROUPS[gi][2]]}</svg>'
     return M.CSS + '<div class="kpm-g">' + ''.join(f'<a class="kpm" href="{DOMAIN}{u}">{pic(u)}<b>{E(n)}</b></a>' for n, u in links(gi, skip)) + '</div>'
 
@@ -933,12 +965,14 @@ def _inject(path, h):
     return h
 
 
-def make(tpl, a, b, u, h1, title, desc, body, chain, what):
+def make(tpl, a, b, u, h1, title, desc, body, chain, what, faq=None):
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebPage', '@id': DOMAIN + u, 'url': DOMAIN + u, 'name': title, 'description': desc, 'inLanguage': 'ru-RU', 'isPartOf': {'@id': DOMAIN + '/#website'}},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, 'item': DOMAIN + x} for i, (n, x) in enumerate(chain, 1)]},
         {'@type': 'Service', 'name': h1, 'serviceType': 'Ремонт ' + what, 'areaServed': 'Гомель', 'provider': {'@type': 'LocalBusiness', 'name': 'Сервисный центр Кеплер', 'telephone': TEL,
          'url': DOMAIN + '/', 'address': {'@type': 'PostalAddress', 'streetAddress': 'ул. Рогачёвская, 13', 'addressLocality': 'Гомель', 'postalCode': '246022', 'addressCountry': 'BY'}}}]}
+    if faq:
+        ld['@graph'].append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': x}} for q, x in faq]})
     h = tpl[:a] + body + tpl[b:]
     h = re.sub(r'<title>.*?</title>', lambda m: f'<title>{E(title)}</title>', h, count=1, flags=re.S)
     for k, v in (('name="description"', desc), ('property="og:title"', title), ('property="og:description"', desc), ('property="og:url"', DOMAIN + u)):
@@ -984,7 +1018,7 @@ def pages(read):
 <h2>Как проходит ремонт</h2><p>1. Позвоните или <a href="#online-zapis">запишитесь онлайн</a>. 2. Привезите устройство на ул. Рогачёвскую, 13 (Пн–Пт 10:00–18:30, Сб–Вс 10:00–16:00) или вызовите курьера. 3. Мастер находит причину, вы согласуете цену. 4. Ремонтируем, проверяем и выдаём с гарантией до 2 лет, срок зависит от вида работ.</p>
 <h2>Вопросы и ответы</h2>{''.join(f'<details><summary>{E(q)}</summary><p>{E(x)}</p></details>' for q, x in faq)}
 {('<h2>Другие разделы</h2>'+cards(gi,u)) if u!=g[1] else ''}</div>'''
-        h = make(tpl, a, b, u, h1, title, desc, body, chain, what)
+        h = make(tpl, a, b, u, h1, title, desc, body, chain, what, faq)
         out.append((u, h))
     rows = prices(read, 'remont-telefonov')
     for r in M.DB['items']:
