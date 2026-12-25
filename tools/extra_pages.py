@@ -785,6 +785,13 @@ TAB_SAME = {'huaweimatepad':'huawei/huawei-matepad-10-4-bah3-l09/','huaweimatepa
             't560':'samsung/samsung-galaxy-tab-e/','t561':'samsung/samsung-galaxy-tab-e/',
             'x215':'samsung/samsung-galaxy-tab-a9-sm-x210/','x216':'samsung/samsung-galaxy-tab-a9-sm-x210/',
             'ipadpro11':'ipad/ipad-pro-11-2022-4-pokoleniya/','ipadpro129':'ipad/ipad-pro-12-9-2022-6-pokoleniya/','ipadpro13':'ipad/ipad-pro-13-m4/'}
+# Фото с Onliner (24.12.2026, владелец) для планшетов, которых нет на e-group: assets/dev/on-<DC.norm(название)>.webp
+TAB_ONLINER = {k:'on-'+k+'.webp' for k in """
+    honorpadx8awifilte honorpadx8lte honorpadx9a huaweimatepad2025 huaweimatepads2024 huaweimatepadt102021lte huaweimatepadt8
+    huaweimediapadm3lite huaweimediapadm5lite huaweimediapadt33g lenovotabm11 lenovotabm9 lenovotabp12 lenovoyogatab n8000 p3110
+    p5100 p5110 p5200 p5210 p6200 p6210 p7500 pocopad t290 t295 t310 t311 t550 t555 t800 t805 x110 x115 xiaomipad5pro
+    xiaomipad6pro xiaomipad7pro""".split()}
+TAB_ONLINER.update({'p6201':'on-p6200.webp', 'p6208':'on-p6200.webp', 't801':'on-t805.webp', 'galaxytabn8000':'on-n8000.webp'})   # та же модель, другая версия связи
 def tablet_index():
     aliases = {'ipad112025':'ipad11a162025','ipadmini7':'ipadminia17pro2024',
                'ipadpro105':'ipadpro1052017','ipadpro97':'ipadpro972016',
@@ -796,6 +803,8 @@ def tablet_index():
     for dest,(parent,n,photo,exists,key) in list(DC.devices.items()):
         if parent.startswith(TAB_ROOT) and re.fullmatch(r'iPad (?:Air|mini) \d \(\d{4}\)',n):
             aliases[DC.norm(n.split(' (')[0])] = key
+    for v in DC.devices.values():
+        if v[0].startswith(TAB_ROOT) and not v[2]:v[2]=TAB_ONLINER.get(v[4],'')
     parts = {}
     names = [r['n'] for r in M.TABS] + _LENOVO.split(';') + [n for _,group in _IPAD for n in group.split(';')]
     shop = {r['n']:r for r in M.TABS}
@@ -815,6 +824,7 @@ def tablet_index():
                 k=M.REAL.get(n.lower().replace('samsung ','galaxy ',1).replace('galaxy galaxy ','galaxy '))
                 file=k+'.webp' if k and _photo(k) else ''
                 if not file and key in TAB_SAME:file=DC.devices[TAB_ROOT+TAB_SAME[key]][2]
+                if not file:file=TAB_ONLINER.get(key,'')
                 DC.devices[dest]=[parent,n,file,False,key]
                 DC.by_parent[parent].append(dest)
         DC.by_name['remont-planshetov',key]=dest
