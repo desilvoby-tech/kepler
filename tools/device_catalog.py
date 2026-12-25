@@ -130,7 +130,7 @@ def generate(old, render, popup, tel, phone):
             body += '<h2>Выберите модель</h2>'+grid(path)
         elif not job:
             body += worklinks(path)
-        if path in ADDED_SET and not job and path.startswith('/remont-noutbukov/'):
+        if path in ADDED_SET and not job:
             body += more_devices.seo_block(name, brands[parent][0] if parent in brands else name.split()[0], path)
         body += '<h2>Стоимость и сроки</h2><p>Для '+esc(name)+' стоимость зависит от неисправности и доступности деталей. Уточните возможность ремонта и срок по телефону или через форму выше.</p>'
         body += '<p>Гомель, ул. Рогачёвская, 13</p></div>'

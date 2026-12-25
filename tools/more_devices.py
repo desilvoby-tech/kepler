@@ -59,6 +59,50 @@ LAPTOPS = [
     ('realme', 'Realme', 'Realme', ['Book', 'Book Prime']),
     ('chuwi', 'Chuwi', 'Chuwi', ['HeroBook Pro', 'GemiBook Plus', 'CoreBook X', 'MiniBook X']),
 ]
+
+PHONES = [
+    ('oppo', 'OPPO', 'OPPO', ['A17', 'A18', 'A38', 'A57', 'A58', 'A60', 'A78', 'A79', 'A98', 'Reno 8', 'Reno 8 Pro', 'Reno 10', 'Reno 11', 'Reno 11 F',
+        'Reno 12', 'Reno 12 F', 'Reno 13', 'Reno 13 F', 'Find X5 Pro', 'Find X6 Pro', 'Find X7 Ultra', 'Find X8', 'Find N3 Flip']),
+    ('motorola', 'Motorola', 'Motorola', ['Moto E13', 'Moto E14', 'Moto E22', 'Moto G04', 'Moto G13', 'Moto G14', 'Moto G23', 'Moto G32', 'Moto G53', 'Moto G54',
+        'Moto G84', 'Moto G85', 'Moto G Power 2024', 'Edge 30', 'Edge 40', 'Edge 40 Neo', 'Edge 50 Fusion', 'Edge 50 Pro', 'Razr 40', 'Razr 50']),
+    ('realme', 'Realme', 'Realme', ['C53', 'C55', 'C61', 'C63', 'C65', 'C67', 'Note 50', 'Narzo 60', 'Narzo 70', '11', '11 Pro', '12', '12 Pro', '12+', '13', '13 Pro',
+        '14', 'GT Neo 5', 'GT 5', 'GT 6']),
+    ('tecno', 'Tecno', 'Tecno', ['Spark Go 2024', 'Spark 10', 'Spark 20', 'Spark 20 Pro', 'Spark 30', 'Camon 20', 'Camon 30', 'Pova 5', 'Pova 6', 'Pova 6 Pro',
+        'Pop 8', 'Phantom X2', 'Phantom V Fold 2']),
+    ('infinix', 'Infinix', 'Infinix', ['Smart 8', 'Smart 9', 'Hot 30', 'Hot 40', 'Hot 40 Pro', 'Hot 50', 'Hot 50 Pro', 'Note 30', 'Note 40', 'Note 40 Pro', 'Note 50',
+        'Zero 30', 'Zero 40', 'GT 20 Pro', 'GT 30 Pro']),
+    ('google', 'Google Pixel', 'Google', ['Pixel 5', 'Pixel 6', 'Pixel 6a', 'Pixel 6 Pro', 'Pixel 7', 'Pixel 7a', 'Pixel 7 Pro', 'Pixel 8', 'Pixel 8a', 'Pixel 8 Pro',
+        'Pixel 9', 'Pixel 9a', 'Pixel 9 Pro', 'Pixel 9 Pro XL', 'Pixel 10', 'Pixel 10 Pro', 'Pixel 10 Pro XL', 'Pixel Fold']),
+    ('oneplus', 'OnePlus', 'OnePlus', ['9', '9 Pro', '10 Pro', '10T', '11', '12', '12R', '13', '13R', 'Nord 2', 'Nord 3', 'Nord 4', 'Nord CE 3 Lite', 'Nord CE 4', 'Nord N20',
+        'Open']),
+    ('nothing', 'Nothing', 'Nothing', ['Phone (1)', 'Phone (2)', 'Phone (2a)', 'Phone (3a)', 'CMF Phone 1']),
+    ('vivo', 'Vivo', 'Vivo', ['Y17s', 'Y18', 'Y27', 'Y36', 'Y100', 'V29', 'V30', 'V40', 'X90 Pro', 'X100', 'X200', 'T3']),
+    ('roso', 'POCO', 'Poco', ['F5', 'F5 Pro', 'F6', 'F6 Pro', 'F7', 'X5', 'X5 Pro', 'X6', 'X6 Pro', 'X7 Pro', 'M5', 'M6', 'M6 Pro', 'C65', 'C75']),
+    ('asus', 'ASUS', 'ASUS', ['Zenfone 10', 'Zenfone 11 Ultra', 'ROG Phone 7', 'ROG Phone 8']),
+    ('itel', 'Itel', 'Itel', ['A60', 'A70', 'P40', 'S23']),
+    ('blackview', 'Blackview', 'Blackview', ['BV5300', 'BV6200 Pro', 'BV9300', 'Active 8 Pro']),
+]
+TABLETS = [
+    ('honor', 'Honor', 'Honor', ['Pad 8', 'Pad 9', 'Pad X8', 'Pad X8a', 'Pad X9', 'Pad X9a', 'Pad V8', 'Pad V9', 'MagicPad 13']),
+    ('huawei', 'Huawei', 'Huawei', ['MatePad 10.4', 'MatePad 11', 'MatePad 11.5', 'MatePad 11.5 S', 'MatePad Air', 'MatePad Pro 11', 'MatePad Pro 12.6',
+        'MatePad Pro 13.2', 'MatePad SE', 'MatePad T10', 'MatePad T10s', 'MatePad Paper', 'MediaPad T5', 'MediaPad M5 Lite']),
+    ('lenovo', 'Lenovo', 'Lenovo', ['Tab M8', 'Tab M9', 'Tab M10', 'Tab M10 Plus', 'Tab M11', 'Tab P11', 'Tab P11 Pro', 'Tab P12', 'Tab P12 Pro', 'Yoga Tab 11',
+        'Yoga Tab 13', 'Legion Y700']),
+    ('xiaomi', 'Xiaomi', 'Xiaomi', ['Pad 5', 'Pad 6', 'Pad 6S Pro', 'Pad 7', 'Pad 7 Pro', 'Redmi Pad', 'Redmi Pad SE', 'Redmi Pad Pro', 'Poco Pad']),
+    ('samsung', 'Samsung', 'Samsung', ['Galaxy Tab A7 Lite', 'Galaxy Tab A8', 'Galaxy Tab A9', 'Galaxy Tab A9+', 'Galaxy Tab Active 4 Pro', 'Galaxy Tab S7', 'Galaxy Tab S7 FE',
+        'Galaxy Tab S8', 'Galaxy Tab S8+', 'Galaxy Tab S8 Ultra', 'Galaxy Tab S9', 'Galaxy Tab S9+', 'Galaxy Tab S9 Ultra', 'Galaxy Tab S9 FE', 'Galaxy Tab S10+',
+        'Galaxy Tab S10 Ultra', 'Galaxy Tab S10 FE']),
+    ('oppo', 'OPPO', 'OPPO', ['Pad Air', 'Pad 2', 'Pad Neo']),
+    ('oneplus', 'OnePlus', 'OnePlus', ['Pad', 'Pad 2', 'Pad Go']),
+    ('realme', 'Realme', 'Realme', ['Pad Mini', 'Pad 2', 'Pad X']),
+    ('microsoft', 'Microsoft Surface', 'Microsoft', ['Surface Go 3', 'Surface Go 4', 'Surface Pro 7', 'Surface Pro 8', 'Surface Pro 9', 'Surface Pro 10', 'Surface Pro 11']),
+    ('amazon', 'Amazon Fire', 'Amazon', ['Fire 7', 'Fire HD 8', 'Fire HD 10']),
+    ('teclast', 'Teclast', 'Teclast', ['P30', 'T50', 'M40']),
+    ('blackview', 'Blackview', 'Blackview', ['Tab 8', 'Tab 9', 'Tab 10', 'Tab 13', 'Tab 16']),
+    ('nokia', 'Nokia', 'Nokia', ['T20', 'T21']),
+    ('tcl', 'TCL', 'TCL', ['Tab 10', 'Tab 11', 'NxtPaper 11']),
+]
+GROUPS = [('remont-noutbukov', LAPTOPS), ('remont-telefonov', PHONES), ('remont-planshetov', TABLETS)]
 GAMING = re.compile(r'nitro|predator|tuf|rog|legion|loq|victus|omen|katana|thin 15|cyborg|stealth|raider|titan|vector|sword|alienware|'
                     r'\bg1[56]\b|aorus|blade|\bg[567]\b|strix|zephyrus|helios|bravo|pulse|gaming|redmi g', re.I)
 
@@ -70,40 +114,43 @@ def slug(text):
 def extend(devices, brands, by_parent, by_name, norm):
     """Добавляет новые модели и бренды. Возвращает список добавленных путей."""
     added = []
-    root = '/remont-noutbukov/'
-    have_keys = {k for (g, k) in by_name if g == 'remont-noutbukov'}
-    for bslug, bname, prefix, models in LAPTOPS:
-        parent = root + bslug + '/'
-        if parent not in brands:
-            brands[parent] = [bname, PHOTO['remont-noutbukov'], False]
-        elif not brands[parent][1]:
-            brands[parent][1] = PHOTO['remont-noutbukov']
-        for m in models:
-            name = f'{prefix} {m}'
-            key = norm(name)
-            dest = parent + slug(m) + '/'
-            if key in have_keys or dest in devices:
-                continue
-            photo = PHOTOS.get(key) or PHOTO['remont-noutbukov']
-            devices[dest] = [parent, name, photo, False, key]
-            by_parent[parent].append(dest)
-            by_name['remont-noutbukov', key] = dest
-            have_keys.add(key)
-            added.append(dest)
+    for group, lists in GROUPS:
+        root = f'/{group}/'
+        have_keys = {k for (g, k) in by_name if g == group}
+        for bslug, bname, prefix, models in lists:
+            parent = root + bslug + '/'
+            if parent not in brands:
+                brands[parent] = [bname, PHOTO[group], False]
+            elif not brands[parent][1]:
+                brands[parent][1] = PHOTO[group]
+            for m in models:
+                name = f'{prefix} {m}'
+                key = norm(name)
+                dest = parent + slug(m) + '/'
+                if key in have_keys or dest in devices:
+                    continue
+                devices[dest] = [parent, name, PHOTOS.get(key) or PHOTO[group], False, key]
+                by_parent[parent].append(dest)
+                by_name[group, key] = dest
+                have_keys.add(key)
+                added.append(dest)
     return added
 
 
 def prices(pages, devices, added):
-    """Таблица цен для новых моделей: как у модели того же класса (игровые / обычные)."""
-    std = pages.get('/remont-noutbukov/acer/aspire-3/')
-    game = pages.get('/remont-noutbukov/acer/nitro-5/')
-    brand_rows = pages.get('/remont-noutbukov/dell/')
+    """Таблица цен для новых моделей: как у типовой модели той же категории."""
+    tpl = {'remont-noutbukov': (pages.get('/remont-noutbukov/acer/aspire-3/'), pages.get('/remont-noutbukov/acer/nitro-5/'), '/remont-noutbukov/dell/'),
+           'remont-telefonov': (pages.get('/remont-telefonov/realme/realme-c55/'),) * 2 + ('/remont-telefonov/realme/',),
+           'remont-planshetov': (pages.get('/remont-planshetov/honor/honor-pad-8/'),) * 2 + ('/remont-planshetov/honor/',)}
     for dest in added:
-        name = devices[dest][1]
-        if dest.startswith('/remont-noutbukov/') and std and game:
-            pages[dest] = list(game if GAMING.search(name) else std)
+        group = dest.split('/')[1]
+        std, game, _ = tpl[group]
+        if std:
+            pages[dest] = list(game if group == 'remont-noutbukov' and GAMING.search(devices[dest][1]) else std)
     for dest in {d.rsplit('/', 2)[0] + '/' for d in added}:
-        if dest.startswith('/remont-noutbukov/') and dest not in pages and brand_rows:
+        group = dest.split('/')[1]
+        brand_rows = pages.get(tpl[group][2])
+        if dest not in pages and brand_rows:
             pages[dest] = list(brand_rows)
 
 
@@ -139,18 +186,47 @@ def laptop_class(name):
     return _DEFAULT
 
 
+_PHONE = [
+    ('foldable', re.compile(r'fold|flip|razr|\bopen\b|find n', re.I), 'складной смартфон',
+     'У складных смартфонов самые уязвимые места — гибкий экран и шарнир, поэтому работаем особенно аккуратно и заранее обсуждаем сроки и наличие детали.',
+     ['Полоса или пятно на внутреннем экране', 'Трещина на внешнем экране', 'Скрип или люфт шарнира', 'Быстро разряжается', 'Не заряжается']),
+    ('flagship', re.compile(r'\bpro\b|ultra|find x|pixel (?:[6-9]|10)\b|\bgt\b|phantom|rog phone|edge|zenfone|\bx[1-9]\d{2}\b', re.I), 'флагманский смартфон',
+     'В смартфонах верхнего сегмента стоят дорогие модули экрана и камер, поэтому мы заранее называем стоимость и срок и подбираем деталь под вашу версию устройства.',
+     ['Разбит экран или полосы на дисплее', 'Быстро разряжается аккумулятор', 'Не работает камера или стабилизация', 'Не заряжается или греется', 'Попала вода']),
+]
+_PHONE_DEFAULT = ('смартфон',
+    'Этот смартфон чаще всего приносят после падения или из-за износа аккумулятора. Перед ремонтом проводим диагностику и называем стоимость, чтобы вы решили, ремонтировать ли его.',
+    ['Разбит экран или не работает сенсор', 'Быстро садится батарея', 'Не заряжается, шатается разъём', 'Не работает камера или динамик', 'Попала вода или не включается'])
+_TABLET_DEFAULT = ('планшет',
+    'Планшеты обычно приносят с разбитым стеклом, неработающим сенсором, быстро садящимся аккумулятором или нерабочим разъёмом зарядки. Сначала проверяем, не пострадала ли матрица, и только потом называем стоимость.',
+    ['Разбито стекло или не работает сенсор', 'Не заряжается или шатается разъём', 'Быстро разряжается', 'Не включается', 'Нет звука или не работает камера'])
+
+
+def device_class(name, group):
+    if group == 'remont-noutbukov':
+        return laptop_class(name)
+    if group == 'remont-planshetov':
+        return _TABLET_DEFAULT
+    for _k, rx, label, intro, issues in _PHONE:
+        if rx.search(name):
+            return label, intro, issues
+    return _PHONE_DEFAULT
+
+
 def seo_block(name, brand_name, path):
-    """HTML + FAQPage JSON-LD для страницы новой модели ноутбука."""
+    """HTML + FAQPage JSON-LD для страницы новой модели."""
     import html, json
-    label, intro, issues = laptop_class(name)
+    group = path.split('/')[1]
+    label, intro, issues = device_class(name, group)
     e = html.escape
+    thing = {'remont-noutbukov': 'ноутбук', 'remont-telefonov': 'телефон', 'remont-planshetov': 'планшет'}[group]
     faq = [
         (f'Сколько стоит ремонт {name} в Гомеле?',
          f'Стоимость зависит от неисправности и наличия детали. Ориентировочные цены на основные работы указаны в таблице выше. Точную сумму называем после диагностики, а при ремонте диагностика бесплатна.'),
         (f'Можно ли отремонтировать {name} без потери данных?',
-         'В большинстве случаев да: замена матрицы, клавиатуры, аккумулятора и чистка не затрагивают диск. Если нужна работа с платой или накопителем, мы заранее предупредим и предложим сохранить данные.'),
+         ('В большинстве случаев да: замена матрицы, клавиатуры, аккумулятора и чистка не затрагивают диск. Если нужна работа с платой или накопителем, мы заранее предупредим и предложим сохранить данные.' if group == 'remont-noutbukov' else 'В большинстве случаев да: замена экрана, стекла, аккумулятора и разъёма не затрагивает данные. Если нужна работа с платой, мы заранее предупредим и предложим сохранить данные.')),
         (f'Что принести на диагностику {name}?',
-         'Принесите ноутбук и зарядное устройство. Расскажите, когда появилась проблема, падал ли ноутбук и заливали ли его. Это помогает быстрее найти причину.'),
+         f'Принесите {thing} и зарядное устройство, если оно есть. Расскажите, когда появилась проблема, падало ли устройство и попадала ли в него вода. Это помогает быстрее найти причину.'),
     ]
     ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}
