@@ -10,6 +10,8 @@ def load(name):
         return json.load(f)
 rates = load('repair_rates')
 pages = load('repair_map')
+import more_devices
+more_devices.prices(pages, dc.devices, dc.ADDED)
 families = {'remont-telefonov':'телефонов', 'remont-noutbukov':'ноутбуков', 'remont-planshetov':'планшетов'}
 css = """<style id="kr-rates">
 .kr-scope .kpc-h:has(.kpm-h img){grid-template-columns:32% minmax(0,1fr);background:#f4f6ff!important;border-radius:26px;padding:32px;gap:32px}
