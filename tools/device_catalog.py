@@ -22,6 +22,10 @@ for path, (parent, name, photo, exists, key) in devices.items():
     by_parent[parent].append(path)
     by_name[parent.split('/')[1], key] = path
 
+import more_devices
+ADDED = more_devices.extend(devices, brands, by_parent, by_name, norm)
+ADDED_SET = set(ADDED)
+
 jobs = {
     'zamena-ekrana': ('Замена экрана', 'Появились полосы, пропало изображение или экран не реагирует на касания? Сообщите, работает ли сенсор по всей площади.'),
     'zamena-akkumulyatora': ('Замена аккумулятора', 'Укажите, как быстро разряжается телефон и при каком заряде он выключается. Это поможет отличить износ батареи от неполадок питания.'),
@@ -126,6 +130,8 @@ def generate(old, render, popup, tel, phone):
             body += '<h2>Выберите модель</h2>'+grid(path)
         elif not job:
             body += worklinks(path)
+        if path in ADDED_SET and not job and path.startswith('/remont-noutbukov/'):
+            body += more_devices.seo_block(name, brands[parent][0] if parent in brands else name.split()[0], path)
         body += '<h2>Стоимость и сроки</h2><p>Для '+esc(name)+' стоимость зависит от неисправности и доступности деталей. Уточните возможность ремонта и срок по телефону или через форму выше.</p>'
         body += '<p>Гомель, ул. Рогачёвская, 13</p></div>'
         return path,render(path,h1,h1+' | Kepler',h1+'. '+tip,body,chain,name)
