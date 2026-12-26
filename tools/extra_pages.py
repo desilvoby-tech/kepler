@@ -550,6 +550,9 @@ FAULTS=[line.split('|') for line in """0|zamena-ekrana|Замена экрана
 4|ekran-steam-deck|Замена экрана Steam Deck|Замена экрана Steam Deck|После удара на дисплее появились тёмные участки или пропала реакция на касания.|Проверим шлейф и сенсор. Подберём совместимый дисплей и протестируем яркость, изображение и касания.|Уточните версию LCD или OLED и тип покрытия экрана.
 4|peregrev-i-shum|Перегрев и шум|Диагностика перегрева и шума игровых приставок|Консоль выдаёт предупреждение о перегреве, выключается или слышен скрежет.|Проверим обороты вентилятора, люфт подшипника и контакт радиатора. Определим, поможет ли обслуживание или нужна замена вентилятора.|Сообщите, через сколько минут возникает шум и в каких играх он заметнее.""".splitlines()]
 
+import more_pages
+FAULTS+=more_pages.FAULTS
+
 def fault_nav(gi,skip=''):
     links=''.join(f'<a href="{GROUPS[gi][1]}{slug}/">{label}</a>' for i,slug,label,*_ in FAULTS if int(i)==gi and slug!=skip)
     if not links:return ''
@@ -900,6 +903,7 @@ def legacy_rates(path,h):
 
 def inject(path, h):
     h=legacy_rates(path,h)
+    h=more_pages.inject(path,h)
     return compact_call(add_picker(path,offers(path,RU.enhance(path, laptop(DC.upgrade(path, _inject(path, h), CSS + M.CSS),path), POPUP))))
 
 
@@ -999,7 +1003,7 @@ def pages(read):
         return make(tpl, a, b, path, h1, title, desc, CSS + M.CSS + body, chain, name)
     pages_all = out + list(DC.generate(out, render, POPUP, TEL, PH))
     # генератор, а не список: страниц тысячи, вторая копия в памяти не нужна (24.12.2026)
-    return ((path, compact_call(add_picker(path,offers(path,RU.enhance(path, laptop(phone_details(path,h),path), POPUP))))) for path, h in pages_all+list(exchange_pages(render))+list(fault_pages(render,{p for p,h in pages_all}))+list(cooling_pages(render)))
+    return ((path, compact_call(add_picker(path,offers(path,RU.enhance(path, laptop(phone_details(path,h),path), POPUP))))) for path, h in pages_all+list(exchange_pages(render))+list(fault_pages(render,{p for p,h in pages_all}))+list(cooling_pages(render))+list(more_pages.appliance_pages(render,dict(EX_STYLE=EX_STYLE,POPUP=POPUP,TEL=TEL))))
 
 
 def menu():
