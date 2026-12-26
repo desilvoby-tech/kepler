@@ -186,7 +186,7 @@ def appliance_pages(render, ctx):
 
         def page(path, title_h1, lead, body_mid, chain, faq):
             desc = f'{title_h1}. {lead} Запись в Kepler, ул. Рогачёвская, 13.'
-            crumbs = ' › '.join(f'<a href="{u}">{E(n)}</a>' for n, u in chain[:-1]) + ' › ' + E(chain[-1][0])
+            crumbs = ' › '.join(f'<a href="{u}">{E(n)}</a>' for n, u in chain[1:-1]) + ' › ' + E(chain[-1][0])
             qa = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
             body = (f'{ex}<main class="kpc"><nav class="kpc-c" aria-label="Путь"><a href="/">Главная</a> › {crumbs}</nav>'
                     f'<div class="kpc-h"><div><h1>{E(title_h1)}</h1><p>{E(lead)}</p>'
