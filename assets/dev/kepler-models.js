@@ -37,6 +37,6 @@ more.onclick=()=>{limit+=12;show()};
 brand.onchange=input.oninput=()=>{limit=12;detail.open=false;const u=new URL(location.href);u.searchParams.delete('model');history.replaceState(null,'',u);show()};
 fetch('/assets/dev/'+box.dataset.keModels+'?v=2').then(r=>r.json()).then(data=>{
  all=data;for(const b of [...new Set(all.map(r=>r[0]))].sort())brand.add(new Option(b,b));
- show();box.hidden=false;const id=new URL(location.href).searchParams.get('model');const active=id&&all.find(r=>r[2]===id);if(active)choose(active);
+ const pre=box.dataset.keBrand;if(pre&&[...brand.options].some(o=>o.value===pre))brand.value=pre;show();box.hidden=false;const id=new URL(location.href).searchParams.get('model');const active=id&&all.find(r=>r[2]===id);if(active)choose(active);
 }).catch(()=>{box.hidden=true})
 })();
