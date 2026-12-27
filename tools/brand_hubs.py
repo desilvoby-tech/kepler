@@ -111,12 +111,17 @@ def _faq_ld(faq):
         ensure_ascii=False).replace('</', '<\\/')
 
 
+import seo_articles
+
+WIDTH_CSS = ('<style id="bh-width">.kpc[data-more-pages],.kpc[data-all-brands],.km-select{max-width:1200px;margin-left:auto;margin-right:auto;'
+             'padding-left:16px;padding-right:16px;box-sizing:border-box}.bh-article h3{font-size:19px;margin:20px 0 6px}.bh-article ul{padding-left:20px}</style>')
+
 LOGO = 'https://kepler.by/wp-content/uploads/2023/03/logo.png'
 _chunks = {}
 _hub = {}
 
 
-def photo_url(fn, r):
+def photo_url(fn, r, remote=False):
     """Адрес фото модели в каталоге Onlíner (как в поиске по моделям) или ''."""
     ref = r[3] if len(r) > 3 else ''
     if isinstance(ref, int):
@@ -127,7 +132,15 @@ def photo_url(fn, r):
             _chunks[key] = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else []
         ch = _chunks[key]
         ref = ch[ref % 800] if ref % 800 < len(ch) else ''
-    return 'https://imgproxy.onliner.by/' + ref if isinstance(ref, str) and ref else ''
+    if not (isinstance(ref, str) and ref):
+        return ''
+    u = 'https://imgproxy.onliner.by/' + ref
+    if remote:
+        return u
+    import hashlib
+    h = hashlib.sha1(u.encode()).hexdigest()[:16]
+    loc = f'/assets/dev/mp/{h[:2]}/{h}.webp'
+    return loc if os.path.exists(os.path.join(ROOT, loc.lstrip('/'))) else u
 
 
 def hub_info(sec):
@@ -210,6 +223,11 @@ def _grid(items):
 
 def _price_html(sec, gen, name):
     img, rows = hub_info(sec)
+    if not rows and sec in seo_articles.REPAIRS:
+        tr = ''.join(f'<tr><td>{E(x)}</td><td>{"Бесплатно при ремонте" if x.startswith("Диагностика") else "После диагностики"}</td></tr>' for x in seo_articles.REPAIRS[sec])
+        return (f'<h2>Цены на ремонт {E(gen)} {E(name)}</h2><table class="bh-price"><caption>Виды ремонта</caption>'
+                f'<tr><th>Вид ремонта</th><th>Стоимость</th></tr>{tr}</table>'
+                f'<p>Стоимость зависит от модели и цены детали: мастер называет точную сумму и срок после диагностики, до начала работ.</p>')
     if not rows:
         return (f'<h2>Цены на ремонт {E(gen)} {E(name)}</h2><p>Стоимость зависит от причины поломки и цены детали. '
                 f'Диагностика при ремонте бесплатна, а сумму и срок мы называем до начала работ.</p>')
@@ -280,6 +298,7 @@ def pages(render, ctx, model_index, add_picker, seen, wp_paths):
                     f'{stats}{_models_html(b, path)}'
                     f'<h2>Частые поломки {E(gen)} {E(name)}</h2><ul>{fl}</ul>' + (_grid(flinks) if flinks else '') +
                     _price_html(sec, gen, name) + _tail(name, gen, tel) +
+                    seo_articles.article(sec, name, gen, nom, faults, b['models'], root) +
                     f'<h2>Другие марки</h2>{_grid(others)}'
                     f'<h2>Вопросы и ответы</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in qa) +
                     f'<script type="application/ld+json">{_faq_ld(qa)}</script></main>')
@@ -289,8 +308,23 @@ def pages(render, ctx, model_index, add_picker, seen, wp_paths):
             yield path, add_picker(path, h, key=root, brand=b['raw'])
 
 
+def _ins(h, block):
+    q = h.find('<h2>Вопросы и ответы')
+    pos = q if q > 0 else h.find('<footer')
+    return h[:pos] + block + h[pos:]
+
+
 def decorate(path, h, model_index, add_picker):
-    """Страницы, сделанные другими модулями: мета-теги как у телефонов, выбор модели на странице марки, список всех марок на странице раздела."""
+    """Страницы, сделанные другими модулями: мета-теги как у телефонов, выбор модели на странице марки,
+    список всех марок на странице раздела, SEO-статья; нижние блоки по ширине сайта."""
+    import more_pages
+    h = _decorate(path, h, model_index, add_picker, more_pages)
+    if '<footer' in h and 'id="bh-width"' not in h and ('data-more-pages' in h or 'data-all-brands' in h or 'km-select' in h or 'bh-article' in h):
+        h = h.replace('</head>', WIDTH_CSS + '</head>', 1)
+    return h
+
+
+def _decorate(path, h, model_index, add_picker, more_pages):
     cat = catalog(model_index)
     parts = path.strip('/').split('/')
     if len(parts) == 1 and parts[0] in cat and 'data-all-brands' not in h and '<footer' in h:
@@ -303,16 +337,25 @@ def decorate(path, h, model_index, add_picker):
         sec = parts[0]
         for b in cat[sec]:
             if b['slug'] == parts[1]:
-                pos = h.find('<footer')
-                q = h.find('<h2>Вопросы и ответы')
-                h = h[:q if q > 0 else pos] + _tail(b['name'], CATS[sec][1], '+375293213333') + h[q if q > 0 else pos:]
+                what, gen, faults = CATS[sec]
+                h = _ins(h, _tail(b['name'], gen, '+375293213333'))
+                h = _ins(h, seo_articles.article(sec, b['name'], gen, NOM[sec], faults, b['models'], f'/{sec}/') if 'data-seo-article' not in h else '')
                 f = h.find('<h2>Частые поломки')
                 pos = f if f > 0 else h.find('<footer')
                 h = h[:pos] + _models_html(b, path) + h[pos:]
                 m = re.search(r'<title>(.*?)</title>', h)
                 d = re.search(r'<meta name="description" content="([^"]*)"', h)
-                what, gen, faults = CATS[sec]
                 h = polish_head(h, html.unescape(m[1]) if m else '', html.unescape(d[1]) if d else '',
                                 _keywords('', b['name'], gen, what, faults, b['models']), hub_info(sec)[0], f'Ремонт {gen} {b["name"]} в Гомеле')
                 return add_picker(path, h, key=f'/{sec}/', brand=b['raw'])
+    if len(parts) == 2 and parts[0] in seo_articles.ART and 'data-seo-article' not in h and '<footer' in h:
+        sec, s = parts
+        what, gen, faults = CATS[sec]
+        ap = more_pages.APPLIANCES.get(sec, {})
+        if s in ap.get('faults', {}):
+            v = ap['faults'][s]
+            return _ins(h, seo_articles.fault_article(sec, v[0], v[1], v[2], NOM[sec], gen, f'/{sec}/'))
+        for bn in ap.get('brands', {}):
+            if re.sub(r'[^a-z0-9]+', '-', bn.lower()).strip('-') == s:
+                return _ins(h, seo_articles.article(sec, bn, gen, NOM[sec], faults, [], f'/{sec}/'))
     return h
