@@ -351,6 +351,8 @@ def _compact(path, h):
     if '<footer' not in h or 'id="kp-cut"' in h:
         return h
     n = [0]
+    if 'data-all-brands' in h:   # марки уже есть полным списком ниже — короткий повтор убираем
+        h = re.sub(r'(<div class="kpc" data-more-pages>)<h2>Ремонт [^<]* по маркам</h2><div class="ke-exchange">(?:(?!</?div).)*</div>', r'\1', h, count=1, flags=re.S)
 
     def table(m):
         rows = m[0].count('<tr')
