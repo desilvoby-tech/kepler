@@ -224,8 +224,8 @@ def _grid(items):
 def _price_html(sec, gen, name):
     img, rows = hub_info(sec)
     if not rows and sec in seo_articles.REPAIRS:
-        tr = ''.join(f'<tr><td>{E(x)}</td><td>{"Бесплатно при ремонте" if x.startswith("Диагностика") else "После диагностики"}</td></tr>' for x in seo_articles.REPAIRS[sec])
-        return (f'<h2>Цены на ремонт {E(gen)} {E(name)}</h2><table class="bh-price"><caption>Виды ремонта</caption>'
+        tr = ''.join(f'<tr><td>{E(x)}</td><td>{(f"от {seo_articles.PRICES[sec][x]} BYN" if x in seo_articles.PRICES.get(sec, {}) else "Бесплатно при ремонте" if x.startswith("Диагностика") else "После диагностики")}</td></tr>' for x in seo_articles.REPAIRS[sec])
+        return (f'<h2>Цены на ремонт {E(gen)} {E(name)}</h2><table class="bh-price"><caption>Виды ремонта{" (ориентировочные цены)" if sec in seo_articles.PRICES else ""}</caption>'
                 f'<tr><th>Вид ремонта</th><th>Стоимость</th></tr>{tr}</table>'
                 f'<p>Стоимость зависит от модели и цены детали: мастер называет точную сумму и срок после диагностики, до начала работ.</p>')
     if not rows:
