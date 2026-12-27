@@ -1,0 +1,28 @@
+name: fetch-model-photos
+on:
+  workflow_dispatch:
+  push:
+    branches: [brand-hubs]
+    paths: ['.github/workflows/fetch-model-photos.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: brand-hubs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python3 tools/fetch_model_photos.py
+      - name: commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add assets/dev/mp
+          git diff --cached --quiet || git commit -m "Фото моделей для карточек марок (свой хостинг)"
+          git push origin HEAD:brand-hubs

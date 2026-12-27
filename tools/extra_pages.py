@@ -583,6 +583,7 @@ FAULTS=[line.split('|') for line in """0|zamena-ekrana|Замена экрана
 4|peregrev-i-shum|Перегрев и шум|Диагностика перегрева и шума игровых приставок|Консоль выдаёт предупреждение о перегреве, выключается или слышен скрежет.|Проверим обороты вентилятора, люфт подшипника и контакт радиатора. Определим, поможет ли обслуживание или нужна замена вентилятора.|Сообщите, через сколько минут возникает шум и в каких играх он заметнее.""".splitlines()]
 
 import more_pages
+import brand_hubs
 FAULTS+=more_pages.FAULTS
 
 def fault_nav(gi,skip=''):
@@ -781,13 +782,14 @@ def offers(path,h):
     return h[:i]+box+h[i:]
 
 MODEL_INDEX={"/remont-hlebopechek/":"models-hlebopechek.json","/remont-torgovogo-oborudovaniya/":"models-torgovogo-oborudovaniya.json","/remont-kofemashin/":"models-kofemashin.json","/remont-kondicionerov/":"models-kondicionerov.json","/remont-igrovyh-pristavok/":"models-igrovyh-pristavok.json","/remont-gejmpadov/":"models-gejmpadov.json","/remont-plit/":"models-plit.json","/remont-kompyuterov/":"models-kompyuterov.json","/remont-posudomoechnyh-mashin/":"models-posudomoechnyh-mashin.json","/remont-monitorov/":"models-monitorov.json","/remont-elektrotransporta/":"models-elektrotransporta.json","/remont-kuhonnyh-kombajnov/":"models-kuhonnyh-kombajnov.json","/remont-varochnyh-panelej/":"models-varochnyh-panelej.json","/remont-vytyazhek-v-gomele/":"models-vytyazhek-v-gomele.json","/remont-myasorubok/":"models-myasorubok.json","/remont-mikrovolnovok-v-gomele/":"models-mikrovolnovok-v-gomele.json","/remont-telefonov/":"models-telefonov.json","/remont-kompyuterov/imac-monobloki/":"models-kompyuterov-imac-monobloki.json","/remont-noutbukov/":"models-noutbukov.json","/remont-duhovyh-shkafov/":"models-duhovyh-shkafov.json","/remont-printerov/":"models-printerov.json","/remont-holodilnikov/":"models-holodilnikov.json","/remont-pylesosov-v-gomele/":"models-pylesosov-v-gomele.json","/remont-planshetov/":"models-planshetov.json","/remont-televizorov/":"models-televizorov.json","/remont-ibp/":"models-ibp.json","/remont-stiralnyh-mashin/":"models-stiralnyh-mashin.json","/remont-sushilnyh-mashin-v-gomele/":"models-sushilnyh-mashin-v-gomele.json","/remont-boylerov/":"models-boylerov.json","/remont-yandeks-stancij/":"models-yandeks-stancij.json"}
-def add_picker(path,h):
-    if path not in MODEL_INDEX:return h
-    panel=f'''<section class="kpc km-select" data-ke-models="{MODEL_INDEX[path]}" hidden>
+def add_picker(path,h,key=None,brand=''):
+    key=key or path
+    if key not in MODEL_INDEX:return h
+    panel=f'''<section class="kpc km-select" data-ke-models="{MODEL_INDEX[key]}" data-ke-brand="{H.escape(brand,quote=True)}" data-ke-brandmap="{MODEL_INDEX[key].replace("models-","brandmap-",1)}" data-ke-hub="{key}" hidden>
 <h2>Поиск по марке и модели</h2><div class="km-fields"><select aria-label="Марка"><option value="">Все марки</option></select><input type="search" aria-label="Модель" placeholder="Название или код модели"></div>
 <output aria-live="polite"></output><details><summary>Выбранная модель</summary><div class="km-view"></div><p>Укажите модель и опишите поломку при записи. Уточним доступность деталей, стоимость и срок ремонта.</p><div class="kpc-b"><a class="kpc-a" href="{POPUP}">Записаться на ремонт</a><a class="kpc-a o" href="tel:{TEL}">Позвонить</a></div></details>
 <div class="km-grid"></div><button type="button" class="kpc-a" hidden>Показать ещё</button><p>Модели и фотографии из каталога Onlíner</p></section>
-<script defer src="/assets/dev/kepler-models.js?v=2"></script>'''
+<script defer src="/assets/dev/kepler-models.js?v=4"></script>'''
     style="""<style>.km-select[hidden],.km-select [hidden]{display:none!important}.km-select{background:white;color:#183827;margin:20px auto;max-width:1180px;padding:18px}.km-fields,.km-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px;margin:12px 0}.km-fields input,.km-fields select,.km-grid button{width:100%;min-width:0;background:#fff;color:#123920;border:1px solid #d5e4d7;border-radius:12px;padding:12px;font:inherit;white-space:normal;overflow-wrap:anywhere}.km-grid button:hover{border-color:#087829;color:#09401a}.km-select img{display:block;width:100%;height:130px;object-fit:contain;margin:0 auto 10px}.km-select details:not([open]){display:none}.km-select details{background:#f1f8f2;padding:16px}.km-select summary{font-weight:bold}.km-select .km-view img{height:210px}@media(max-width:520px){.km-grid{grid-template-columns:1fr 1fr}.km-grid button{font-size:14px;padding:7px}}</style>"""
     h=h.replace('</head>',style+'</head>',1)
     pos=h.find('<h2>Частые поломки')
@@ -936,7 +938,7 @@ def legacy_rates(path,h):
 def inject(path, h):
     h=legacy_rates(path,h)
     h=more_pages.inject(path,h)
-    return compact_call(add_picker(path,offers(path,RU.enhance(path, laptop(DC.upgrade(path, _inject(path, h), CSS + M.CSS),path), POPUP))))
+    return brand_hubs.decorate(path, compact_call(add_picker(path,offers(path,RU.enhance(path, laptop(DC.upgrade(path, _inject(path, h), CSS + M.CSS),path), POPUP)))), MODEL_INDEX, add_picker)
 
 
 def _inject(path, h):
@@ -1037,7 +1039,10 @@ def pages(read):
         return make(tpl, a, b, path, h1, title, desc, CSS + M.CSS + body, chain, name)
     pages_all = out + list(DC.generate(out, render, POPUP, TEL, PH))
     # генератор, а не список: страниц тысячи, вторая копия в памяти не нужна (24.12.2026)
-    return ((path, more_pages.inject(path, compact_call(add_picker(path,offers(path,RU.enhance(path, laptop(phone_details(path,h),path), POPUP)))))) for path, h in pages_all+list(exchange_pages(render))+list(fault_pages(render,{p for p,h in pages_all}))+list(cooling_pages(render))+list(more_pages.appliance_pages(render,dict(EX_STYLE=EX_STYLE,POPUP=POPUP,TEL=TEL))))
+    rest = pages_all+list(exchange_pages(render))+list(fault_pages(render,{p for p,h in pages_all}))+list(cooling_pages(render))+list(more_pages.appliance_pages(render,dict(EX_STYLE=EX_STYLE,POPUP=POPUP,TEL=TEL)))
+    wp = {x['path'] for x in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'src','wpmirror','pages.json'),encoding='utf-8'))}
+    rest += list(brand_hubs.pages(render, dict(EX_STYLE=EX_STYLE,POPUP=POPUP,TEL=TEL), MODEL_INDEX, add_picker, {p for p,h in rest}, wp))
+    return ((path, brand_hubs.decorate(path, more_pages.inject(path, compact_call(add_picker(path,offers(path,RU.enhance(path, laptop(phone_details(path,h),path), POPUP))))), MODEL_INDEX, add_picker)) for path, h in rest)
 
 
 def menu():
