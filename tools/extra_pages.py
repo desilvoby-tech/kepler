@@ -1037,15 +1037,19 @@ def pages(read):
     out = [(path, DC.upgrade(path, page, CSS + M.CSS)) for path,page in out]
     def render(path, h1, title, desc, body, chain, name):
         return make(tpl, a, b, path, h1, title, desc, CSS + M.CSS + body, chain, name)
-    pages_all = out + list(DC.generate(out, render, POPUP, TEL, PH))
+    # страниц тысячи по 300 КБ: в памяти держим сжатыми, иначе сборка занимает 6 ГБ (28.12.2026)
+    import zlib
+    pack = lambda it: [(p, zlib.compress(h.encode('utf-8'), 1)) for p, h in it]
+    pages_all = pack(out) + pack(DC.generate(out, render, POPUP, TEL, PH))
+    out.clear()
     # генератор, а не список: страниц тысячи, вторая копия в памяти не нужна (24.12.2026)
-    rest = pages_all+list(exchange_pages(render))+list(fault_pages(render,{p for p,h in pages_all}))+list(cooling_pages(render))+list(more_pages.appliance_pages(render,dict(EX_STYLE=EX_STYLE,POPUP=POPUP,TEL=TEL)))
+    rest = pages_all+pack(exchange_pages(render))+pack(fault_pages(render,{p for p,h in pages_all}))+pack(cooling_pages(render))+pack(more_pages.appliance_pages(render,dict(EX_STYLE=EX_STYLE,POPUP=POPUP,TEL=TEL)))
     wp = {x['path'] for x in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'src','wpmirror','pages.json'),encoding='utf-8'))}
-    rest += list(brand_hubs.pages(render, dict(EX_STYLE=EX_STYLE,POPUP=POPUP,TEL=TEL), MODEL_INDEX, add_picker, {p for p,h in rest}, wp))
+    rest += pack(brand_hubs.pages(render, dict(EX_STYLE=EX_STYLE,POPUP=POPUP,TEL=TEL), MODEL_INDEX, add_picker, {p for p,h in rest}, wp))
     import work_pages
-    rest += list(work_pages.pages(render, dict(EX_STYLE=EX_STYLE,POPUP=POPUP,TEL=TEL), MODEL_INDEX, {p for p,h in rest} | wp))
-    rest += list(work_pages.fault_pages(render, dict(EX_STYLE=EX_STYLE,POPUP=POPUP,TEL=TEL), MODEL_INDEX, {p for p,h in rest} | wp))
-    return ((path, brand_hubs.decorate(path, more_pages.inject(path, compact_call(add_picker(path,offers(path,RU.enhance(path, laptop(phone_details(path,h),path), POPUP))))), MODEL_INDEX, add_picker)) for path, h in rest)
+    rest += pack(work_pages.pages(render, dict(EX_STYLE=EX_STYLE,POPUP=POPUP,TEL=TEL), MODEL_INDEX, {p for p,h in rest} | wp))
+    rest += pack(work_pages.fault_pages(render, dict(EX_STYLE=EX_STYLE,POPUP=POPUP,TEL=TEL), MODEL_INDEX, {p for p,h in rest} | wp))
+    return ((path, brand_hubs.decorate(path, more_pages.inject(path, compact_call(add_picker(path,offers(path,RU.enhance(path, laptop(phone_details(path,h),path), POPUP))))), MODEL_INDEX, add_picker)) for path, z in rest for h in (zlib.decompress(z).decode('utf-8'),))
 
 
 def menu():
