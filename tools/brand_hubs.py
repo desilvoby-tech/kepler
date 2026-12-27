@@ -318,10 +318,40 @@ def decorate(path, h, model_index, add_picker):
     """Страницы, сделанные другими модулями: мета-теги как у телефонов, выбор модели на странице марки,
     список всех марок на странице раздела, SEO-статья; нижние блоки по ширине сайта."""
     import more_pages
-    h = _decorate(path, h, model_index, add_picker, more_pages)
+    h = _cost_table(path, _decorate(path, h, model_index, add_picker, more_pages))
     if '<footer' in h and 'id="bh-width"' not in h and ('data-more-pages' in h or 'data-all-brands' in h or 'km-select' in h or 'bh-article' in h):
         h = h.replace('</head>', WIDTH_CSS + '</head>', 1)
     return h
+
+
+COST_RE = re.compile(r'<h2>Сколько стоит(?: ремонт\?)?</h2>(?:<p>[^<]*</p>)?')
+COST_CSS = '<style>.bh-price{width:100%;max-width:820px;border-collapse:collapse;margin:12px 0}.bh-price td,.bh-price th{border-bottom:1px solid #d5e4d7;padding:9px 8px;text-align:left}.bh-price caption{text-align:left;padding:4px 8px;color:#56655b}</style>'
+
+
+def _cost_table(path, h):
+    """Таблица видов ремонта и цен в разделах и на страницах неисправностей, где своей таблицы с ценами нет."""
+    parts = path.strip('/').split('/')
+    sec = parts[0]
+    if len(parts) > 2 or 'bh-price"' in h or re.search(r'<td[^>]*>[^<]*\d\s*BYN', h):
+        return h
+    if sec == 'remont-bytovoj-tehniki' and len(parts) == 1:
+        rows = [(f'<a href="/{k}/">{E(NOM[k][:1].upper() + NOM[k][1:])}</a>', f'от {min(v.values())} BYN') for k, v in seo_articles.PRICES.items()]
+        cap, head = 'Стоимость работы без запчастей, ориентировочно', 'Техника'
+    elif len(parts) == 2 and sec in seo_articles.ART and hub_info(sec)[1]:
+        # свои цены раздела
+        rows = [(E(a), E(b)) for a, b in hub_info(sec)[1][:20]]
+        cap, head = 'Стоимость работы без запчастей', 'Вид ремонта'
+    else:
+        items = seo_articles.REPAIRS.get(sec) or (seo_articles.REPAIRS_HUB.get(sec) if len(parts) == 1 else None)
+        if not items:
+            return h
+        pr = seo_articles.PRICES.get(sec, {})
+        rows = [(E(x), f'от {pr[x]} BYN' if x in pr else 'Бесплатно при ремонте' if x.startswith('Диагностика') else 'После диагностики') for x in items]
+        cap, head = ('Стоимость работы без запчастей, ориентировочно' if pr else 'Виды работ'), 'Вид ремонта'
+    t = (f'{COST_CSS}<h2>Сколько стоит ремонт</h2><table class="bh-price"><caption>{cap}</caption><tr><th>{head}</th><th>Стоимость</th></tr>'
+         + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in rows) + '</table>'
+         '<p>Цена зависит от модели, причины поломки и стоимости детали. Точную сумму и срок называем после диагностики, до начала работ.</p>')
+    return COST_RE.sub(lambda m: t, h, count=1)
 
 
 def _decorate(path, h, model_index, add_picker, more_pages):
