@@ -1,6 +1,9 @@
 name: fetch-model-photos
 on:
   workflow_dispatch:
+  push:
+    branches: [brand-hubs]
+    paths: ['.github/workflows/fetch-model-photos.yml']
 permissions:
   contents: write
 jobs:
