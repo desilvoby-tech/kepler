@@ -143,6 +143,15 @@ def photo_url(fn, r, remote=False):
     return loc if os.path.exists(os.path.join(ROOT, loc.lstrip('/'))) else u
 
 
+def _rate(raw):
+    """Цена как в самом разделе: то же правило ×0,6 и «от», что в extra_pages.starting_price."""
+    m = re.fullmatch(r'(?:от )?(\d+(?:[.,]\d+)?) BYN', raw)
+    if not m:
+        return raw
+    v = f"{round(float(m[1].replace(',', '.')) * 60 + 1e-6) / 100:.2f}".removesuffix('.00').replace('.', ',')
+    return f'от {v} BYN'
+
+
 def hub_info(sec):
     """Картинка для соцсетей и таблица цен со страницы раздела (если у раздела она есть)."""
     if sec in _hub:
@@ -159,7 +168,7 @@ def hub_info(sec):
                 c = [re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x))).strip() for x in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', tr, flags=re.S)]
                 c = [x for x in c if x and x != 'Заказать ремонт']
                 if len(c) >= 2 and c[0] != 'Поломка/неисправность' and c[1] != '-':
-                    rows.append((c[0], c[1]))
+                    rows.append((c[0], _rate(c[1])))
     _hub[sec] = (img, rows)
     return _hub[sec]
 
@@ -238,7 +247,7 @@ def _price_html(sec, gen, name):
 
 
 def _min_price(sec):
-    nums = [int(m[1]) for a, b in hub_info(sec)[1] for m in [re.search(r'(\d+)\s*BYN', b)] if m]
+    nums = [int(float(m[1].replace(',', '.'))) for a, b in hub_info(sec)[1] for m in [re.search(r'(\d+(?:,\d+)?)\s*BYN', b)] if m]
     return min(nums) if nums else 0
 
 
@@ -332,7 +341,7 @@ COST_CSS = '<style>.bh-price{width:100%;max-width:820px;border-collapse:collapse
 
 CUT_CSS = ('<style id="kp-cut">.kp-cut:not(.kp-open) tr:nth-child(n+8),.kp-cut:not(.kp-open)>a:nth-child(n+7),.kp-cut:not(.kp-open)>li:nth-child(n+13){display:none!important}'
            '.kp-art:not(.kp-open){max-height:170px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}'
-           '.kp-more{display:inline-block;margin:4px 0 18px;padding:10px 18px;border:1px solid #c9dfce;border-radius:12px;background:#fff;color:#088023!important;font:600 15px/1.2 Arial,sans-serif;cursor:pointer}'
+           '.kp-more{display:inline-block;margin:4px 0 18px;padding:10px 18px;border:1px solid #c9dfce;border-radius:12px;background:#fff!important;color:#088023!important;font:600 15px/1.2 Arial,sans-serif;cursor:pointer}'
            '@media(max-width:600px){.ke-exchange{grid-template-columns:1fr 1fr!important;gap:8px!important}.ke-exchange a{padding:10px!important;font-size:14px;line-height:1.35;overflow-wrap:anywhere}.ke-exchange a b{display:block}}</style>')
 
 
