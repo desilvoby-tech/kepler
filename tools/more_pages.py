@@ -171,8 +171,10 @@ def _faq_ld(faq):
 
 def appliance_pages(render, ctx):
     """Генератор (path, html) для страниц брендов и неисправностей. ctx: EX_STYLE, POPUP, TEL, GROUP."""
+    import brand_hubs
     ex, popup, tel = ctx['EX_STYLE'], ctx['POPUP'], ctx['TEL']
     for sec, d in APPLIANCES.items():
+        nom = brand_hubs.NOM[sec]
         root = f'/{sec}/'
         hub = (d['name'], root)
         brands = list(d['brands'])
@@ -182,6 +184,7 @@ def appliance_pages(render, ctx):
             return '<div class="ke-exchange">' + ''.join(f'<a href="{u}"><b>{E(t)}</b></a>' for t, u in items) + '</div>'
 
         brand_links = [(b, root + re.sub(r'[^a-z0-9]+', '-', b.lower()).strip('-') + '/') for b in brands]
+        brand_slugs = {u.split('/')[2] for _, u in brand_links}
         fault_links = [(v[0], root + k + '/') for k, v in faults.items()]
 
         def page(path, title_h1, lead, body_mid, chain, faq):
@@ -196,17 +199,21 @@ def appliance_pages(render, ctx):
                     f'<h2>Что подготовить к обращению</h2><p>{E(d["prep"])}</p>'
                     f'<h2>Вопросы и ответы</h2>{qa}'
                     f'<script type="application/ld+json">{_faq_ld(faq)}</script></main>')
-            return path, render(path, title_h1, title_h1 + ' | Kepler', desc, body, chain, d['what'])
+            ttl = title_h1 + (' — цены | Kepler' if path.count('/') == 3 and chain[-1][1] != path.rsplit('/', 2)[0] + '/' and title_h1.startswith('Ремонт') and path.split('/')[2] in brand_slugs else ' | Kepler')
+            h = render(path, title_h1, ttl, desc, body, chain, d['what'])
+            base = re.sub(r' в Гомеле.*', '', title_h1).lower()
+            kw = f'{base}, {base} в Гомеле, {base} цена, {base} сервисный центр Гомель, {d["name"].lower()} ремонт Гомель'
+            return path, brand_hubs.polish_head(h, ttl, desc, kw, brand_hubs.hub_info(sec)[0], title_h1)
 
         base = [('Главная', '/'), hub]
         # страницы брендов
         for (b, url) in brand_links:
-            h1 = f'Ремонт {d["what"]} {b} в Гомеле'
+            h1 = f'Ремонт {d["gen"]} {b} в Гомеле'
             others = nav([x for x in brand_links if x[1] != url])
             mid = (f'<h2>С чем обращаются владельцы {E(b)}</h2><p>{E(d["brands"][b])}</p>'
-                   f'<h2>Частые неисправности</h2>{nav(fault_links)}'
+                   f'<h2>Частые поломки</h2>{nav(fault_links)}'
                    f'<h2>Другие марки</h2>{others}')
-            faq = [(f'Ремонтируете {d["what"]} {b} в Гомеле?', f'Да, ремонтируем {d["what"]} {b} по адресу: Гомель, ул. Рогачёвская, 13. Перед ремонтом проводим диагностику и называем стоимость.'),
+            faq = [(f'Ремонтируете {nom} {b} в Гомеле?', f'Да, ремонтируем {nom} {b} по адресу: Гомель, ул. Рогачёвская, 13. Перед ремонтом проводим диагностику и называем стоимость.'),
                    (f'Сколько занимает ремонт {d["gen"]} {b}?', 'Срок зависит от неисправности и наличия детали. Простые работы часто выполняем быстро, точный срок называем после диагностики.'),
                    ('Нужно ли везти технику в сервис?', 'Принести устройство в сервис быстрее всего. Если это невозможно, уточните по телефону, возможен ли выезд к вам.')]
             yield page(url, h1, d['intro'], mid, base + [(b, url)], faq)
