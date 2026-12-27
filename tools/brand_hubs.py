@@ -320,6 +320,7 @@ def decorate(path, h, model_index, add_picker):
     import more_pages
     import work_pages
     h = work_pages.hub_block(path, _cost_table(path, _decorate(path, h, model_index, add_picker, more_pages)))
+    h = _compact(path, _windows(path, h))
     if '<footer' in h and 'id="bh-width"' not in h and ('data-more-pages' in h or 'data-all-brands' in h or 'km-select' in h or 'bh-article' in h):
         h = h.replace('</head>', WIDTH_CSS + '</head>', 1)
     return h
@@ -327,6 +328,67 @@ def decorate(path, h, model_index, add_picker):
 
 COST_RE = re.compile(r'<h2>Сколько стоит(?: ремонт\?)?</h2>(?:<p>[^<]*</p>)?')
 COST_CSS = '<style>.bh-price{width:100%;max-width:820px;border-collapse:collapse;margin:12px 0}.bh-price td,.bh-price th{border-bottom:1px solid #d5e4d7;padding:9px 8px;text-align:left}.bh-price caption{text-align:left;padding:4px 8px;color:#56655b}</style>'
+
+
+CUT_CSS = ('<style id="kp-cut">.kp-cut:not(.kp-open) tr:nth-child(n+8),.kp-cut:not(.kp-open)>a:nth-child(n+7),.kp-cut:not(.kp-open)>li:nth-child(n+13){display:none!important}'
+           '.kp-art:not(.kp-open){max-height:170px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}'
+           '.kp-more{display:inline-block;margin:4px 0 18px;padding:10px 18px;border:1px solid #c9dfce;border-radius:12px;background:#fff;color:#088023!important;font:600 15px/1.2 Arial,sans-serif;cursor:pointer}'
+           '@media(max-width:600px){.ke-exchange{grid-template-columns:1fr 1fr!important;gap:8px!important}.ke-exchange a{padding:10px!important;font-size:14px;line-height:1.35;overflow-wrap:anywhere}.ke-exchange a b{display:block}}</style>')
+
+
+def _more(text, less='Свернуть'):
+    return (f'<button type="button" class="kp-more" onclick="var o=this.previousElementSibling.classList.toggle(\'kp-open\');'
+            f'this.textContent=o?\'{less}\':\'{text}\'">{text}</button>')
+
+
+def _cls(tag, name):
+    """Добавить класс в открывающий тег."""
+    return re.sub(r'class="', f'class="{name} ', tag, count=1) if 'class="' in tag else tag[:-1] + f' class="{name}">'
+
+
+def _compact(path, h):
+    """Длинные прайсы, списки ссылок и статьи: начало + кнопка «Смотреть ещё» (владелец, 28.12.2026). Текст остаётся в странице."""
+    if '<footer' not in h or 'id="kp-cut"' in h:
+        return h
+    n = [0]
+
+    def table(m):
+        rows = m[0].count('<tr')
+        if rows < 10 or not re.search(r'BYN|диагностик', m[0]) or path == '/ceny-na-remont/':
+            return m[0]
+        n[0] += 1
+        return _cls(m[1], 'kp-cut') + m[2] + _more(f'Смотреть ещё ({rows - 7})')
+
+    def links(m):
+        k = m[2].count('<a ')
+        if k < 8:
+            return m[0]
+        n[0] += 1
+        return _cls(m[1], 'kp-cut') + m[2] + '</div>' + _more(f'Смотреть ещё ({k - 6})')
+
+    def models(m):
+        k = m[2].count('<li')
+        if k < 16:
+            return m[0]
+        n[0] += 1
+        return _cls(m[1], 'kp-cut') + m[2] + '</ul>' + _more(f'Смотреть ещё ({k - 12})')
+
+    def art(m):
+        n[0] += 1
+        return _cls(m[1], 'kp-art') + m[2] + '</article>' + _more('Развернуть')
+
+    h = re.sub(r'(<table\b[^>]*>)(.*?</table>)', table, h, flags=re.S)
+    h = re.sub(r'(<div class="ke-exchange">)((?:(?!</?div).)*)</div>', links, h, flags=re.S)
+    h = re.sub(r'(<ul class="bh-models">)(.*?)</ul>', models, h, flags=re.S)
+    h = re.sub(r'(<article class="bh-article"[^>]*>)(.*?)</article>', art, h, flags=re.S)
+    return h.replace('</head>', CUT_CSS + '</head>', 1) if n[0] or 'ke-exchange' in h else h
+
+
+def _windows(path, h):
+    """Установка Windows — от 40 BYN на всех страницах (владелец, 28.12.2026)."""
+    if path in ('/ustanovka-windows/', '/kompyuternaya-pomoshh/ustanovka-windows/', '/kompyuternaya-pomoshh/ustanovka-programm/', '/kompyuternaya-pomoshh/ustanovka-draiverov/'):
+        h = re.sub(r'\b(?:18|24)(?=(?:&nbsp;|\s|<[^>]+>)*BYN)', '40', h)
+    return re.sub(r'(Установка (?:операционной системы )?windows(?:(?!BYN|<tr|</tr).){0,260}?)\b(?:72|18|24)(?= BYN)', r'\g<1>40', h, flags=re.I | re.S)
 
 
 def _cost_table(path, h):
@@ -340,7 +402,7 @@ def _cost_table(path, h):
         cap, head = 'Ориентировочная стоимость, самая низкая цена по каждому виду техники', 'Техника'
     elif len(parts) == 2 and sec in seo_articles.ART and hub_info(sec)[1]:
         # свои цены раздела
-        rows = [(E(a), E(b)) for a, b in hub_info(sec)[1][:20]]
+        rows = [(E(a), E(b)) for a, b in hub_info(sec)[1][:40]]
         cap, head = 'Стоимость работы без запчастей', 'Вид ремонта'
     else:
         items = seo_articles.REPAIRS.get(sec) or (seo_articles.REPAIRS_HUB.get(sec) if len(parts) == 1 else None)

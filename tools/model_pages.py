@@ -10,7 +10,7 @@ E = H.escape
 T = '/remont-telefonov/'
 BR = {'remont-aifonov-v-gomele': 'iPhone', 'samsung': 'Samsung', 'xiaomi': 'Xiaomi и Redmi', 'roso': 'Poco', 'huawei': 'Huawei', 'honor': 'Honor', 'realme': 'Realme', 'tecno': 'Tecno', 'infinix': 'Infinix', 'oppo': 'Oppo'}
 p2 = lambda x: f'{x:.2f}'.replace('.', ',').replace(',00', '')
-rng = lambda a, b: f'{p2(a)} BYN' if a == b else f'{p2(a)}–{p2(b)} BYN'
+rng = lambda a, b: f'{p2(a)} BYN' if a == b else f'от {p2(a)} BYN'   # только «от», без верхней цены (владелец, 28.12.2026)
 nat = lambda s: [int(x) if x.isdigit() else x.lower() for x in re.split(r'(\d+)', s)]
 # Realme, Tecno, Infinix и Oppo — отдельные страницы (владелец, 22.12.2026); в данных магазина они лежат вместе под 'realme'.
 MOVED = []                                              # (старый адрес модели, новый) — для перенаправлений
