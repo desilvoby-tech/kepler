@@ -318,7 +318,8 @@ def decorate(path, h, model_index, add_picker):
     """Страницы, сделанные другими модулями: мета-теги как у телефонов, выбор модели на странице марки,
     список всех марок на странице раздела, SEO-статья; нижние блоки по ширине сайта."""
     import more_pages
-    h = _cost_table(path, _decorate(path, h, model_index, add_picker, more_pages))
+    import work_pages
+    h = work_pages.hub_block(path, _cost_table(path, _decorate(path, h, model_index, add_picker, more_pages)))
     if '<footer' in h and 'id="bh-width"' not in h and ('data-more-pages' in h or 'data-all-brands' in h or 'km-select' in h or 'bh-article' in h):
         h = h.replace('</head>', WIDTH_CSS + '</head>', 1)
     return h

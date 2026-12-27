@@ -1042,6 +1042,8 @@ def pages(read):
     rest = pages_all+list(exchange_pages(render))+list(fault_pages(render,{p for p,h in pages_all}))+list(cooling_pages(render))+list(more_pages.appliance_pages(render,dict(EX_STYLE=EX_STYLE,POPUP=POPUP,TEL=TEL)))
     wp = {x['path'] for x in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'src','wpmirror','pages.json'),encoding='utf-8'))}
     rest += list(brand_hubs.pages(render, dict(EX_STYLE=EX_STYLE,POPUP=POPUP,TEL=TEL), MODEL_INDEX, add_picker, {p for p,h in rest}, wp))
+    import work_pages
+    rest += list(work_pages.pages(render, dict(EX_STYLE=EX_STYLE,POPUP=POPUP,TEL=TEL), MODEL_INDEX, {p for p,h in rest} | wp))
     return ((path, brand_hubs.decorate(path, more_pages.inject(path, compact_call(add_picker(path,offers(path,RU.enhance(path, laptop(phone_details(path,h),path), POPUP))))), MODEL_INDEX, add_picker)) for path, h in rest)
 
 
