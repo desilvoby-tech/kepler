@@ -337,7 +337,7 @@ def _cost_table(path, h):
         return h
     if sec == 'remont-bytovoj-tehniki' and len(parts) == 1:
         rows = [(f'<a href="/{k}/">{E(NOM[k][:1].upper() + NOM[k][1:])}</a>', f'от {min(v.values())} BYN') for k, v in seo_articles.PRICES.items()]
-        cap, head = 'Стоимость работы без запчастей, ориентировочно', 'Техника'
+        cap, head = 'Ориентировочная стоимость, самая низкая цена по каждому виду техники', 'Техника'
     elif len(parts) == 2 and sec in seo_articles.ART and hub_info(sec)[1]:
         # свои цены раздела
         rows = [(E(a), E(b)) for a, b in hub_info(sec)[1][:20]]
@@ -348,7 +348,7 @@ def _cost_table(path, h):
             return h
         pr = seo_articles.PRICES.get(sec, {})
         rows = [(E(x), f'от {pr[x]} BYN' if x in pr else 'Бесплатно при ремонте' if x.startswith('Диагностика') else 'После диагностики') for x in items]
-        cap, head = ('Стоимость работы без запчастей, ориентировочно' if pr else 'Виды работ'), 'Вид ремонта'
+        cap, head = ('Ориентировочная стоимость, входит ли деталь — уточним после диагностики' if sec in seo_articles.WITH_PARTS else 'Стоимость работы без запчастей, ориентировочно' if pr else 'Виды работ'), 'Вид ремонта'
     t = (f'{COST_CSS}<h2>Сколько стоит ремонт</h2><table class="bh-price"><caption>{cap}</caption><tr><th>{head}</th><th>Стоимость</th></tr>'
          + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in rows) + '</table>'
          '<p>Цена зависит от модели, причины поломки и стоимости детали. Точную сумму и срок называем после диагностики, до начала работ.</p>')
