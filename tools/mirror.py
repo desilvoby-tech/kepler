@@ -101,9 +101,12 @@ def process(h):
         h = re.sub(r"<meta name='robots' content='[^']*' />", '', h)
         h = h.replace('<meta charset="UTF-8">', '<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">', 1)
     b = urlpath(BASE) if TEST else ''
-    h = re.sub(r"""<link\b[^>]*\srel\s*=\s*['"](?:shortcut\s+)?icon['"][^>]*>""", '', h, flags=re.I)
-    icon = f'<link rel="icon" type="image/png" sizes="64x64" href="{b}/assets/favicon-sk.png">'
-    h = re.sub(r'</head>', lambda _: icon + '\n</head>', h, count=1, flags=re.I)
+    # 28.12.2026 (владелец): вернули прежний значок со звездой (cropped-логотип3 из WordPress) — значок СК-Сервис больше не подставляем
+    if not re.search(r"""<link\b[^>]*\srel\s*=\s*['"](?:shortcut\s+)?icon['"]""", h, flags=re.I):  # страницам без значка — тоже звезда
+        icon = (f'<link rel="icon" href="{b}/wp-content/uploads/2026/04/cropped-логотип3-32x32.jpg" sizes="32x32" />'
+                f'<link rel="icon" href="{b}/wp-content/uploads/2026/04/cropped-логотип3-192x192.jpg" sizes="192x192" />'
+                f'<link rel="apple-touch-icon" href="{b}/wp-content/uploads/2026/04/cropped-логотип3-180x180.jpg" />')
+        h = re.sub(r'</head>', lambda _: icon + '\n</head>', h, count=1, flags=re.I)
     tail = CHAT_TAGS.format(b=b) + f'<script src="{b}/assets/kepler-forms.js?v=4" defer></script>' + f'<script src="{b}/assets/kepler-extra.js?v=24" defer></script>'  # 23.12.2026: плитки «Что мы ремонтируем?» — кликабельны
     assert h.count('</body>') == 1, 'нет </body>'
     h = h.replace('</body>', tail + '\n</body>')
