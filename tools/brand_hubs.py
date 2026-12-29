@@ -143,15 +143,6 @@ def photo_url(fn, r, remote=False):
     return loc if os.path.exists(os.path.join(ROOT, loc.lstrip('/'))) else u
 
 
-def _rate(raw):
-    """Цена как в самом разделе: то же правило ×0,6 и «от», что в extra_pages.starting_price."""
-    m = re.fullmatch(r'(?:от )?(\d+(?:[.,]\d+)?) BYN', raw)
-    if not m:
-        return raw
-    v = f"{round(float(m[1].replace(',', '.')) * 60 + 1e-6) / 100:.2f}".removesuffix('.00').replace('.', ',')
-    return f'от {v} BYN'
-
-
 def hub_info(sec):
     """Картинка для соцсетей и таблица цен со страницы раздела (если у раздела она есть)."""
     if sec in _hub:
@@ -168,7 +159,7 @@ def hub_info(sec):
                 c = [re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x))).strip() for x in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', tr, flags=re.S)]
                 c = [x for x in c if x and x != 'Заказать ремонт']
                 if len(c) >= 2 and c[0] != 'Поломка/неисправность' and c[1] != '-':
-                    rows.append((c[0], _rate(c[1])))
+                    rows.append((c[0], c[1]))
     _hub[sec] = (img, rows)
     return _hub[sec]
 
@@ -247,7 +238,7 @@ def _price_html(sec, gen, name):
 
 
 def _min_price(sec):
-    nums = [int(float(m[1].replace(',', '.'))) for a, b in hub_info(sec)[1] for m in [re.search(r'(\d+(?:,\d+)?)\s*BYN', b)] if m]
+    nums = [int(m[1]) for a, b in hub_info(sec)[1] for m in [re.search(r'(\d+)\s*BYN', b)] if m]
     return min(nums) if nums else 0
 
 
@@ -327,105 +318,11 @@ def decorate(path, h, model_index, add_picker):
     """Страницы, сделанные другими модулями: мета-теги как у телефонов, выбор модели на странице марки,
     список всех марок на странице раздела, SEO-статья; нижние блоки по ширине сайта."""
     import more_pages
-    import work_pages
-    h = work_pages.hub_block(path, _cost_table(path, _decorate(path, h, model_index, add_picker, more_pages)))
-    h = _compact(path, _windows(path, h))
+    h = _decorate(path, h, model_index, add_picker, more_pages)
+    h = fill_head(path, h)
     if '<footer' in h and 'id="bh-width"' not in h and ('data-more-pages' in h or 'data-all-brands' in h or 'km-select' in h or 'bh-article' in h):
         h = h.replace('</head>', WIDTH_CSS + '</head>', 1)
     return h
-
-
-COST_RE = re.compile(r'<h2>Сколько стоит(?: ремонт\?)?</h2>(?:<p>[^<]*</p>)?')
-COST_CSS = '<style>.bh-price{width:100%;max-width:820px;border-collapse:collapse;margin:12px 0}.bh-price td,.bh-price th{border-bottom:1px solid #d5e4d7;padding:9px 8px;text-align:left}.bh-price caption{text-align:left;padding:4px 8px;color:#56655b}</style>'
-
-
-CUT_CSS = ('<style id="kp-cut">.kp-cut:not(.kp-open) tr:nth-child(n+8),.kp-cut:not(.kp-open)>a:nth-child(n+7),.kp-cut:not(.kp-open)>li:nth-child(n+13){display:none!important}'
-           '.kp-art:not(.kp-open){max-height:170px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}'
-           '.kp-more{display:inline-block;margin:4px 0 18px;padding:10px 18px;border:1px solid #c9dfce;border-radius:12px;background:#fff!important;color:#088023!important;font:600 15px/1.2 Arial,sans-serif;cursor:pointer}'
-           '@media(max-width:600px){.ke-exchange{grid-template-columns:1fr 1fr!important;gap:8px!important}.ke-exchange a{padding:10px!important;font-size:14px;line-height:1.35;overflow-wrap:anywhere}.ke-exchange a b{display:block}}</style>')
-
-
-def _more(text, less='Свернуть'):
-    return (f'<button type="button" class="kp-more" onclick="var o=this.previousElementSibling.classList.toggle(\'kp-open\');'
-            f'this.textContent=o?\'{less}\':\'{text}\'">{text}</button>')
-
-
-def _cls(tag, name):
-    """Добавить класс в открывающий тег."""
-    return re.sub(r'class="', f'class="{name} ', tag, count=1) if 'class="' in tag else tag[:-1] + f' class="{name}">'
-
-
-def _compact(path, h):
-    """Длинные прайсы, списки ссылок и статьи: начало + кнопка «Смотреть ещё» (владелец, 28.12.2026). Текст остаётся в странице."""
-    if '<footer' not in h or 'id="kp-cut"' in h:
-        return h
-    n = [0]
-    if 'data-all-brands' in h:   # марки уже есть полным списком ниже — короткий повтор убираем
-        h = re.sub(r'(<div class="kpc" data-more-pages>)<h2>Ремонт [^<]* по маркам</h2><div class="ke-exchange">(?:(?!</?div).)*</div>', r'\1', h, count=1, flags=re.S)
-
-    def table(m):
-        rows = m[0].count('<tr')
-        if rows < 10 or not re.search(r'BYN|диагностик', m[0]) or path == '/ceny-na-remont/':
-            return m[0]
-        n[0] += 1
-        return _cls(m[1], 'kp-cut') + m[2] + _more(f'Смотреть ещё ({rows - 7})')
-
-    def links(m):
-        k = m[2].count('<a ')
-        if k < 8:
-            return m[0]
-        n[0] += 1
-        return _cls(m[1], 'kp-cut') + m[2] + '</div>' + _more(f'Смотреть ещё ({k - 6})')
-
-    def models(m):
-        k = m[2].count('<li')
-        if k < 16:
-            return m[0]
-        n[0] += 1
-        return _cls(m[1], 'kp-cut') + m[2] + '</ul>' + _more(f'Смотреть ещё ({k - 12})')
-
-    def art(m):
-        n[0] += 1
-        return _cls(m[1], 'kp-art') + m[2] + '</article>' + _more('Развернуть')
-
-    h = re.sub(r'(<table\b[^>]*>)(.*?</table>)', table, h, flags=re.S)
-    h = re.sub(r'(<div class="ke-exchange">)((?:(?!</?div).)*)</div>', links, h, flags=re.S)
-    h = re.sub(r'(<ul class="bh-models">)(.*?)</ul>', models, h, flags=re.S)
-    h = re.sub(r'(<article class="bh-article"[^>]*>)(.*?)</article>', art, h, flags=re.S)
-    return h.replace('</head>', CUT_CSS + '</head>', 1) if n[0] or 'ke-exchange' in h else h
-
-
-def _windows(path, h):
-    """Установка Windows — от 40 BYN на всех страницах (владелец, 28.12.2026)."""
-    if path in ('/ustanovka-windows/', '/kompyuternaya-pomoshh/ustanovka-windows/', '/kompyuternaya-pomoshh/ustanovka-programm/', '/kompyuternaya-pomoshh/ustanovka-draiverov/'):
-        h = re.sub(r'\b(?:18|24)(?=(?:&nbsp;|\s|<[^>]+>)*BYN)', '40', h)
-    return re.sub(r'(Установка (?:операционной системы )?windows(?:(?!BYN|<tr|</tr).){0,260}?)\b(?:72|18|24)(?= BYN)', r'\g<1>40', h, flags=re.I | re.S)
-
-
-def _cost_table(path, h):
-    """Таблица видов ремонта и цен в разделах и на страницах неисправностей, где своей таблицы с ценами нет."""
-    parts = path.strip('/').split('/')
-    sec = parts[0]
-    if len(parts) > 2 or 'bh-price"' in h or re.search(r'<td[^>]*>[^<]*\d\s*BYN', h):
-        return h
-    if sec == 'remont-bytovoj-tehniki' and len(parts) == 1:
-        rows = [(f'<a href="/{k}/">{E(NOM[k][:1].upper() + NOM[k][1:])}</a>', f'от {min(v.values())} BYN') for k, v in seo_articles.PRICES.items()]
-        cap, head = 'Ориентировочная стоимость, самая низкая цена по каждому виду техники', 'Техника'
-    elif len(parts) == 2 and sec in seo_articles.ART and hub_info(sec)[1]:
-        # свои цены раздела
-        rows = [(E(a), E(b)) for a, b in hub_info(sec)[1][:40]]
-        cap, head = 'Стоимость работы без запчастей', 'Вид ремонта'
-    else:
-        items = seo_articles.REPAIRS.get(sec) or (seo_articles.REPAIRS_HUB.get(sec) if len(parts) == 1 else None)
-        if not items:
-            return h
-        pr = seo_articles.PRICES.get(sec, {})
-        rows = [(E(x), f'от {pr[x]} BYN' if x in pr else 'Бесплатно при ремонте' if x.startswith('Диагностика') else 'После диагностики') for x in items]
-        cap, head = ('Ориентировочная стоимость, входит ли деталь — уточним после диагностики' if sec in seo_articles.WITH_PARTS else 'Стоимость работы без запчастей, ориентировочно' if pr else 'Виды работ'), 'Вид ремонта'
-    t = (f'{COST_CSS}<h2>Сколько стоит ремонт</h2><table class="bh-price"><caption>{cap}</caption><tr><th>{head}</th><th>Стоимость</th></tr>'
-         + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in rows) + '</table>'
-         '<p>Цена зависит от модели, причины поломки и стоимости детали. Точную сумму и срок называем после диагностики, до начала работ.</p>')
-    return COST_RE.sub(lambda m: t, h, count=1)
 
 
 def _decorate(path, h, model_index, add_picker, more_pages):
@@ -442,6 +339,8 @@ def _decorate(path, h, model_index, add_picker, more_pages):
         for b in cat[sec]:
             if b['slug'] == parts[1]:
                 what, gen, faults = CATS[sec]
+                if '<table' not in h:
+                    h = _ins(h, _price_html(sec, gen, b['name']))
                 h = _ins(h, _tail(b['name'], gen, '+375293213333'))
                 h = _ins(h, seo_articles.article(sec, b['name'], gen, NOM[sec], faults, b['models'], f'/{sec}/') if 'data-seo-article' not in h else '')
                 f = h.find('<h2>Частые поломки')
@@ -458,8 +357,32 @@ def _decorate(path, h, model_index, add_picker, more_pages):
         ap = more_pages.APPLIANCES.get(sec, {})
         if s in ap.get('faults', {}):
             v = ap['faults'][s]
+            if '<table' not in h:
+                h = _ins(h, _price_html(sec, gen, v[0].lower()))
             return _ins(h, seo_articles.fault_article(sec, v[0], v[1], v[2], NOM[sec], gen, f'/{sec}/'))
         for bn in ap.get('brands', {}):
             if re.sub(r'[^a-z0-9]+', '-', bn.lower()).strip('-') == s:
+                if '<table' not in h:
+                    h = _ins(h, _price_html(sec, gen, bn))
                 return _ins(h, seo_articles.article(sec, bn, gen, NOM[sec], faults, [], f'/{sec}/'))
     return h
+
+
+SKIP = ('remont-telefonov', 'remont-noutbukov', 'remont-planshetov')
+
+
+def fill_head(path, h):
+    """Старые страницы разделов без keywords / og:image: добавить из заголовка (телефоны, ноутбуки, планшеты не трогаем)."""
+    parts = path.strip('/').split('/')
+    if not parts[0].startswith('remont-') or parts[0] in SKIP or 'name="keywords"' in h:
+        return h
+    m = re.search(r'<title>(.*?)</title>', h)
+    d = re.search(r'<meta name="description" content="([^"]*)"', h)
+    h1 = re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S)
+    if not m:
+        return h
+    title = html.unescape(m[1])
+    base = re.sub(r'<[^>]+>', '', html.unescape(h1[1])).strip() if h1 else title.split('|')[0].strip(' —')
+    kw = f'{base}, {base.lower()} цена, ремонт в Гомеле, сервисный центр Kepler, диагностика, гарантия'
+    og = re.search(r'<meta property="og:image" content="([^"]*)"', h)
+    return polish_head(h, title, html.unescape(d[1]) if d else '', kw, html.unescape(og[1]) if og else LOGO, base)
