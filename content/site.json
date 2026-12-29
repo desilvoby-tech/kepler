@@ -199,6 +199,7 @@
   "verification": "f612c7d25f5690ad41496fcfdbf8d1"
  },
  "redirects": {
+  "/ustanovka-windows/": "/kompyuternaya-pomoshh/ustanovka-programm/",
   "/tag/вирусы/": "/kompyuternaya-pomoshh/udalenie-virusov/",
   "/tag/диагностика-компьютеров/": "/remont-kompyuterov/",
   "/tag/компьютер-не-включается/": "/vse-stati/kompyuter-ne-vklyuchaetsya-ishchem-i-ustranyaem-prichinu/",
