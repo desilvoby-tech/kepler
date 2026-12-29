@@ -1,0 +1,95 @@
+/* 29.12.2026: кнопка «Заказать ремонт / услугу / установку» в первом экране на телефоне (kepler.by).
+   Было: зелёная рамка 10 px вокруг белой кнопки и большие отступы — на главной кнопка уходила под нижнюю панель
+   («Вызвать курьера» / «Заказать услугу»). Стало: рамка 2 px, зелёно-белое свечение, первый экран компактнее.
+   Рамка — это фон колонки (#00991f) с отступом 10 px, поэтому правим отступ колонки (id колонок — из WordPress/Elementor).
+   Новая страница с такой кнопкой: добавить id её колонки в три списка ниже. Подключается в tools/mirror.py. */
+@media (max-width: 767px) {
+  /* тонкая зелёная рамка и свечение */
+  .elementor-element-3e61762 > .elementor-widget-wrap.elementor-element-populated,
+  .elementor-element-0316f6a > .elementor-widget-wrap.elementor-element-populated,
+  .elementor-element-8fae3d6 > .elementor-widget-wrap.elementor-element-populated,
+  .elementor-element-4e8a2f4 > .elementor-widget-wrap.elementor-element-populated,
+  .elementor-element-951e083 > .elementor-widget-wrap.elementor-element-populated,
+  .elementor-element-2c8c6f5 > .elementor-widget-wrap.elementor-element-populated,
+  .elementor-element-9632e1c > .elementor-widget-wrap.elementor-element-populated,
+  .elementor-element-e8fa15a > .elementor-widget-wrap.elementor-element-populated,
+  .elementor-element-3f7765e > .elementor-widget-wrap.elementor-element-populated {
+    padding: 2px !important;
+    margin-top: 12px !important;
+    margin-bottom: 10px !important;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.85), 0 0 10px 2px rgba(255,255,255,.55), 0 0 22px 6px rgba(0,153,31,.55) !important;
+    animation: kplGlow 2.6s ease-in-out infinite;
+  }
+  .elementor-element-3e61762 > .elementor-widget-wrap .elementor-button,
+  .elementor-element-0316f6a > .elementor-widget-wrap .elementor-button,
+  .elementor-element-8fae3d6 > .elementor-widget-wrap .elementor-button,
+  .elementor-element-4e8a2f4 > .elementor-widget-wrap .elementor-button,
+  .elementor-element-951e083 > .elementor-widget-wrap .elementor-button,
+  .elementor-element-2c8c6f5 > .elementor-widget-wrap .elementor-button,
+  .elementor-element-9632e1c > .elementor-widget-wrap .elementor-button,
+  .elementor-element-e8fa15a > .elementor-widget-wrap .elementor-button,
+  .elementor-element-3f7765e > .elementor-widget-wrap .elementor-button {
+    padding-top: 13px !important;
+    padding-bottom: 13px !important;
+  }
+  /* первый экран с такой кнопкой компактнее: заголовок и текст ближе друг к другу */
+  .elementor-widget-wrap.elementor-element-populated:has(h1):has(
+    .elementor-element-3e61762,
+    .elementor-element-0316f6a,
+    .elementor-element-8fae3d6,
+    .elementor-element-4e8a2f4,
+    .elementor-element-951e083,
+    .elementor-element-2c8c6f5,
+    .elementor-element-9632e1c,
+    .elementor-element-e8fa15a,
+    .elementor-element-3f7765e) {
+    padding-top: 22px !important;
+    padding-bottom: 14px !important;
+  }
+  .elementor-widget-wrap.elementor-element-populated:has(h1):has(
+    .elementor-element-3e61762,
+    .elementor-element-0316f6a,
+    .elementor-element-8fae3d6,
+    .elementor-element-4e8a2f4,
+    .elementor-element-951e083,
+    .elementor-element-2c8c6f5,
+    .elementor-element-9632e1c,
+    .elementor-element-e8fa15a,
+    .elementor-element-3f7765e) h1 { font-size: 28px !important; line-height: 34px !important; }
+  .elementor-widget-wrap.elementor-element-populated:has(h1):has(
+    .elementor-element-3e61762,
+    .elementor-element-0316f6a,
+    .elementor-element-8fae3d6,
+    .elementor-element-4e8a2f4,
+    .elementor-element-951e083,
+    .elementor-element-2c8c6f5,
+    .elementor-element-9632e1c,
+    .elementor-element-e8fa15a,
+    .elementor-element-3f7765e) > .elementor-element { margin-top: 0 !important; margin-bottom: 12px !important; }
+  .elementor-widget-wrap.elementor-element-populated:has(h1):has(
+    .elementor-element-3e61762,
+    .elementor-element-0316f6a,
+    .elementor-element-8fae3d6,
+    .elementor-element-4e8a2f4,
+    .elementor-element-951e083,
+    .elementor-element-2c8c6f5,
+    .elementor-element-9632e1c,
+    .elementor-element-e8fa15a,
+    .elementor-element-3f7765e) p { margin-bottom: 10px !important; }
+  .elementor-element-d71bc14 { padding-top: 12px !important; padding-bottom: 12px !important; }
+}
+@keyframes kplGlow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(255,255,255,.85), 0 0 8px 1px rgba(255,255,255,.45), 0 0 18px 4px rgba(0,153,31,.45); }
+  50%      { box-shadow: 0 0 0 1px #fff, 0 0 14px 3px rgba(255,255,255,.75), 0 0 28px 8px rgba(0,153,31,.7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .elementor-element-3e61762 > .elementor-widget-wrap.elementor-element-populated,
+  .elementor-element-0316f6a > .elementor-widget-wrap.elementor-element-populated,
+  .elementor-element-8fae3d6 > .elementor-widget-wrap.elementor-element-populated,
+  .elementor-element-4e8a2f4 > .elementor-widget-wrap.elementor-element-populated,
+  .elementor-element-951e083 > .elementor-widget-wrap.elementor-element-populated,
+  .elementor-element-2c8c6f5 > .elementor-widget-wrap.elementor-element-populated,
+  .elementor-element-9632e1c > .elementor-widget-wrap.elementor-element-populated,
+  .elementor-element-e8fa15a > .elementor-widget-wrap.elementor-element-populated,
+  .elementor-element-3f7765e > .elementor-widget-wrap.elementor-element-populated { animation: none; }
+}
