@@ -112,8 +112,9 @@ def _faq_ld(faq):
 
 
 import seo_articles
+import service_mode
 
-WIDTH_CSS = ('<style id="bh-width">.kpc[data-more-pages],.kpc[data-all-brands],.km-select{max-width:1200px;margin-left:auto;margin-right:auto;'
+WIDTH_CSS = ('<style id="bh-width">.kpc[data-bh-complete],.kpc[data-more-pages],.kpc[data-all-brands],.km-select{max-width:1200px;margin-left:auto;margin-right:auto;'
              'padding-left:16px;padding-right:16px;box-sizing:border-box}.bh-article h3{font-size:19px;margin:20px 0 6px}.bh-article ul{padding-left:20px}</style>')
 
 LOGO = 'https://kepler.by/wp-content/uploads/2023/03/logo.png'
@@ -242,18 +243,19 @@ def _min_price(sec):
     return min(nums) if nums else 0
 
 
-def _tail(name, gen, tel):
+def _tail(name, gen, tel, sec=''):
+    import service_mode as sm
     return (f'<h2>Этапы работы</h2><ol class="bh-steps">'
             f'<li><b>Бесплатная консультация.</b> Расскажите о проблеме по телефону или онлайн — назовём ориентировочную стоимость.</li>'
-            f'<li><b>Доставка техники.</b> Привезите {E(gen)} в сервис по адресу: Гомель, ул. Рогачёвская, 13.</li>'
+            f'<li>{sm.step2(sec, gen)}</li>'
             f'<li><b>Диагностика и согласование.</b> Проведём диагностику (при ремонте бесплатно), согласуем стоимость и срок.</li>'
-            f'<li><b>Ремонт и гарантия.</b> Выполним ремонт, проверим работу и дадим гарантию на работу и детали.</li></ol>'
+            f'<li>{sm.step4(sec)}</li></ol>'
             f'<h2>Почему выбирают нас для ремонта {E(name)} в Гомеле</h2><ul>'
             f'<li>Диагностика и ремонт в одном сервисе, стоимость называем до начала работ.</li>'
             f'<li>Подбираем детали под вашу модель {E(name)}.</li>'
             f'<li>Гарантия на выполненную работу и установленные детали.</li>'
-            f'<li>Принимаем технику в центре Гомеля, ул. Рогачёвская, 13.</li></ul>'
-            f'<h2>Как нас найти</h2><p>Гомель, ул. Рогачёвская, 13. Телефон: <a href="tel:{tel}">{E(tel)}</a>.</p>')
+            f'<li>{sm.place_bullet(sec)}</li></ul>'
+            f'<h2>Как нас найти</h2><p>{sm.find_us(sec)} Телефон: <a href="tel:{tel}">{E(tel)}</a>.</p>')
 
 
 def pages(render, ctx, model_index, add_picker, seen, wp_paths):
@@ -281,11 +283,12 @@ def pages(render, ctx, model_index, add_picker, seen, wp_paths):
             flinks = [(v[0], root + k + '/') for k, v in fault_pages.items()]
             others = [(o['name'], f'{root}{o["slug"]}/') for o in brands if o is not b][:12]
             fl = ''.join(f'<li>{E(x[0].upper() + x[1:])}</li>' for x in faults)
-            qa = [(f'Ремонтируете {nom} {name} в Гомеле?', f'Да, ремонтируем {nom} {name} по адресу: Гомель, ул. Рогачёвская, 13. Перед ремонтом проводим диагностику и называем стоимость.'),
+            qa = [(f'Ремонтируете {nom} {name} в Гомеле?', f'Да, ремонтируем {nom} {name} в Гомеле. Перед ремонтом проводим диагностику и называем стоимость.'),
                   (f'Какие модели {name} вы ремонтируете?', f'В каталоге {models_word(n)} {name}, например {examples}. Если вашей модели нет в списке, позвоните: уточним, возьмёмся ли за ремонт.'),
                   (f'Сколько стоит ремонт {gen} {name}?', 'Стоимость зависит от причины поломки и цены детали. Диагностика при ремонте бесплатна, сумму и срок называем до начала работ.'),
                   (f'Сколько занимает ремонт {gen} {name}?', 'Срок зависит от неисправности и наличия детали. Точный срок называем после диагностики.'),
                   ('Даёте ли гарантию на ремонт?', 'Да, на выполненную работу и установленные детали действует гарантия. Условия уточните при записи.')]
+            qa.insert(1, service_mode.faq_where(sec, nom, gen))
             if sec == 'remont-plit':
                 qa.append(('Ремонтируете газовые плиты?', 'Нет, только электрические плиты.'))
             chain = [('Главная', '/'), (hub_name, root), (name, path)]
@@ -297,7 +300,7 @@ def pages(render, ctx, model_index, add_picker, seen, wp_paths):
                     f'<div class="kpc-b"><a class="kpc-a" href="{popup}">Узнать стоимость ремонта</a><a class="kpc-a o" href="tel:{tel}">Позвонить</a></div></div></div>'
                     f'{stats}{_models_html(b, path)}'
                     f'<h2>Частые поломки {E(gen)} {E(name)}</h2><ul>{fl}</ul>' + (_grid(flinks) if flinks else '') +
-                    _price_html(sec, gen, name) + _tail(name, gen, tel) +
+                    _price_html(sec, gen, name) + _tail(name, gen, tel, sec) +
                     seo_articles.article(sec, name, gen, nom, faults, b['models'], root) +
                     f'<h2>Другие марки</h2>{_grid(others)}'
                     f'<h2>Вопросы и ответы</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in qa) +
@@ -320,7 +323,9 @@ def decorate(path, h, model_index, add_picker):
     import more_pages
     h = _decorate(path, h, model_index, add_picker, more_pages)
     h = fill_head(path, h)
-    if '<footer' in h and 'id="bh-width"' not in h and ('data-more-pages' in h or 'data-all-brands' in h or 'km-select' in h or 'bh-article' in h):
+    h = fix_location(path, h)
+    h = complete(path, h)
+    if '<footer' in h and 'id="bh-width"' not in h and ('data-more-pages' in h or 'data-all-brands' in h or 'km-select' in h or 'bh-article' in h or 'data-bh-complete' in h):
         h = h.replace('</head>', WIDTH_CSS + '</head>', 1)
     return h
 
@@ -341,7 +346,7 @@ def _decorate(path, h, model_index, add_picker, more_pages):
                 what, gen, faults = CATS[sec]
                 if '<table' not in h:
                     h = _ins(h, _price_html(sec, gen, b['name']))
-                h = _ins(h, _tail(b['name'], gen, '+375293213333'))
+                h = _ins(h, _tail(b['name'], gen, '+375293213333', sec))
                 h = _ins(h, seo_articles.article(sec, b['name'], gen, NOM[sec], faults, b['models'], f'/{sec}/') if 'data-seo-article' not in h else '')
                 f = h.find('<h2>Частые поломки')
                 pos = f if f > 0 else h.find('<footer')
@@ -351,7 +356,7 @@ def _decorate(path, h, model_index, add_picker, more_pages):
                 h = polish_head(h, html.unescape(m[1]) if m else '', html.unescape(d[1]) if d else '',
                                 _keywords('', b['name'], gen, what, faults, b['models']), hub_info(sec)[0], f'Ремонт {gen} {b["name"]} в Гомеле')
                 return add_picker(path, h, key=f'/{sec}/', brand=b['raw'])
-    if len(parts) == 2 and parts[0] in seo_articles.ART and 'data-seo-article' not in h and '<footer' in h:
+    if len(parts) == 2 and parts[0] in CATS and 'data-seo-article' not in h and '<footer' in h:
         sec, s = parts
         what, gen, faults = CATS[sec]
         ap = more_pages.APPLIANCES.get(sec, {})
@@ -386,3 +391,73 @@ def fill_head(path, h):
     kw = f'{base}, {base.lower()} цена, ремонт в Гомеле, сервисный центр Kepler, диагностика, гарантия'
     og = re.search(r'<meta property="og:image" content="([^"]*)"', h)
     return polish_head(h, title, html.unescape(d[1]) if d else '', kw, html.unescape(og[1]) if og else LOGO, base)
+
+
+EXTRA = {  # разделы вне CATS: (родительный мн., родительный ед., именительный мн.)
+    'remont-kompyuterov': ('компьютеров', 'компьютера', 'компьютеры'),
+    'remont-promyshlennyh-holodilnikov': ('промышленных холодильников', 'промышленного холодильника', 'промышленные холодильники'),
+    'remont-refrizheratorov': ('рефрижераторов', 'рефрижератора', 'рефрижераторы'),
+    'remont-yandeks-stancij': ('Яндекс Станций', 'Яндекс Станции', 'Яндекс Станции'),
+    'remont-torgovogo-oborudovaniya': ('торгового оборудования', 'торгового оборудования', 'торговое оборудование'),
+}
+
+
+def _info(sec):
+    if sec in CATS:
+        return CATS[sec][0], CATS[sec][1], NOM[sec]
+    return EXTRA.get(sec)
+
+
+def complete(path, h):
+    """Добавляет на старые и служебные страницы недостающие блоки: цены, этапы работы, статью, вопросы и ответы."""
+    parts = path.strip('/').split('/')
+    sec = parts[0]
+    if sec in SKIP or sec not in seo_articles.ART or '<footer' not in h or 'data-bh-complete' in h:
+        return h
+    info = _info(sec)
+    if not info:
+        return h
+    nom_gen, gen, nom = info
+    m = re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S)
+    title = re.sub(r'<[^>]+>', '', html.unescape(m[1])).strip() if m else f'Ремонт {nom_gen} в Гомеле'
+    hub = f'/{sec}/'
+    out = ''
+    if '<table' not in h and (sec in seo_articles.REPAIRS or hub_info(sec)[1]):
+        out += _price_html(sec, gen, title.replace('Ремонт ', '').replace(' в Гомеле', '') if len(parts) > 1 else nom_gen)
+    if 'Этапы работы' not in h and 'Как мы работаем' not in h:
+        out += _tail(title.replace('Ремонт ', '').replace(' в Гомеле', ''), gen, '+375293213333', sec)
+    if 'data-seo-article' not in h and 'что важно знать' not in h and 'Развернуть' not in h:
+        out += seo_articles.page_article(sec, title, nom, gen, hub)
+    if 'FAQPage' not in h:
+        qa = [service_mode.faq_where(sec, nom, gen),
+              (f'Сколько стоит {title[0].lower() + title[1:]}?', 'Стоимость зависит от причины поломки и цены детали. Диагностика при ремонте бесплатна, сумму и срок называем до начала работ.'),
+              ('Даёте ли гарантию на ремонт?', 'Да, на выполненную работу и установленные детали действует гарантия. Условия уточните при записи.')]
+        out += ('<h2>Вопросы и ответы</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in qa) +
+                f'<script type="application/ld+json">{_faq_ld(qa)}</script>')
+    if not out:
+        return h
+    pos = h.find('<footer')
+    q = h.find('<h2>Вопросы и ответы')
+    if q > 0 and 'FAQPage' in h:
+        pos = q
+    return h[:pos] + f'<div class="kpc" data-bh-complete>{out}</div>' + h[pos:]
+
+
+def fix_location(path, h):
+    """Старые тексты «Вы привозите технику» на разделах, где мастер выезжает на дом."""
+    sec = path.strip('/').split('/')[0]
+    m = service_mode.mode(sec)
+    if m == 'service' or not sec.startswith('remont-'):
+        return h
+    if m == 'home':
+        new = 'Мастер приезжает к вам домой или в офис и проводит диагностику на месте. Привозить технику не нужно.'
+        step = '2. Вызовите мастера на дом или в офис по Гомелю.'
+        title = 'Выезд мастера'
+    else:
+        new = 'Небольшой телевизор можно привезти самим или передать курьеру, а крупный мы ремонтируем у вас дома или в офисе.'
+        step = '2. Привезите устройство в сервис, передайте курьеру или вызовите мастера на дом.'
+        title = 'Доставка или выезд'
+    h = h.replace('Вы привозите технику в ремонт. Если нет возможности Вам это сделать самим, то мы доставим ее сами в удобное для вас время.', new)
+    h = re.sub(r'(<span class="wpr-title">)Доставка техники(</span></div><div class="wpr-description"><p>' + re.escape(new) + ')', r'\g<1>' + title + r'\2', h)
+    h = re.sub(r'2\. Привезите устройство на ул\. Рогачёвскую, 13 \([^)]*\) или вызовите курьера\.', step, h)
+    return h
