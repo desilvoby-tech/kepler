@@ -80,6 +80,30 @@ HOURS_FIX = [
 ]
 
 
+ALT_FIX = {'ЛОГО': 'Логотип сервисного центра Kepler', 'price': 'Цена ремонта', 'time (2)': 'Срок ремонта', 'time': 'Срок ремонта'}
+
+
+def perf(h):
+    """29.12.2026 (ТЗ SEO, п.7): без второго jQuery с CDN, inputmask локально, понятные alt, lazy-loading."""
+    # на странице уже есть jQuery WordPress; второй jQuery с code.jquery.com затирал первый и грузился с чужого хоста
+    h = re.sub(r'<script src="https://code\.jquery\.com/jquery-3\.6\.4\.min\.js"></script>',
+               '<script>window.$=window.$||window.jQuery;</script>', h)
+    h = h.replace('https://cdn.jsdelivr.net/npm/inputmask@5.0.9/dist/jquery.inputmask.min.js', 'https://kepler.by/assets/jquery.inputmask.min.js?v=1')
+    for a, b_ in ALT_FIX.items():
+        h = h.replace(f'alt="{a}"', f'alt="{b_}"')
+    # lazy-loading для картинок ниже первого экрана (первые 3 <img> не трогаем)
+    n = [0]
+
+    def lazy(m):
+        n[0] += 1
+        tag = m.group(0)
+        if n[0] <= 3 or 'loading=' in tag or 'fetchpriority' in tag:
+            return tag
+        return tag[:-1].rstrip('/').rstrip() + ' loading="lazy" decoding="async">' if tag.endswith('>') else tag
+    h = re.sub(r'<img\b[^>]*>', lazy, h)
+    return h
+
+
 def process(h):
     for old, new in HOURS_FIX:
         h = h.replace(old, new)
@@ -101,6 +125,7 @@ def process(h):
     if TEST:
         h = re.sub(r"<meta name='robots' content='[^']*' />", '', h)
         h = h.replace('<meta charset="UTF-8">', '<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">', 1)
+    h = perf(h)
     b = urlpath(BASE) if TEST else ''
     # 28.12.2026 (владелец): вернули прежний значок со звездой (cropped-логотип3 из WordPress) — значок СК-Сервис больше не подставляем
     if not re.search(r"""<link\b[^>]*\srel\s*=\s*['"](?:shortcut\s+)?icon['"]""", h, flags=re.I):  # страницам без значка — тоже звезда
@@ -164,7 +189,7 @@ def main():
                         open(fp, 'w', encoding='utf-8', errors='surrogateescape').write(s2)
     os.makedirs(os.path.join(DIST, 'assets'), exist_ok=True)
     for fn in os.listdir(os.path.join(ROOT, 'assets')):
-        if fn.startswith(('kplc-mobile', 'kepler-forms', 'kepler-extra')) or fn in ('logo.png', 'favicon-sk.png'):
+        if fn.startswith(('kplc-mobile', 'kepler-forms', 'kepler-extra', 'jquery.inputmask')) or fn in ('logo.png', 'favicon-sk.png'):
             shutil.copy(os.path.join(ROOT, 'assets', fn), os.path.join(DIST, 'assets', fn))
     pages = json.load(open(os.path.join(SRC, 'pages.json'), encoding='utf-8'))
     sm = []
