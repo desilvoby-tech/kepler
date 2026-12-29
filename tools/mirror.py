@@ -78,6 +78,17 @@ HOURS_FIX = [
      '"dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "18:30"},\n'
      '    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "10:00", "closes": "16:00"}'),
 ]
+# Страница цен: часы приёма 9:00–21:00 ежедневно (владелец, 29.12.2026). Остальные страницы — HOURS.
+HOURS_PRICE_PATH = '/ceny-na-remont/'
+HOURS_PRICE = 'Пн–Вс 9:00–21:00'
+
+
+def price_hours(path, h):
+    """Вызывать после process(): возвращает на странице цен ежедневные часы в тексте и разметке."""
+    if path != HOURS_PRICE_PATH:
+        return h
+    assert HOURS in h, 'на странице цен не найдены часы работы'
+    return h.replace(HOURS_FIX[-1][1], HOURS_FIX[-1][0]).replace(HOURS, HOURS_PRICE)
 
 
 ALT_FIX = {'ЛОГО': 'Логотип сервисного центра Kepler', 'price': 'Цена ремонта', 'time (2)': 'Срок ремонта', 'time': 'Срок ремонта'}
@@ -198,6 +209,7 @@ def main():
             continue
         h = open(os.path.join(SRC, 'html', p['path'].strip('/'), 'index.html'), encoding='utf-8').read()
         out = process(seo_fix.apply(p['path'], extra_pages.inject(p['path'], h)))
+        out = price_hours(p['path'], out)
         write(p['path'], shop_links.inject(p['path'], out))  # ссылки на магазин запчастей
         if not re.search(r"<meta name='robots' content='noindex", h) and '/page/' not in p['path']:
             sm.append((p['path'], (p.get('modified') or '')[:10] or datetime.date.today().isoformat()))
