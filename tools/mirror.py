@@ -15,6 +15,7 @@ import json, os, re, shutil, sys, datetime, html as H
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chat_frame
 import extra_pages
+import seo_fix
 import shop_links
 from urllib.parse import quote
 
@@ -168,13 +169,19 @@ def main():
     pages = json.load(open(os.path.join(SRC, 'pages.json'), encoding='utf-8'))
     sm = []
     for p in pages:
+        if p['path'] in S.get('redirects', {}):  # дубль: страницы нет, redirects() поставит переход
+            continue
         h = open(os.path.join(SRC, 'html', p['path'].strip('/'), 'index.html'), encoding='utf-8').read()
-        out = process(extra_pages.inject(p['path'], h))
+        out = process(seo_fix.apply(p['path'], extra_pages.inject(p['path'], h)))
         write(p['path'], shop_links.inject(p['path'], out))  # ссылки на магазин запчастей
         if not re.search(r"<meta name='robots' content='noindex", h) and '/page/' not in p['path']:
             sm.append((p['path'], (p.get('modified') or '')[:10] or datetime.date.today().isoformat()))
     # разделы «Планшеты», «Гаджеты и приставки» и страницы по брендам — tools/extra_pages.py
     read = lambda slug: open(os.path.join(SRC, 'html', slug, 'index.html'), encoding='utf-8').read()
+    art = seo_fix.article(read(seo_fix.TPL_PATH.strip('/')))    # статья «Чистка ноутбука от пыли»
+    if art:
+        write(seo_fix.ART_PATH, shop_links.inject(seo_fix.ART_PATH, process(extra_pages.inject(seo_fix.ART_PATH, art))))
+        sm.append((seo_fix.ART_PATH, seo_fix.ART_DATE))
     for path, h in extra_pages.pages(read):
         assert not os.path.exists(os.path.join(DIST, path.strip('/'), 'index.html')), 'страница уже есть: ' + path
         write(path, shop_links.inject(path, process(h)))
