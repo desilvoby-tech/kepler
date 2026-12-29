@@ -217,8 +217,7 @@ def article(t):
         m = 'data-widget_type="theme-post-content.default">'
         a = t.index(m) + len(m)
         e = t.index('elementor-element-57f3dd17', a)        # следующий блок после текста статьи
-        for _ in range(4):
-            e = t.rindex('</div>', a, e)
+        e = t.rindex('</p>', a, e) + len('</p>')            # конец последнего абзаца
     except ValueError:
         print('SEO: статья не собрана — не найдены границы текста образца')
         return None
