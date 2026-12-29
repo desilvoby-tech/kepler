@@ -3,7 +3,7 @@
    Статус — из CRM: https://crm.kepler.by/api/public/web-status?n=26-3100 (без сумм и личных данных).
    Онлайн-запись — окно: техника, неисправность, привезу сам / курьер (+ адрес), день и время, имя, телефон.
    Отправка — тем же путём, что формы сайта (kepler-forms.js): «📝 Заявка с сайта («Онлайн-запись»)…» → бот → заявка в CRM
-   + событие в Google Календаре (сам — задача, курьер — «Доставка IN»). Часы — как у бота (booking.py). */
+   + событие в Google Календаре (сам — задача, курьер — «Доставка IN»). Часы — HOURS ниже. */
 (function () {
   if (window.__kplExtra) return; window.__kplExtra = 1;
   var CRM = 'https://crm.kepler.by/api/public/web-status?n=';
@@ -11,6 +11,8 @@
   var GREEN = '#0a9e2a', DARK = '#1f2230';
   var KX = /(^|\.)kandix\./i.test(location.hostname); // kandix.by / kandix.com — всё спрятано под ☰ в шапке
   var HOURS = { 0: ['10:00', '16:00'], 1: ['10:00', '18:30'], 2: ['10:00', '18:30'], 3: ['10:00', '18:30'], 4: ['10:00', '18:30'], 5: ['10:00', '18:30'], 6: ['10:00', '16:00'] }; // 0 — воскресенье
+  if (!KX) for (var wd = 0; wd < 7; wd++) HOURS[wd] = ['09:00', '21:00']; // kepler.by — ежедневно 9:00–21:00 (владелец, 30.12.2026); у kandix — прежние
+  var CLOSED = KX ? [] : ['2027-01-01', '2027-01-02']; // не работаем (владелец, 29.12.2026)
   var WD = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
   var TYPES = ['Мобильный телефон', 'Ноутбук', 'Компьютер', 'Планшет', 'Телевизор', 'Монитор', 'Принтер', 'Кофемашина', 'Стиральная машина', 'Другое'];
 
@@ -267,6 +269,7 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function slots(day) {
+    if (CLOSED.indexOf(ymd(day)) >= 0) return [];
     var h = HOURS[day.getDay()], out = [], t = new Date(day), e = new Date(day), early = Date.now() + 60 * 60e3;
     t.setHours(+h[0].slice(0, 2), +h[0].slice(3), 0, 0); e.setHours(+h[1].slice(0, 2), +h[1].slice(3), 0, 0); e = new Date(e - 30 * 60e3);
     for (; t <= e; t = new Date(+t + 30 * 60e3)) out.push({ hm: pad(t.getHours()) + ':' + pad(t.getMinutes()), ok: +t >= early });

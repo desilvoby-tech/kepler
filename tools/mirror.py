@@ -67,28 +67,17 @@ def urlpath(b):
     return (m.group(1) or '') if m else ''
 
 
-# Часы сервисного центра (владелец, 22.12.2026) — в старых текстах и разметке WordPress стояло «9:00–20:00/21:00».
-# Часы курьера, выезда и «На связи» — другие (content/site.json), их не меняем.
-HOURS = 'Пн–Пт 10:00–18:30, Сб–Вс 10:00–16:00'
+# Часы сервисного центра: ежедневно 9:00–21:00 (владелец, 30.12.2026). В старых текстах WordPress стояло и «9:00–20:00».
+# Разметка schema.org в выгрузке уже 09:00–21:00 на все дни — её не меняем. Постамат (10:00–21:00) — отдельно.
+# Те же часы: content/site.json, extra_pages.py, model_pages.py, work_pages.py, HOURS в assets/kepler-extra.js (онлайн-запись).
+HOURS = 'Пн–Вс 9:00–21:00'
 HOURS_FIX = [
     ('<b>звоните ежедневно</b> с 9:00 до 20:00', '<b>звоните:</b> ' + HOURS),
     ('ежедневно с 9:00 до 20:00', HOURS),
     ('Пн–Вс: 09:00–20:00', HOURS),
-    ('"dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "09:00", "closes": "21:00"}',
-     '"dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "18:30"},\n'
-     '    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "10:00", "closes": "16:00"}'),
+    ('<span style="text-decoration: underline;">Пн–Пт</span>: 10:00–18:30 <strong>Сервисный центр</strong><br />'
+     '<span style="text-decoration: underline;">Сб-Вс</span>: 10:00–16:00', 'Пн–Вс: 09:00–21:00 <strong>Сервисный центр</strong>'),
 ]
-# Страница цен: часы приёма 9:00–21:00 ежедневно (владелец, 29.12.2026). Остальные страницы — HOURS.
-HOURS_PRICE_PATH = '/ceny-na-remont/'
-HOURS_PRICE = 'Пн–Вс 9:00–21:00'
-
-
-def price_hours(path, h):
-    """Вызывать после process(): возвращает на странице цен ежедневные часы в тексте и разметке."""
-    if path != HOURS_PRICE_PATH:
-        return h
-    assert HOURS in h, 'на странице цен не найдены часы работы'
-    return h.replace(HOURS_FIX[-1][1], HOURS_FIX[-1][0]).replace(HOURS, HOURS_PRICE)
 
 
 ALT_FIX = {'ЛОГО': 'Логотип сервисного центра Kepler', 'price': 'Цена ремонта', 'time (2)': 'Срок ремонта', 'time': 'Срок ремонта'}
@@ -144,7 +133,7 @@ def process(h):
                 f'<link rel="icon" href="{b}/wp-content/uploads/2026/04/cropped-логотип3-192x192.jpg" sizes="192x192" />'
                 f'<link rel="apple-touch-icon" href="{b}/wp-content/uploads/2026/04/cropped-логотип3-180x180.jpg" />')
         h = re.sub(r'</head>', lambda _: icon + '\n</head>', h, count=1, flags=re.I)
-    tail = CHAT_TAGS.format(b=b) + f'<script src="{b}/assets/kepler-forms.js?v=4" defer></script>' + f'<script src="{b}/assets/kepler-extra.js?v=24" defer></script>'  # 23.12.2026: плитки «Что мы ремонтируем?» — кликабельны
+    tail = CHAT_TAGS.format(b=b) + f'<script src="{b}/assets/kepler-forms.js?v=4" defer></script>' + f'<script src="{b}/assets/kepler-extra.js?v=25" defer></script>'  # 23.12.2026: плитки «Что мы ремонтируем?» — кликабельны
     assert h.count('</body>') == 1, 'нет </body>'
     h = h.replace('</body>', tail + '\n</body>')
     return rel_host(h)
@@ -209,7 +198,6 @@ def main():
             continue
         h = open(os.path.join(SRC, 'html', p['path'].strip('/'), 'index.html'), encoding='utf-8').read()
         out = process(seo_fix.apply(p['path'], extra_pages.inject(p['path'], h)))
-        out = price_hours(p['path'], out)
         write(p['path'], shop_links.inject(p['path'], out))  # ссылки на магазин запчастей
         if not re.search(r"<meta name='robots' content='noindex", h) and '/page/' not in p['path']:
             sm.append((p['path'], (p.get('modified') or '')[:10] or datetime.date.today().isoformat()))
