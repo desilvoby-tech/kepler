@@ -66,7 +66,7 @@
   function label(f, el) {
     if (el.type === 'tel') return 'Телефон';
     var l = el.id && f.querySelector('label[for="' + el.id + '"]');
-    var t = (l && l.textContent) || el.getAttribute('placeholder') || el.name || '';
+    var t = (l && l.textContent) || el.getAttribute('aria-label') || el.getAttribute('placeholder') || el.name || '';
     return t.replace(/\s+/g, ' ').trim().replace(/:$/, '');
   }
 

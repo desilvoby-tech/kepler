@@ -107,7 +107,30 @@ def perf(h):
     return h
 
 
+# Примеры ввода в пустых полях (владелец, 30.12.2026): видны, пока поле пустое, значением не становятся.
+# aria-label хранит прежнее название поля: по нему kepler-forms.js подписывает строку заявки, если у поля нет <label>.
+FIELD_EX = {
+    'Номер телефона': '+375 (29) 123-45-67', '+375': '+375 (29) 123-45-67', 'Ваш телефон': '+375 (29) 123-45-67',
+    'Адрес:': 'Адрес: ул. Советская, 10', 'Ваше имя': 'Имя, например Анна', 'Ваше имя:': 'Имя, например Анна',
+    'Опишите проблему:': 'Опишите проблему, например: ноутбук не включается',
+    'Введите сообщение': 'Например: не включается телефон',
+}
+
+
+def field_examples(h):
+    def one(m):
+        t = m.group(0)
+        p = re.search(r' placeholder="([^"]*)"', t)
+        if not p or p.group(1) not in FIELD_EX:
+            return t
+        name = 'Номер телефона' if p.group(1) == '+375' else p.group(1).rstrip(':')
+        aria = '' if 'aria-label=' in t else f' aria-label="{name}"'
+        return t.replace(p.group(0), f' placeholder="{FIELD_EX[p.group(1)]}"{aria}')
+    return re.sub(r'<(?:input|textarea)\b[^>]*(?:name="form_fields|id="kplc-in")[^>]*>', one, h)
+
+
 def process(h):
+    h = field_examples(h)
     for old, new in HOURS_FIX:
         h = h.replace(old, new)
     for p in DROP_HEAD:
@@ -136,7 +159,8 @@ def process(h):
                 f'<link rel="icon" href="{b}/wp-content/uploads/2026/04/cropped-логотип3-192x192.jpg" sizes="192x192" />'
                 f'<link rel="apple-touch-icon" href="{b}/wp-content/uploads/2026/04/cropped-логотип3-180x180.jpg" />')
         h = re.sub(r'</head>', lambda _: icon + '\n</head>', h, count=1, flags=re.I)
-    tail = CHAT_TAGS.format(b=b) + f'<script src="{b}/assets/kepler-forms.js?v=4" defer></script>' + f'<script src="{b}/assets/kepler-extra.js?v=26" defer></script>'  # 23.12.2026: плитки «Что мы ремонтируем?» — кликабельны
+    # пример серый, чтобы не путать с введённым текстом
+    tail = '<style>#kplc-in::placeholder,.km-fields input::placeholder{color:#8b94a3!important;opacity:1}</style>' + CHAT_TAGS.format(b=b) + f'<script src="{b}/assets/kepler-forms.js?v=5" defer></script>' + f'<script src="{b}/assets/kepler-extra.js?v=27" defer></script>'  # 23.12.2026: плитки «Что мы ремонтируем?» — кликабельны
     assert h.count('</body>') == 1, 'нет </body>'
     h = h.replace('</body>', tail + '\n</body>')
     return rel_host(h)

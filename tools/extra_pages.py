@@ -782,15 +782,26 @@ def offers(path,h):
     return h[:i]+box+h[i:]
 
 MODEL_INDEX={"/remont-hlebopechek/":"models-hlebopechek.json","/remont-torgovogo-oborudovaniya/":"models-torgovogo-oborudovaniya.json","/remont-kofemashin/":"models-kofemashin.json","/remont-kondicionerov/":"models-kondicionerov.json","/remont-igrovyh-pristavok/":"models-igrovyh-pristavok.json","/remont-gejmpadov/":"models-gejmpadov.json","/remont-plit/":"models-plit.json","/remont-kompyuterov/":"models-kompyuterov.json","/remont-posudomoechnyh-mashin/":"models-posudomoechnyh-mashin.json","/remont-monitorov/":"models-monitorov.json","/remont-elektrotransporta/":"models-elektrotransporta.json","/remont-kuhonnyh-kombajnov/":"models-kuhonnyh-kombajnov.json","/remont-varochnyh-panelej/":"models-varochnyh-panelej.json","/remont-vytyazhek-v-gomele/":"models-vytyazhek-v-gomele.json","/remont-myasorubok/":"models-myasorubok.json","/remont-mikrovolnovok-v-gomele/":"models-mikrovolnovok-v-gomele.json","/remont-telefonov/":"models-telefonov.json","/remont-kompyuterov/imac-monobloki/":"models-kompyuterov-imac-monobloki.json","/remont-noutbukov/":"models-noutbukov.json","/remont-duhovyh-shkafov/":"models-duhovyh-shkafov.json","/remont-printerov/":"models-printerov.json","/remont-holodilnikov/":"models-holodilnikov.json","/remont-pylesosov-v-gomele/":"models-pylesosov-v-gomele.json","/remont-planshetov/":"models-planshetov.json","/remont-televizorov/":"models-televizorov.json","/remont-ibp/":"models-ibp.json","/remont-stiralnyh-mashin/":"models-stiralnyh-mashin.json","/remont-sushilnyh-mashin-v-gomele/":"models-sushilnyh-mashin-v-gomele.json","/remont-boylerov/":"models-boylerov.json","/remont-yandeks-stancij/":"models-yandeks-stancij.json"}
+_EX={}
+def model_example(key,brand=''):
+    """Пример ввода для поиска моделей: настоящая модель из того же списка (марка страницы или самая частая)."""
+    if key not in _EX:
+        by={}
+        for r in json.load(open(os.path.join(M.ROOT,'assets','dev',MODEL_INDEX[key]),encoding='utf-8')):by.setdefault(r[0],[]).append(r[1])
+        _EX[key]=by
+    by=_EX[key]
+    L=by.get(brand) or max(by.values(),key=len,default=[])
+    L=[n for n in L if '(' not in n and '"' not in n and re.search(r'\d',n)] or [n.split(' (')[0] for n in L]
+    return M.short_ex(min(L,key=lambda n:(abs(len(n)-15),n),default=''))
 def add_picker(path,h,key=None,brand=''):
     key=key or path
     if key not in MODEL_INDEX:return h
     panel=f'''<section class="kpc km-select" data-ke-models="{MODEL_INDEX[key]}" data-ke-brand="{H.escape(brand,quote=True)}" data-ke-brandmap="{MODEL_INDEX[key].replace("models-","brandmap-",1)}" data-ke-hub="{key}" hidden>
-<h2>Поиск по марке и модели</h2><div class="km-fields"><select aria-label="Марка"><option value="">Все марки</option></select><input type="search" aria-label="Модель" placeholder="Название или код модели"></div>
+<h2>Поиск по марке и модели</h2><div class="km-fields"><select aria-label="Марка"><option value="">Все марки</option></select><input type="search" aria-label="Модель" placeholder="{H.escape("Например, "+model_example(key,brand),quote=True)}"></div>
 <output aria-live="polite"></output><details><summary>Выбранная модель</summary><div class="km-view"></div><p>Укажите модель и опишите поломку при записи. Уточним доступность деталей, стоимость и срок ремонта.</p><div class="kpc-b"><a class="kpc-a" href="{POPUP}">Записаться на ремонт</a><a class="kpc-a o" href="tel:{TEL}">Позвонить</a></div></details>
 <div class="km-grid"></div><button type="button" class="kpc-a" hidden>Показать ещё</button><p>Модели и фотографии из каталога Onlíner</p></section>
 <script defer src="/assets/dev/kepler-models.js?v=4"></script>'''
-    style="""<style>.km-select[hidden],.km-select [hidden]{display:none!important}.km-select{background:white;color:#183827;margin:20px auto;max-width:1180px;padding:18px}.km-fields,.km-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px;margin:12px 0}.km-fields input,.km-fields select,.km-grid button{width:100%;min-width:0;background:#fff;color:#123920;border:1px solid #d5e4d7;border-radius:12px;padding:12px;font:inherit;white-space:normal;overflow-wrap:anywhere}.km-grid button:hover{border-color:#087829;color:#09401a}.km-select img{display:block;width:100%;height:130px;object-fit:contain;margin:0 auto 10px}.km-select details:not([open]){display:none}.km-select details{background:#f1f8f2;padding:16px}.km-select summary{font-weight:bold}.km-select .km-view img{height:210px}@media(max-width:520px){.km-grid{grid-template-columns:1fr 1fr}.km-grid button{font-size:14px;padding:7px}}</style>"""
+    style="""<style>.km-select[hidden],.km-select [hidden]{display:none!important}.km-select{background:white;color:#183827;margin:20px auto;max-width:1180px;padding:18px}.km-fields,.km-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px;margin:12px 0}.km-fields input,.km-fields select,.km-grid button{width:100%;min-width:0;background:#fff;color:#123920;border:1px solid #d5e4d7;border-radius:12px;padding:12px;font:inherit;white-space:normal;overflow-wrap:anywhere}.km-grid button:hover{border-color:#087829;color:#09401a}.km-select img{display:block;width:100%;height:130px;object-fit:contain;margin:0 auto 10px}.km-select details:not([open]){display:none}.km-select details{background:#f1f8f2;padding:16px}.km-select summary{font-weight:bold}.km-select .km-view img{height:210px}@media(max-width:520px){.km-fields{grid-template-columns:1fr}.km-grid{grid-template-columns:1fr 1fr}.km-grid button{font-size:14px;padding:7px}}</style>"""
     h=h.replace('</head>',style+'</head>',1)
     pos=h.find('<h2>Частые поломки')
     if pos<0:

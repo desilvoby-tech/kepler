@@ -242,7 +242,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitPh(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
 
-  try { if (window.matchMedia('(max-width:600px)').matches) bar.querySelector('.kplx-f input').placeholder = 'Статус ремонта: № договора / телефон'; } catch (e) {}
+  try { if (window.matchMedia('(max-width:600px)').matches) bar.querySelector('.kplx-f input').placeholder = 'Статус: № 26-3100 или телефон'; } catch (e) {}
   var res = bar.querySelector('.kplx-res');
   function show(html) { res.hidden = false; res.innerHTML = html; }
   bar.querySelector('form').addEventListener('submit', function (e) {
@@ -290,10 +290,10 @@
       '<label>Что ремонтируем</label><div class="kplx-chips" data-k="type">' + TYPES.map(function (t) { return '<button type="button" data-v="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' +
       '<label for="kplx-prob">Что случилось</label><textarea id="kplx-prob" rows="2" placeholder="например: не включается, разбит экран"></textarea>' +
       '<label>Как передадите технику</label><div class="kplx-chips" data-k="mode"><button type="button" data-v="self" class="on">Привезу сам</button><button type="button" data-v="courier">Нужен курьер</button></div>' +
-      '<div data-adr hidden><label for="kplx-adr">Адрес, откуда забрать</label><input id="kplx-adr" placeholder="улица, дом, квартира"></div>' +
+      '<div data-adr hidden><label for="kplx-adr">Адрес, откуда забрать</label><input id="kplx-adr" placeholder="например: ул. Советская, 10, кв. 5"></div>' +
       '<label data-when-lbl>День</label><div class="kplx-chips" data-k="day">' + dayBtns() + '</div>' +
       '<label>Время</label><div class="kplx-chips" data-k="hm"><span style="color:#888;font-size:14px">сначала выберите день</span></div>' +
-      '<label for="kplx-nm">Имя</label><input id="kplx-nm" autocomplete="name">' +
+      '<label for="kplx-nm">Имя</label><input id="kplx-nm" autocomplete="name" placeholder="например: Анна">' +
       '<label for="kplx-tel">Телефон</label><input id="kplx-tel" type="tel" autocomplete="tel" placeholder="+375 (29) 123-45-67">' +
       '<div class="kplx-msg" data-msg></div>' +
       '<div class="kplx-row"><button class="kplx-btn" type="button" data-send>Записаться</button></div>';

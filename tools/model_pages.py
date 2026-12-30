@@ -273,12 +273,22 @@ b.forEach(function(x){x.setAttribute('aria-pressed',!v&&x.dataset.f==cur)})}
 b.forEach(function(x){x.onclick=function(){cur=x.dataset.f;q.value='';show()}});q.oninput=show;show()})(document.currentScript.parentElement)</script>"""
 
 
+def short_ex(n, size=24):
+    """Короткое начало названия модели для примера в поле: помещается на телефоне и находится поиском."""
+    n = re.split(r' \(|, | и ', n)[0].strip()
+    while len(n) > size and ' ' in n:
+        n = n.rsplit(' ', 1)[0]
+    return n
+
+
 def picker(items, label='Найти модель'):
     """Поиск и кнопки серий. items: [(название, серия, популярная, html плитки с {a} на месте атрибутов)]"""
     ser = sorted({x[1] for x in items}, key=lambda s: (LAST.get(s, ORDER.index(s) if s in ORDER else 99), [-v if isinstance(v, int) else 0 for v in nat(s)], s))
     chips = ([('+', 'Популярные')] if any(x[2] for x in items) else []) + ([(s, s) for s in ser] if len(ser) > 1 else []) + [('*', f'Все · {len(items)}')]
     tiles = ''.join(h.replace('{a}', f' data-n="{E(n)}" data-s="{E(s)}"' + (' data-p' if p else '')) for n, s, p, h in items)
-    return (f'<div class="kpf"><input type="search" placeholder="{label}" aria-label="{label}"><div class="kpf-c">'
+    ex = next((x[0] for x in items if x[2]), items[0][0] if items else '')  # пример ввода — настоящая модель из списка
+    ph = f'Например, {short_ex(ex)}' if ex else label
+    return (f'<div class="kpf"><input type="search" placeholder="{E(ph)}" aria-label="{label}"><div class="kpf-c">'
             + ''.join(f'<button type="button" data-f="{E(f)}">{E(t)}</button>' for f, t in chips)
             + f'</div><div class="kpm-g">{tiles}</div><p class="kpf-0" hidden>Такой модели в списке нет. Позвоните или оставьте заявку: проверим.</p>{JS}</div>')
 
