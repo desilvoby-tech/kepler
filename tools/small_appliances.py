@@ -110,6 +110,11 @@ def pages(render, ctx):
         yield u, B.polish_head(h, p['T'], p['D'], f'{base}, {base} в Гомеле, {base} цена, сервисный центр Kepler', B.LOGO, p['h1'])
 
 
+# в разделе «Бытовая техника» стиля .ke-exchange нет: его ставят только страницы, где есть EX_STYLE
+LINK_CSS = ('<style>.ke-exchange{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:18px 0}'
+            '.ke-exchange a{background:#fff;border:1px solid #c9dfce;border-radius:12px;padding:14px;color:#304338!important;font-weight:700;text-decoration:none}</style>')
+
+
 def hub(u, h):
     """Раздел «Бытовая техника»: ссылки на страницы мелкой техники перед «Частыми поломками»."""
     if u != HUB or 'data-small-list' in h:
@@ -118,4 +123,4 @@ def hub(u, h):
     if pos < 0:
         raise SystemExit('ОШИБКА: на странице «Бытовая техника» нет блока «Частые поломки»')
     links = ''.join(f'<a href="{path(p)}">{E(p["name"])}</a>' for p in load())
-    return h[:pos] + f'<h2>Мелкая бытовая техника</h2><nav class="ke-exchange" data-small-list aria-label="Мелкая бытовая техника">{links}</nav>' + h[pos:]
+    return h[:pos] + LINK_CSS + f'<h2>Мелкая бытовая техника</h2><nav class="ke-exchange" data-small-list aria-label="Мелкая бытовая техника">{links}</nav>' + h[pos:]
