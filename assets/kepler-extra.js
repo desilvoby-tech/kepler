@@ -11,7 +11,7 @@
   var GREEN = '#0a9e2a', DARK = '#1f2230';
   var KX = /(^|\.)kandix\./i.test(location.hostname); // kandix.by / kandix.com — всё спрятано под ☰ в шапке
   var HOURS = { 0: ['10:00', '16:00'], 1: ['10:00', '18:30'], 2: ['10:00', '18:30'], 3: ['10:00', '18:30'], 4: ['10:00', '18:30'], 5: ['10:00', '18:30'], 6: ['10:00', '16:00'] }; // 0 — воскресенье
-  if (!KX) for (var wd = 0; wd < 7; wd++) HOURS[wd] = ['09:00', '21:00']; // kepler.by — ежедневно 9:00–21:00 (владелец, 30.12.2026); у kandix — прежние
+  var COURIER = KX ? null : ['09:00', '21:00']; // kepler.by: курьер — ежедневно 9:00–21:00, сервис — HOURS (владелец, 30.12.2026)
   var CLOSED = KX ? [] : ['2027-01-01', '2027-01-02']; // не работаем (владелец, 29.12.2026)
   var WD = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
   var TYPES = ['Мобильный телефон', 'Ноутбук', 'Компьютер', 'Планшет', 'Телевизор', 'Монитор', 'Принтер', 'Кофемашина', 'Стиральная машина', 'Другое'];
@@ -268,14 +268,14 @@
   /* ---------- онлайн-запись ---------- */
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function slots(day) {
+  function slots(day, mode) {
     if (CLOSED.indexOf(ymd(day)) >= 0) return [];
-    var h = HOURS[day.getDay()], out = [], t = new Date(day), e = new Date(day), early = Date.now() + 60 * 60e3;
+    var h = (mode === 'courier' && COURIER) || HOURS[day.getDay()], out = [], t = new Date(day), e = new Date(day), early = Date.now() + 60 * 60e3;
     t.setHours(+h[0].slice(0, 2), +h[0].slice(3), 0, 0); e.setHours(+h[1].slice(0, 2), +h[1].slice(3), 0, 0); e = new Date(e - 30 * 60e3);
     for (; t <= e; t = new Date(+t + 30 * 60e3)) out.push({ hm: pad(t.getHours()) + ':' + pad(t.getMinutes()), ok: +t >= early });
     return out;
   }
-  function days() { var out = [], d = new Date(); d.setHours(12, 0, 0, 0); for (var i = 0; out.length < 7 && i < 10; i++) { var x = new Date(+d + i * 864e5); if (slots(x).some(function (s) { return s.ok; })) out.push(x); } return out; }
+  function days(mode) { var out = [], d = new Date(); d.setHours(12, 0, 0, 0); for (var i = 0; out.length < 7 && i < 10; i++) { var x = new Date(+d + i * 864e5); if (slots(x, mode).some(function (s) { return s.ok; })) out.push(x); } return out; }
 
   function openBook() {
     goal('book_open');
@@ -285,13 +285,13 @@
     ov.appendChild(m); document.body.appendChild(ov);
     function close() { ov.remove(); }
     ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
-    var ds = days();
+    function dayBtns() { return days(S.mode).map(function (d, i) { return '<button type="button" data-v="' + ymd(d) + '"' + (S.day === ymd(d) ? ' class="on"' : '') + '>' + (i === 0 && ymd(d) === ymd(new Date()) ? 'Сегодня' : WD[d.getDay()]) + ' ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '</button>'; }).join(''); }
     m.innerHTML = '<div class="kplx-hd"><h3>📅 Онлайн-запись</h3><button class="kplx-x" type="button" aria-label="Закрыть">×</button></div>' +
       '<label>Что ремонтируем</label><div class="kplx-chips" data-k="type">' + TYPES.map(function (t) { return '<button type="button" data-v="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' +
       '<label for="kplx-prob">Что случилось</label><textarea id="kplx-prob" rows="2" placeholder="например: не включается, разбит экран"></textarea>' +
       '<label>Как передадите технику</label><div class="kplx-chips" data-k="mode"><button type="button" data-v="self" class="on">Привезу сам</button><button type="button" data-v="courier">Нужен курьер</button></div>' +
       '<div data-adr hidden><label for="kplx-adr">Адрес, откуда забрать</label><input id="kplx-adr" placeholder="улица, дом, квартира"></div>' +
-      '<label data-when-lbl>День</label><div class="kplx-chips" data-k="day">' + ds.map(function (d, i) { return '<button type="button" data-v="' + ymd(d) + '">' + (i === 0 && ymd(d) === ymd(new Date()) ? 'Сегодня' : WD[d.getDay()]) + ' ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '</button>'; }).join('') + '</div>' +
+      '<label data-when-lbl>День</label><div class="kplx-chips" data-k="day">' + dayBtns() + '</div>' +
       '<label>Время</label><div class="kplx-chips" data-k="hm"><span style="color:#888;font-size:14px">сначала выберите день</span></div>' +
       '<label for="kplx-nm">Имя</label><input id="kplx-nm" autocomplete="name">' +
       '<label for="kplx-tel">Телефон</label><input id="kplx-tel" type="tel" autocomplete="tel" placeholder="+375 (29) 123-45-67">' +
@@ -302,14 +302,21 @@
     function drawHm() {
       var box = chips('hm'); if (!S.day) return;
       var d = new Date(S.day + 'T12:00:00');
-      box.innerHTML = slots(d).map(function (s) { return '<button type="button" data-v="' + s.hm + '"' + (s.ok ? '' : ' disabled') + (S.hm === s.hm ? ' class="on"' : '') + '>' + s.hm + '</button>'; }).join('');
+      box.innerHTML = slots(d, S.mode).map(function (s) { return '<button type="button" data-v="' + s.hm + '"' + (s.ok ? '' : ' disabled') + (S.hm === s.hm ? ' class="on"' : '') + '>' + s.hm + '</button>'; }).join('');
+    }
+    function redraw() { /* у курьера и у сервиса разные часы: пересчитать дни и время */
+      var ds = days(S.mode).map(ymd);
+      if (S.day && ds.indexOf(S.day) < 0) S.day = S.hm = null;
+      if (S.day && S.hm && !slots(new Date(S.day + 'T12:00:00'), S.mode).some(function (s) { return s.ok && s.hm === S.hm; })) S.hm = null;
+      chips('day').innerHTML = dayBtns();
+      if (S.day) drawHm(); else chips('hm').innerHTML = '<span style="color:#888;font-size:14px">сначала выберите день</span>';
     }
     m.addEventListener('click', function (e) {
       var b = e.target.closest('.kplx-chips button'); if (!b || b.disabled) return;
       var k = b.parentNode.getAttribute('data-k'), v = b.getAttribute('data-v');
       b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
       if (k === 'type') S.type = v;
-      if (k === 'mode') { S.mode = v; m.querySelector('[data-adr]').hidden = v !== 'courier'; m.querySelector('[data-when-lbl]').textContent = v === 'courier' ? 'Когда забрать (день)' : 'День'; }
+      if (k === 'mode') { S.mode = v; m.querySelector('[data-adr]').hidden = v !== 'courier'; m.querySelector('[data-when-lbl]').textContent = v === 'courier' ? 'Когда забрать (день)' : 'День'; redraw(); }
       if (k === 'day') { S.day = v; S.hm = null; drawHm(); }
       if (k === 'hm') S.hm = v;
     });
