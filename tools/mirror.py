@@ -67,16 +67,19 @@ def urlpath(b):
     return (m.group(1) or '') if m else ''
 
 
-# Часы сервисного центра: ежедневно 9:00–21:00 (владелец, 30.12.2026). В старых текстах WordPress стояло и «9:00–20:00».
-# Разметка schema.org в выгрузке уже 09:00–21:00 на все дни — её не меняем. Постамат (10:00–21:00) — отдельно.
+# Часы (владелец, 30.12.2026): мастера в сервисе — Пн–Пт 10:00–18:30, Сб–Вс 10:00–16:00;
+# выезд мастера, курьер и постамат — ежедневно 9:00–21:00. В старых текстах WordPress стояло «9:00–20:00/21:00».
 # Те же часы: content/site.json, extra_pages.py, model_pages.py, work_pages.py, HOURS в assets/kepler-extra.js (онлайн-запись).
-HOURS = 'Пн–Вс 9:00–21:00'
+HOURS = 'Пн–Пт 10:00–18:30, Сб–Вс 10:00–16:00'
 HOURS_FIX = [
-    ('<b>звоните ежедневно</b> с 9:00 до 20:00', '<b>звоните:</b> ' + HOURS),
+    ('<b>звоните ежедневно</b> с 9:00 до 20:00.', '<b>сервис:</b> ' + HOURS + '; <b>выезд, курьер и постамат:</b> Пн–Вс 9:00–21:00.'),
     ('ежедневно с 9:00 до 20:00', HOURS),
     ('Пн–Вс: 09:00–20:00', HOURS),
-    ('<span style="text-decoration: underline;">Пн–Пт</span>: 10:00–18:30 <strong>Сервисный центр</strong><br />'
-     '<span style="text-decoration: underline;">Сб-Вс</span>: 10:00–16:00', 'Пн–Вс: 09:00–21:00 <strong>Сервисный центр</strong>'),
+    ('10:00–21:00 <strong>Постамат</strong>', '09:00–21:00 <strong>Постамат</strong>'),
+    ('09:00–21:00 <strong>Курьер</strong>', '09:00–21:00 <strong>Курьер и выезд мастера</strong>'),
+    ('"dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "09:00", "closes": "21:00"}',
+     '"dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "18:30"},\n'
+     '    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "10:00", "closes": "16:00"}'),
 ]
 
 
@@ -133,7 +136,7 @@ def process(h):
                 f'<link rel="icon" href="{b}/wp-content/uploads/2026/04/cropped-логотип3-192x192.jpg" sizes="192x192" />'
                 f'<link rel="apple-touch-icon" href="{b}/wp-content/uploads/2026/04/cropped-логотип3-180x180.jpg" />')
         h = re.sub(r'</head>', lambda _: icon + '\n</head>', h, count=1, flags=re.I)
-    tail = CHAT_TAGS.format(b=b) + f'<script src="{b}/assets/kepler-forms.js?v=4" defer></script>' + f'<script src="{b}/assets/kepler-extra.js?v=25" defer></script>'  # 23.12.2026: плитки «Что мы ремонтируем?» — кликабельны
+    tail = CHAT_TAGS.format(b=b) + f'<script src="{b}/assets/kepler-forms.js?v=4" defer></script>' + f'<script src="{b}/assets/kepler-extra.js?v=26" defer></script>'  # 23.12.2026: плитки «Что мы ремонтируем?» — кликабельны
     assert h.count('</body>') == 1, 'нет </body>'
     h = h.replace('</body>', tail + '\n</body>')
     return rel_host(h)
